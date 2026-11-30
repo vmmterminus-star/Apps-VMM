@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El color en el cine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1915'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23e8c66a'/%3E%3Ccircle cx='39' cy='27' r='18' fill='%231f1915'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sala de cine mudo, cálida y pausada, como intertítulos que se leen uno a uno
+   IDEA: una tira de película de 35 mm que avanza en el tiempo; cada hito es un intertítulo
+   PICTURE: tira de película con fotogramas pintados con la paleta real de cada técnica
+   COLOUR and TYPE: fondo sepia profundo, texto plata-crema, el color solo lo ponen las técnicas; Limelight + EB Garamond
+   LAYOUT: portada con tira, luego una columna con riel perforado y tarjetas-intertítulo */
+:root{color-scheme:light dark;
+--bg:light-dark(#e6d8bd,#1f1915);--ink:light-dark(#2a1f16,#efe5d3);--mut:light-dark(#6b5640,#b9aa92);
+--card:light-dark(#efe4cf,#2a221c);--line:light-dark(#a48b6c,#6b5a47);--film:light-dark(#2a1f16,#0f0c0a);--hole:light-dark(#e6d8bd,#1f1915)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.13;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;box-shadow:inset 0 0 160px rgba(0,0,0,.45)}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+h1,h2,.yr{font-family:Limelight,"EB Garamond",serif;font-weight:400}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header{max-width:1100px;margin:0 auto;text-align:center}
+.kick{font-style:italic;color:var(--mut);margin:0 0 6px}
+h1{font-size:clamp(36px,7vw,64px);line-height:1.05;margin:0;text-wrap:balance}
+.by{color:var(--mut);margin:14px 0 0;font-size:16px}
+.strip{margin:34px auto 0;max-width:1100px;background:var(--film);padding:22px 10px;border-radius:4px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:8px;right:8px;height:10px;background:repeating-linear-gradient(90deg,var(--hole) 0 10px,transparent 10px 22px);border-radius:2px;opacity:.9}
+.strip::before{top:6px}.strip::after{bottom:6px}
+.fr{display:block;text-decoration:none;color:#efe5d3;text-align:center}
+.fr svg{display:block;width:100%;aspect-ratio:4/3;border-radius:3px}
+.fr span{display:block;font-size:13px;margin-top:6px;opacity:.85}
+@media(max-width:700px){.strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory}.fr{scroll-snap-align:start}}
+.intro{max-width:720px;margin:0 auto;text-align:center}
+.intro p{margin:0 0 12px}
+.tl{max-width:820px;margin:0 auto;position:relative;padding-left:46px}
+.tl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;background:var(--film);border-radius:3px;
+-webkit-mask:linear-gradient(#000,#000),repeating-linear-gradient(180deg,#000 0 9px,transparent 9px 22px) center/9px 100% no-repeat;-webkit-mask-composite:xor;mask-composite:exclude}
+.it{position:relative;background:var(--card);border:1px solid var(--line);padding:22px clamp(16px,3vw,30px);margin:0 0 26px;border-radius:3px;outline:1px solid var(--line);outline-offset:-8px}
+.it::before{content:"";position:absolute;left:-40px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--c,#e8c66a);box-shadow:0 0 0 3px var(--bg)}
+.yr{font-size:clamp(32px,5vw,44px);line-height:1;margin:0;color:var(--ink)}
+h2{font-size:22px;line-height:1.2;margin:8px 0 2px}
+.tec{font-style:italic;color:var(--mut);margin:0 0 12px}
+.it p{margin:0 0 10px}
+.it b{font-weight:600}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sw i{display:flex;align-items:center;gap:6px;font-style:normal;font-size:14px;color:var(--mut)}
+.sw i::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--s);border:1px solid rgba(0,0,0,.25)}
+.close{max-width:720px;margin:0 auto;text-align:center}
+.close h2{font-size:clamp(26px,4vw,34px)}
+footer{max-width:820px;margin:0 auto;font-size:15px;color:var(--mut)}
+footer h3{font-family:Limelight,serif;font-weight:400;color:var(--ink);font-size:20px;margin:0 0 8px}
+footer ul{padding-left:18px;margin:0}
+footer a{color:inherit;overflow-wrap:anywhere}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<section class="band">
+<header>
+<p class="kick">Actividad 5.1 · Psicología del Cine</p>
+<h1>Antecedentes históricos del color en el cine</h1>
+<p class="by">Valentina Morales Mendoza · Mtra. Rocío del Consuelo Pérez Solano</p>
+</header>
+<nav class="strip" id="strip" aria-label="Fotogramas por época"></nav>
+</section>
+
+<section class="band intro">
+<p>El cine nació en blanco y negro, pero casi desde el primer día quisieron pintarlo. Primero fue a mano, cuadro por cuadro; luego con plantillas, baños químicos y, al final, con película que registraba el color de verdad.</p>
+<p>En esta línea del tiempo junté los métodos más importantes y cómo el color pasó de ser un adorno a ser parte de la narrativa y de la emoción de una película.</p>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="tl" id="tl"></div>
+</section>
+
+<section class="band close">
+<h2>Del adorno a la emoción</h2>
+<p>Lo que más me llamó la atención es que el uso emocional del color empezó antes del color "real": con el tintado ya se pintaba de azul la noche y de rojo el peligro. Con Technicolor y El mago de Oz el color se volvió parte de la historia, y hoy se puede controlar plano por plano en digital. Méliès lo coloreaba a mano y, más de cien años después, se restauró con tecnología digital para que lo volviéramos a ver como él lo pensó.</p>
+</section>
+
+<footer class="band">
+<h3>Fuentes</h3>
+<ul>
+<li><a href="https://www.britannica.com/art/history-of-the-motion-picture/Introduction-of-color">Britannica: History of the motion picture, Introduction of color</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Path%C3%A9color">Wikipedia: Pathécolor</a></li>
+<li><a href="https://www.smithsonianmag.com/arts-culture/a-trip-to-the-moon-as-youve-never-seen-it-before-1-180949066/">Smithsonian: A Trip to the Moon as you've never seen it before</a></li>
+<li><a href="https://sensesofcinema.com/2012/feature-articles/chromatic-frankensteins-monsters-restoration-colour-and-variants-of-georges-meliess-voyage-dans-la-lune/">Senses of Cinema: Restoration, colour and variants of Voyage dans la Lune</a></li>
+<li><a href="https://theasc.com/publications/technicolor">American Society of Cinematographers: Technicolor</a></li>
+<li><a href="https://www.bfi.org.uk/lists/10-great-technicolor-films">BFI: 10 great Technicolor films</a></li>
+<li><a href="https://www.eastman.org/technicolor/1b-1935-1955-images">George Eastman Museum: Technicolor 1935–1955</a></li>
+</ul>
+</footer>
+
+<script>
+{
+const H=[
+{y:"1895",t:"Annabelle Serpentine Dance",k:"Coloreado a mano · Thomas Edison",c:"#e8c66a",
+a:"Una bailarina mueve su vestido y los colores van cambiando. Cada fotograma se pintaba a mano con pincel y tintas transparentes, directo sobre la película.",
+b:"Es de los primeros ejemplos de color en el cine. Era un trabajo lentísimo, por eso solo servía para películas muy cortas.",
+s:[["Ámbar","#e8b34a"],["Violeta","#9b6fb0"],["Verde pálido","#9fbf7a"],["Rosa","#d98a8a"]]},
+{y:"1902",t:"Le Voyage dans la Lune",k:"Coloreado a mano · Georges Méliès",c:"#f0d36b",
+a:"Méliès tenía en su estudio de Montreuil a un equipo de mujeres que pintaba sus películas cuadro por cuadro. Las copias a color se vendían al doble de precio que las de blanco y negro.",
+b:"El color reforzaba la fantasía de sus escenarios y trucos. Es el corto que nos tocó ver: un viaje a la luna lleno de color pintado a mano.",
+s:[["Amarillo luna","#f0d36b"],["Rojo","#c4473a"],["Azul","#4c6fa8"],["Verde","#6f9a5a"]]},
+{y:"1905",t:"Pathécolor",k:"Coloreado con plantillas · Segundo de Chomón para Pathé",c:"#c96a8a",
+a:"Se recortaba una plantilla (stencil) por cada color con ayuda de un pantógrafo, y luego una máquina aplicaba el color a través de ella. Se podían usar hasta seis colores.",
+b:"Fue la primera forma de colorear en serie. Más rápido y parejo que a mano, aunque los colores seguían siendo pintados, no fotografiados.",
+s:[["Magenta","#c96a8a"],["Naranja","#e08a3c"],["Turquesa","#4fa3a0"],["Limón","#e3d65a"]]},
+{y:"1908",t:"Kinemacolor",k:"Color aditivo de dos colores · G. A. Smith y Charles Urban",c:"#c8503f",
+a:"La cámara filmaba a través de un filtro giratorio rojo y verde, y el proyector repetía el mismo filtro para mezclar los colores en la pantalla.",
+b:"Fue el primer sistema de color fotográfico que se usó comercialmente, en más de cien películas. Pero necesitaba proyectores especiales y no fue negocio; duró hasta 1914.",
+s:[["Rojo","#c8503f"],["Verde","#4f8a5b"]]},
+{y:"1910–1920s",t:"Tintado y virado",k:"Baños de color · cine mudo",c:"#4c6fa8",
+a:"El tintado bañaba toda la película en un color; el virado era un tratamiento químico que coloreaba solo las zonas oscuras. Cada escena salía de un solo color.",
+b:"Aquí empieza el uso emocional del color: azul para la noche, ámbar para interiores con luz de vela, rojo para el fuego o la pasión, verde para el campo. El color se elegía según el ánimo o el lugar de la escena.",
+s:[["Azul noche","#3f5f94"],["Ámbar vela","#d39a3e"],["Rojo fuego","#b0402f"],["Verde campo","#6b8f4e"],["Sepia","#8a6a45"]]},
+{y:"1922",t:"The Toll of the Sea",k:"Technicolor proceso 2 · sustractivo de dos colores",c:"#d0604f",
+a:"Technicolor empezó a imprimir el color directamente en la copia, combinando dos registros (rojo-naranja y verde-azul).",
+b:"Fue la primera película en Technicolor de estreno general. Los colores ya eran fotografiados, aunque faltaba un tercero para verse naturales.",
+s:[["Rojo coral","#d0604f"],["Verde azulado","#4e8f88"]]},
+{y:"1932",t:"Flowers and Trees",k:"Technicolor de tres tiras · Walt Disney",c:"#5aa05a",
+a:"La cámara de tres tiras separaba la luz en rojo, verde y azul en tres negativos distintos, que luego se combinaban en una sola copia.",
+b:"Este corto animado fue el primero en usarlo y ayudó a salvar a Technicolor de la quiebra. Por fin el color se veía completo.",
+s:[["Rojo","#d13f3a"],["Verde","#4f9a4b"],["Azul","#3b6cc4"]]},
+{y:"1935",t:"Becky Sharp",k:"Primer largometraje de acción real en tres tiras · Rouben Mamoulian",c:"#b2445c",
+a:"Toda la película se filmó con la cámara de tres tiras, con actores reales.",
+b:"Demostró que un largometraje completo podía hacerse a color y abrió paso a la época dorada del Technicolor en Hollywood.",
+s:[["Carmesí","#b2445c"],["Oro","#d4a63c"],["Azul real","#2f4f9a"]]},
+{y:"1939",t:"El mago de Oz",k:"El color como narrativa",c:"#e3c23a",
+a:"Kansas aparece en sepia y, cuando Dorothy llega a Oz, todo explota en Technicolor.",
+b:"El cambio de color cuenta la historia por sí solo: del mundo gris y cotidiano al mundo mágico. Es un ejemplo clarísimo de color al servicio de la emoción y del estilo del director.",
+s:[["Sepia Kansas","#8a6a45"],["Amarillo camino","#e3c23a"],["Verde Esmeralda","#3f9a5f"],["Rojo zapatillas","#c0302e"]]},
+{y:"1950",t:"Eastmancolor",k:"Negativo de una sola tira · Kodak",c:"#c99a6a",
+a:"Kodak sacó una película a color que funcionaba en cualquier cámara normal, sin la cámara gigante de tres tiras.",
+b:"Era más barata y fácil de usar. Para mediados de los cincuenta la mayoría de las películas a color en Estados Unidos ya se filmaban así, y el color se volvió lo normal.",
+s:[["Piel cálida","#c99a6a"],["Cielo","#7aa3c4"],["Pasto","#7a9a55"]]},
+{y:"2000",t:"O Brother, Where Art Thou?",k:"Corrección de color digital · Joel y Ethan Coen",c:"#c8a85a",
+a:"Toda la película se escaneó y su color se ajustó en computadora, plano por plano.",
+b:"Se le dio un tono amarillento y seco, como de foto vieja del sur de Estados Unidos. Desde entonces el director puede controlar el color con muchísima precisión.",
+s:[["Ocre seco","#c8a85a"],["Verde apagado","#8f9a5e"],["Cielo pálido","#a9b8b0"]]},
+{y:"2011",t:"El viaje a la luna vuelve a color",k:"Restauración · Lobster Films, Fundación Groupama Gan y Fundación Technicolor",c:"#f0d36b",
+a:"En 1993 apareció en Barcelona una copia coloreada a mano de Le Voyage dans la Lune, muy deteriorada. Después de años de trabajo se restauró digitalmente.",
+b:"Se estrenó en el Festival de Cannes de 2011 con música del dúo francés AIR. Más de cien años después, se volvió a ver con los colores originales.",
+s:[["Amarillo luna","#f0d36b"],["Rojo","#c4473a"],["Azul","#4c6fa8"]]}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+document.getElementById('tl').innerHTML=H.map((h,i)=>`<article class="it" id="h${i}" style="--c:${h.c}">
+<p class="yr">${esc(h.y)}</p><h2>${esc(h.t)}</h2><p class="tec">${esc(h.k)}</p>
+<p><b>Cómo funcionaba.</b> ${esc(h.a)}</p><p><b>Qué cambió.</b> ${esc(h.b)}</p>
+<div class="sw">${h.s.map(s=>`<i style="--s:${s[1]}">${esc(s[0])}</i>`).join('')}</div></article>`).join('');
+const F=[[0,"1895","#e8b34a","#9b6fb0","#2b2018"],[1,"1902","#f0d36b","#c4473a","#24324f"],[2,"1905","#e3d65a","#c96a8a","#20403f"],[3,"1908","#d9a08f","#4f8a5b","#3a1f1a"],[4,"1910s","#c8d4e8","#3f5f94","#18243a"],[6,"1932","#f2e3a0","#d13f3a","#2f6a3a"],[9,"1950","#f0dcc0","#c99a6a","#4a6f8f"]];
+document.getElementById('strip').innerHTML=F.map(f=>`<a class="fr" href="#h${f[0]}"><svg viewBox="0 0 120 90" aria-hidden="true">
+<rect width="120" height="90" fill="${f[4]}"/><circle cx="84" cy="30" r="17" fill="${f[2]}"/><circle cx="78" cy="26" r="3" fill="${f[4]}" opacity=".35"/><circle cx="90" cy="34" r="2" fill="${f[4]}" opacity=".35"/>
+<path d="M0 70 Q30 56 60 66 T120 62 V90 H0Z" fill="${f[3]}"/><path d="M0 80 Q40 70 80 78 T120 76 V90 H0Z" fill="#000" opacity=".25"/></svg><span>${f[1]}</span></a>`).join('');
+}
+</script>
+</body>
+</html>
