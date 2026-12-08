@@ -6,7 +6,7 @@
 <title>Maqueta diario</title>
 <meta name="claude:search" content="Maqueta de una app de diario personal para celular, inspirada en las agendas de una página por día. Muestra la página del día sobre papel cuadriculado tenue con pregunta del día, ánimo, pendientes, horario y entradas con etiquetas, más stickers, washi tape y fotos que se arrastran. Compara dos navegaciones: pestañas laterales y barra inferior.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&family=Cutive+Mono&family=Special+Elite&family=DM+Mono:wght@400&family=Spectral:ital,wght@0,400;1,400&family=Jost:wght@400&family=Karla:wght@400&family=Homemade+Apple&family=Nothing+You+Could+Do&family=Reenie+Beanie&family=Kalam:wght@400&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tranquila, íntima, de papelería; letra chica, mucho aire
    IDEA: una agenda de una página por día, de papel crema con cuadrícula de 3.7 mm
@@ -18,12 +18,22 @@
 --ink:#3B2F27;--soft:#8C7B6B;--line:rgba(59,47,39,.16);
 --vino:#7B2D3B;--tinta:#24344F;--red:#B5352B;
 --terra:#C46F4E;--mostaza:#D2A04A;--salvia:#8DA287;--rosa:#C68C90;--bruma:#7F8EA5;
---serif:"Cormorant Garamond",Georgia,serif;--mono:"Courier Prime","Courier New",monospace;--hand:"Caveat","Bradley Hand",cursive}
+--serif:"Cormorant Garamond",Georgia,serif;--mono:"Cutive Mono","Courier New",monospace;--hand:"Caveat","Bradley Hand",cursive}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--desk);color:var(--ink);font:15px/1.5 var(--serif);overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.switch{display:none}
+.topbar{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:8px 10px;background:#1F1B18}
+.topbar button{min-height:36px;border-radius:8px;padding:0 16px;color:#F3EADB;font:500 16px var(--serif);border:1px solid rgba(255,255,255,.2)}
+.fp{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(440px,100%);max-height:50dvh;overflow:auto;background:var(--paper);border-radius:16px 16px 0 0;padding:14px 14px 22px;box-shadow:0 -12px 40px -10px rgba(40,25,10,.5);z-index:30;display:none}
+.fp.open{display:block}
+.fp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.fp-h p{margin:0;font:italic 500 19px var(--serif)}
+.fp-h button{min-height:36px;padding:0 14px;border-radius:8px;background:var(--tinta);color:#F9F4EA;font:500 15px var(--serif)}
+.fopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fo{border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:left;background:#FFFDF8;min-height:62px;line-height:1.25}
+.fo.on{border-color:var(--vino);box-shadow:0 0 0 1px var(--vino)}
+.fo b{display:block;font:500 12px var(--serif);color:var(--soft);margin-top:4px}
 .stage{display:flex;gap:56px;justify-content:center;align-items:flex-start;padding:40px 20px 60px;flex-wrap:wrap}
 figure{margin:0}
 figcaption{font:italic 500 22px/1.2 var(--serif);text-align:center;margin-bottom:14px;color:var(--ink)}
@@ -60,6 +70,11 @@ h1{font:500 40px/1 var(--serif);margin:4px 0 2px;letter-spacing:-.01em}
 .dot{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px;font:10px var(--mono);color:var(--soft)}
 .dot i{width:24px;height:24px;border-radius:50%;background:var(--c);opacity:.85;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08);transition:transform .15s}
 .dot.on i{outline:1.5px solid var(--ink);outline-offset:3px;opacity:1}
+.mlog{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.mlog em{font:italic 14px var(--serif);color:var(--soft);margin-right:2px}
+.mchip{display:flex;align-items:center;gap:5px;min-height:28px;padding:0 9px 0 6px;border-radius:20px;background:color-mix(in srgb,var(--c) 22%,#FFFDF8);font:italic 15px var(--serif)}
+.mchip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.mchip time{font:11px var(--mono);font-style:normal;color:var(--soft)}
 .dot.on{color:var(--ink)}
 
 /* horario + pendientes */
@@ -69,7 +84,7 @@ h1{font:500 40px/1 var(--serif);margin:4px 0 2px;letter-spacing:-.01em}
 .blk{position:absolute;left:22px;right:0;border-radius:3px;background:color-mix(in srgb,var(--c) 30%,transparent);border-left:2.5px solid var(--c);padding:3px 5px;font:11px/1.2 var(--mono);color:var(--ink);overflow:hidden}
 .blk small{display:block;font-size:9.5px;color:var(--soft)}
 .todo{list-style:none;margin:0;padding:0}
-.todo li{display:flex;gap:8px;align-items:flex-start;font:13px/1.35 var(--mono);padding:4px 0}
+.todo li{display:flex;gap:8px;align-items:flex-start;font:calc(13px*var(--ms,1))/1.35 var(--mono);padding:4px 0}
 .ck{flex:none;width:14px;height:14px;border:1.3px solid var(--ink);border-radius:2px;margin-top:2px;position:relative}
 .done .ck::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid var(--vino);border-width:0 2px 2px 0;transform:rotate(40deg)}
 .done span{text-decoration:line-through;text-decoration-color:var(--vino);color:var(--soft)}
@@ -82,10 +97,10 @@ h1{font:500 40px/1 var(--serif);margin:4px 0 2px;letter-spacing:-.01em}
 .fn{margin-left:auto;font:italic 11px var(--serif);color:var(--soft)}
 .entry p{margin:0}
 .f-serif p{font:400 16px/1.4 var(--serif)}
-.f-mono p{font:13px/1.5 var(--mono)}
-.f-hand p{font:400 20px/1.15 var(--hand)}
+.f-mono p{font:calc(13px*var(--ms,1))/1.5 var(--mono)}
+.f-hand p{font:400 calc(20px*var(--hs,1))/1.2 var(--hand)}
 mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:2px;background:color-mix(in srgb,var(--h) 45%,transparent)}
-.note{position:absolute;font:600 18px/1 var(--hand);color:var(--red);transform:rotate(-6deg);white-space:nowrap;pointer-events:none}
+.note{position:absolute;font:600 calc(18px*var(--hs,1))/1 var(--hand);color:var(--red);transform:rotate(-6deg);white-space:nowrap;pointer-events:none}
 .sample{font:italic 12px var(--serif);color:var(--soft);margin:14px 0 0}
 
 /* stickers */
@@ -112,20 +127,26 @@ mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decorati
 .sheet{position:absolute;left:12px;right:12px;bottom:92px;background:var(--paper);border-radius:14px;padding:12px 14px 14px;box-shadow:0 18px 40px -12px rgba(40,25,10,.5);z-index:8;display:none}
 .tabs .sheet{right:44px}
 .sheet.open{display:block}
-.sheet p{margin:0 0 8px;font:600 13px var(--serif);font-variant:small-caps;letter-spacing:.07em;color:var(--vino)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font:12px var(--mono);border:1px solid var(--line);border-radius:20px;padding:7px 11px;background:#FFFDF8}
+.sheet{max-height:72%;overflow:auto;padding:14px 16px 16px}
+.sh-t{font:italic 500 20px var(--serif);margin:0 0 2px}
+.sheet .lbl{margin:14px 0 6px}
+.wr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.wr button{display:flex;align-items:center;gap:10px;min-height:44px;font:17px var(--serif);border-bottom:1px dotted var(--line);text-align:left}
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dec button{aspect-ratio:1;border-radius:10px;background:#FFFDF8;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:italic 16px var(--serif);box-shadow:0 2px 0 rgba(59,47,39,.06)}
+.ph{display:flex;gap:26px;justify-content:center;padding:4px 0 2px}
+.ph button{display:flex;flex-direction:column;align-items:center;gap:8px;font:italic 16px var(--serif)}
+.mpola{background:#fff;padding:5px 5px 14px;box-shadow:0 3px 6px rgba(60,40,20,.2);transform:rotate(-5deg)}
+.mpola i,.mst i{display:block;width:56px;height:56px;background:linear-gradient(#C9B6C4,#F0D9C4 55%,#7F8EA5 56%)}
+.mst{padding:5px;background:#FBF6EC;transform:rotate(4deg);filter:drop-shadow(0 3px 3px rgba(60,40,20,.2));-webkit-mask:radial-gradient(circle,transparent 2.2px,#000 2.6px) -3.5px -3.5px/7px 7px,linear-gradient(#000,#000) 3.5px 3.5px/calc(100% - 7px) calc(100% - 7px) no-repeat;mask:radial-gradient(circle,transparent 2.2px,#000 2.6px) -3.5px -3.5px/7px 7px,linear-gradient(#000,#000) 3.5px 3.5px/calc(100% - 7px) calc(100% - 7px) no-repeat}
+.mst i{background:linear-gradient(#E7C49A,#F4E3C6 55%,#8DA287 56%)}
 
 @media (max-width:899px){
   body{background:var(--kraft)}
-  .switch{display:flex;gap:4px;margin:0;padding:8px 10px;background:#1F1B18;position:relative;z-index:10}
-  .switch button{flex:1;min-height:36px;border-radius:8px;color:#D9CBB3;font:500 15px var(--serif)}
-  .switch button.on{background:var(--paper);color:var(--ink)}
   .stage{display:block;padding:0}
   figcaption{display:none}
   .phone{width:100%;height:calc(100dvh - 52px);border:0;border-radius:0;box-shadow:none}
   .app{padding-top:6px}
-  body[data-v=tabs] #pB,body[data-v=bar] #pA{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -133,14 +154,13 @@ mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decorati
 <body data-v="tabs">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
 
-<div class="switch" role="tablist">
-  <button class="on" data-v="tabs">Pestañas laterales</button>
-  <button data-v="bar">Barra inferior</button>
-</div>
+<div class="topbar"><button id="fpBtn">Probar tipografías</button></div>
+<div class="fp" id="fp"><div class="fp-h"><p>Tipografías</p><button id="fpClose">Listo</button></div>
+<p class="lbl">letra de apoyo · horas, pendientes, etiquetas</p><div class="fopts" id="foM"></div>
+<p class="lbl">letra a mano · notas y entradas manuscritas</p><div class="fopts" id="foH"></div></div>
 
 <div class="stage">
-  <figure id="pA"><figcaption>Opción 1 · Pestañas laterales<small>como el índice de la Hobonichi</small></figcaption><div class="phone"><div class="app tabs"></div></div></figure>
-  <figure id="pB"><figcaption>Opción 2 · Barra inferior<small>como Sonder</small></figcaption><div class="phone"><div class="app bar"></div></div></figure>
+  <figure id="pA"><figcaption>Página del día<small>con pestañas laterales</small></figcaption><div class="phone"><div class="app tabs"></div></div></figure>
 </div>
 
 <script>
@@ -174,15 +194,15 @@ function page(k){
   <div class="dhead"><div><p class="meta">semana 50 · día 342</p><h1>Martes</h1><p class="dsub">ocho de diciembre</p></div>
   <div class="dstamp"><span>DIC</span><b>08</b><span>2026</span></div></div>
   <p class="lbl">pregunta del día</p><p class="q">¿Qué cosa pequeña te hizo sonreír hoy?</p>
-  <p class="lbl">ánimo</p><div class="dots">${moods.map(([n,c],i)=>`<button class="dot${i==3?' on':''}" style="--c:var(${c})"><i></i>${n}</button>`).join('')}</div>
+  <p class="lbl">ánimo</p><div class="dots">${moods.map(([n,c],i)=>`<button class="dot" data-m="${i}" style="--c:var(${c})"><i></i>${n}</button>`).join('')}</div><div class="mlog"></div>
   <div class="day"><div><p class="lbl">horario</p><div class="hcol">${hrs.join('')}${bl}</div></div>
   <div><p class="lbl">pendientes</p><ul class="todo">${todos.map(([d,t])=>`<li class="${d?'done':''}"><button class="ck" aria-label="marcar"></button><span>${t}</span></li>`).join('')}</ul>
   <div class="entry f-mono" style="margin-top:14px"><div class="em"><time>08:42</time><span class="tag" style="--tag:var(--terra)">mañana</span></div><p>Mañana fría, café de olla y la luz entrando chueca por la ventana.</p></div></div></div>
   <p class="lbl">entradas</p>
   <div class="entry f-serif"><div class="em"><time>13:20</time><span class="tag">ideas</span><span class="fn">Cormorant</span></div><p>Pensé que el capítulo podría empezar con una caminata y no con los datos. <mark style="--h:var(--mostaza)">Contar el lugar antes de explicarlo.</mark></p></div>
-  <div class="entry f-hand"><div class="em"><time>17:05</time><span class="tag" style="--tag:var(--salvia)">lugares</span><span class="fn">Caveat</span></div><p>Encontré una librería de viejo en la esquina y me traje un libro de botánica de 1962.</p><span class="note" style="right:4px;bottom:-6px">¡volver pronto!</span></div>
-  <div class="entry f-mono"><div class="em"><time>21:30</time><span class="tag" style="--tag:var(--vino)">gratitud</span><span class="fn">Courier Prime</span></div><p>Que A. me esperó con <mark style="--h:var(--rosa)">pan dulce</mark> y que el día no fue perfecto pero fue <mark style="--h:var(--salvia)">bueno</mark>.</p></div>
-  <p class="sample">Contenido de ejemplo. Los stickers se pueden arrastrar.</p>
+  <div class="entry f-hand"><div class="em"><time>17:05</time><span class="tag" style="--tag:var(--salvia)">lugares</span><span class="fn fnH"></span></div><p>Encontré una librería de viejo en la esquina y me traje un libro de botánica de 1962.</p><span class="note" style="right:4px;bottom:-6px">¡volver pronto!</span></div>
+  <div class="entry f-mono"><div class="em"><time>21:30</time><span class="tag" style="--tag:var(--vino)">gratitud</span><span class="fn fnM"></span></div><p>Que A. me esperó con <mark style="--h:var(--rosa)">pan dulce</mark> y que el día no fue perfecto pero fue <mark style="--h:var(--salvia)">bueno</mark>.</p></div>
+  <p class="sample">Contenido de ejemplo. Toca un ánimo para registrarlo con la hora; toca la pastilla para quitarlo. Los stickers se arrastran.</p>
   ${S('',-10,-8,-4,'<div class="washi" style="--w1:#C68C90;--w2:#F3DCD6"></div>')}
   ${S('',240,180,12,ginkgo)}
   ${S('',168,790,-9,ticket)}
@@ -191,25 +211,41 @@ function page(k){
   ${S('',34,1250,-5,`<div style="position:relative">${pola(k)}<div class="washi" style="position:absolute;top:-9px;left:22px;--w1:rgba(141,162,135,.9);--w2:#EEF0E2;transform:rotate(-4deg)"></div></div>`)}
   </article>`;
 }
-const sheet=`<div class="sheet"><p>agregar a hoy</p><div class="chips">${['Entrada','Pendiente','Bloque de horario','Sticker','Washi tape','Sello','Foto polaroid','Foto estampilla','Resaltador'].map(c=>`<span>${c}</span>`).join('')}</div></div>`;
+const L=(d)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B2D3B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const wr=[['Entrada',L('<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>')],['Pendiente',L('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/>')],['Horario',L('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>')],['Resaltador',L('<path d="m14 4 6 6-8 8H6v-6z"/><path d="M4 21h10" stroke="#D2A04A" stroke-width="3"/>')]];
+const sheet=`<div class="sheet"><p class="sh-t">Agregar a hoy</p>
+<p class="lbl">escribir</p><div class="wr">${wr.map(([t,i])=>`<button>${i}${t}</button>`).join('')}</div>
+<p class="lbl">decorar</p><div class="dec"><button><span style="transform:scale(.8)">${flower}</span>sticker</button><button><span class="washi" style="--w1:#C68C90;--w2:#F3DCD6;width:56px;transform:rotate(-8deg)"></span>washi</button><button>${ico.stk.replace(/26/g,'40')}sello</button></div>
+<p class="lbl">fotos de tu galería</p><div class="ph"><button><span class="mpola"><i></i></span>polaroid</button><button><span style="display:block;transform:rotate(4deg) scale(.7);margin:-14px -12px -10px;filter:drop-shadow(0 3px 3px rgba(60,40,20,.2))">${stamp('m')}</span>estampilla</button></div></div>`;
 const head=`<header class="ah"><span class="brand">tu diario<small>nombre por definir</small></span><span class="ah-r"><button class="ib" aria-label="Buscar">${ico.search}</button><span class="mini"><small>dic</small>8</span></span></header>`;
 const navA=`<nav class="side-tabs">${[['hoy','--vino',1],['semana','--salvia'],['mes','--mostaza'],['stickers','--bruma']].map(([t,c,on])=>`<button class="${on?'on':''}" style="--c:var(${c})">${t}</button>`).join('')}</nav><button class="fab add-btn" aria-label="Agregar">${ico.plus}</button>`;
-const navB=`<nav class="botbar"><button class="bi on">${ico.hoy}hoy</button><button class="bi">${ico.sem}semana</button><button class="bi add"><span class="plus add-btn">${ico.plus}</span></button><button class="bi">${ico.mes}mes</button><button class="bi">${ico.stk}stickers</button></nav>`;
-
-const [a,b]=document.querySelectorAll('.app');
+const a=document.querySelector('.app');
 a.innerHTML=head+`<div class="scroll">${page('a')}</div>`+navA+sheet;
-b.innerHTML=head+`<div class="scroll">${page('b')}</div>`+sheet+navB;
+/* ánimos múltiples */
+const log=[[3,'08:40'],[2,'15:10']];
+const pad=n=>String(n).padStart(2,'0');
+function drawMood(){a.querySelector('.mlog').innerHTML=(log.length?'<em>hoy:</em>':'')+log.map(([m,t],j)=>`<button class="mchip" data-j="${j}" style="--c:var(${moods[m][1]})"><i></i>${moods[m][0]} <time>${t}</time></button>`).join('');
+a.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',log.some(l=>l[0]==d.dataset.m)))}
+drawMood();
+/* tipografías */
+const FM=[['Cutive Mono','máquina fina',1.08],['Special Elite','máquina gastada',1],['DM Mono','mono moderna',.95],['Spectral','serif de libro',1.1],['Jost','sans geométrica',1.05],['Karla','sans suave',1.05]];
+const FH=[['Caveat','actual',1],['Homemade Apple','pluma cursiva',.62],['Nothing You Could Do','lápiz suelto',.72],['Reenie Beanie','plumón',1.05],['Kalam','bolígrafo',.78],['Patrick Hand','letra de molde',.85]];
+const fo=(arr,id,v,sv)=>{const el=document.getElementById(id);el.innerHTML=arr.map(([f,d,z],i)=>`<button class="fo${i?'':' on'}" data-i="${i}" style="font-family:'${f}';font-size:${Math.round((v=='--hand'?19:14)*z)}px">Café de olla, 8:42<b>${f} · ${d}</b></button>`).join('');
+const set=i=>{const [f,,z]=arr[i];document.documentElement.style.setProperty(v,`"${f}",serif`);document.documentElement.style.setProperty(sv,z);document.querySelectorAll(v=='--hand'?'.fnH':'.fnM').forEach(x=>x.textContent=f);el.querySelectorAll('.fo').forEach((b,j)=>b.classList.toggle('on',j==i))};
+el.onclick=e=>{const b=e.target.closest('.fo');if(b)set(+b.dataset.i)};set(0)};
+fo(FM,'foM','--mono','--ms');fo(FH,'foH','--hand','--hs');
+document.getElementById('fpBtn').onclick=()=>document.getElementById('fp').classList.toggle('open');
+document.getElementById('fpClose').onclick=()=>document.getElementById('fp').classList.remove('open');
 
 document.addEventListener('click',e=>{
   const t=e.target;
-  const sw=t.closest('.switch button');
-  if(sw){document.body.dataset.v=sw.dataset.v;document.querySelectorAll('.switch button').forEach(x=>x.classList.toggle('on',x===sw));return}
-  const d=t.closest('.dot');if(d){d.parentNode.querySelectorAll('.dot').forEach(x=>x.classList.toggle('on',x===d));return}
+  const d=t.closest('.dot');if(d){const n=new Date();log.push([+d.dataset.m,pad(n.getHours())+':'+pad(n.getMinutes())]);drawMood();return}
+  const mc=t.closest('.mchip');if(mc){log.splice(+mc.dataset.j,1);drawMood();return}
   const c=t.closest('.todo li');if(c){c.classList.toggle('done');return}
-  const add=t.closest('.add-btn,.bi.add');const app=t.closest('.app');
+  const add=t.closest('.add-btn');const app=t.closest('.app');
   if(add&&app){app.querySelector('.sheet').classList.toggle('open');return}
   if(app&&!t.closest('.sheet'))app.querySelector('.sheet').classList.remove('open');
-  const tb=t.closest('.side-tabs button,.bi:not(.add)');if(tb){tb.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===tb))}
+  const tb=t.closest('.side-tabs button');if(tb){tb.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===tb))}
 });
 let drag=null;
 document.addEventListener('pointerdown',e=>{const s=e.target.closest('.stk');if(!s)return;e.preventDefault();s.setPointerCapture(e.pointerId);drag={s,x:e.clientX,y:e.clientY,l:s.offsetLeft,t:s.offsetTop};s.classList.add('drag')});
