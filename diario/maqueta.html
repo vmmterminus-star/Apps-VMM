@@ -3,133 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Maqueta diario</title>
-<meta name="claude:search" content="Maqueta de una app de diario personal para celular, inspirada en las agendas de una página por día. Muestra la página del día sobre papel cuadriculado tenue con pregunta del día, ánimo, pendientes, horario y entradas con etiquetas, más stickers, washi tape y fotos que se arrastran. Compara dos navegaciones: pestañas laterales y barra inferior.">
+<title>Journal</title>
+<meta name="claude:search" content="Maqueta de una app de diario personal para celular, inspirada en las agendas de una página por día. La página del día va sobre papel cuadriculado tenue y el texto se escribe sobre los renglones: pregunta del día, varios registros de ánimo, pendientes, horario y entradas con etiquetas. Lleva stickers, washi tape y fotos que se arrastran, pestañas laterales y un probador de tipografías.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&family=Cutive+Mono&family=Special+Elite&family=DM+Mono:wght@400&family=Spectral:ital,wght@0,400;1,400&family=Jost:wght@400&family=Karla:wght@400&family=Homemade+Apple&family=Nothing+You+Could+Do&family=Reenie+Beanie&family=Kalam:wght@400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&family=EB+Garamond:ital@0;1&family=Spectral:ital@0;1&family=Jost&family=Karla&family=Cutive+Mono&family=Special+Elite&family=DM+Mono&family=Homemade+Apple&family=Nothing+You+Could+Do&family=Reenie+Beanie&family=Kalam&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tranquila, íntima, de papelería; letra chica, mucho aire
-   IDEA: una agenda de una página por día, de papel crema con cuadrícula de 3.7 mm
+/* VOICE: tranquila, íntima, de papelería; letra chica sobre renglones reales
+   IDEA: agenda de una página por día, papel crema con cuadrícula de 3.7 mm (14 px) donde cada renglón es un cuadro
    PICTURE: la página del día con stickers vintage encima (boleto, ginkgo, estampilla, polaroid)
-   COLOUR+TYPE: crema y café tinta, vino de acento, azul tinta para sellos; Cormorant, Courier Prime, Caveat
-   LAYOUT: dos teléfonos lado a lado en compu; en celular uno a pantalla completa con selector */
+   COLOUR+TYPE: crema y café tinta, vino de acento, azul tinta para sellos; Cormorant por default en todo, elegible
+   LAYOUT: teléfono con pestañas laterales; en celular a pantalla completa */
 :root{color-scheme:light;
---desk:#DCCFB8;--kraft:#EDE4D3;--paper:#F9F4EA;--grid:rgba(96,84,70,.085);
+--desk:#DCCFB8;--kraft:#EDE4D3;--paper:#F9F4EA;--grid:rgba(96,84,70,.1);
 --ink:#3B2F27;--soft:#8C7B6B;--line:rgba(59,47,39,.16);
 --vino:#7B2D3B;--tinta:#24344F;--red:#B5352B;
 --terra:#C46F4E;--mostaza:#D2A04A;--salvia:#8DA287;--rosa:#C68C90;--bruma:#7F8EA5;
---serif:"Cormorant Garamond",Georgia,serif;--mono:"Cutive Mono","Courier New",monospace;--hand:"Caveat","Bradley Hand",cursive}
+--serif:"Cormorant Garamond",Georgia,serif;--mono:"Courier Prime","Courier New",monospace;
+--fp:var(--serif);--zp:1;--fa:var(--serif);--za:1;--fh:var(--serif);--zh:1;
+--L:14px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--desk);color:var(--ink);font:15px/1.5 var(--serif);overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.topbar{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:8px 10px;background:#1F1B18}
+p{margin:0}
+
+/* barra de pruebas y probador de letras */
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:center;padding:8px 10px;background:#1F1B18}
 .topbar button{min-height:36px;border-radius:8px;padding:0 16px;color:#F3EADB;font:500 16px var(--serif);border:1px solid rgba(255,255,255,.2)}
-.fp{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(440px,100%);max-height:50dvh;overflow:auto;background:var(--paper);border-radius:16px 16px 0 0;padding:14px 14px 22px;box-shadow:0 -12px 40px -10px rgba(40,25,10,.5);z-index:30;display:none}
+.fp{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(440px,100%);max-height:52dvh;overflow:auto;background:var(--paper);border-radius:16px 16px 0 0;padding:14px 14px 22px;box-shadow:0 -12px 40px -10px rgba(40,25,10,.5);z-index:30;display:none}
 .fp.open{display:block}
-.fp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.fp-h p{margin:0;font:italic 500 19px var(--serif)}
+.fp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.fp-h p{font:italic 500 20px var(--serif)}
 .fp-h button{min-height:36px;padding:0 14px;border-radius:8px;background:var(--tinta);color:#F9F4EA;font:500 15px var(--serif)}
+.roles{display:flex;gap:4px;background:var(--kraft);border-radius:10px;padding:3px;margin-bottom:10px}
+.roles button{flex:1;min-height:38px;border-radius:8px;font:500 15px/1.1 var(--serif);color:var(--soft)}
+.roles button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(60,40,20,.15)}
+.roles small{display:block;font-size:11px;font-style:italic}
 .fopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fo{border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:left;background:#FFFDF8;min-height:62px;line-height:1.25}
+.fo{border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:left;background:#FFFDF8;min-height:58px;line-height:1.25}
 .fo.on{border-color:var(--vino);box-shadow:0 0 0 1px var(--vino)}
 .fo b{display:block;font:500 12px var(--serif);color:var(--soft);margin-top:4px}
-.stage{display:flex;gap:56px;justify-content:center;align-items:flex-start;padding:40px 20px 60px;flex-wrap:wrap}
+
+/* marco */
+.stage{display:flex;justify-content:center;padding:40px 20px 60px}
 figure{margin:0}
-figcaption{font:italic 500 22px/1.2 var(--serif);text-align:center;margin-bottom:14px;color:var(--ink)}
-figcaption small{display:block;font:13px var(--mono);color:var(--soft);font-style:normal;margin-top:4px}
+figcaption{font:italic 500 22px/1.2 var(--serif);text-align:center;margin-bottom:14px}
+figcaption small{display:block;font:italic 14px var(--serif);color:var(--soft);margin-top:2px}
 .phone{width:390px;height:844px;border-radius:54px;border:11px solid #1F1B18;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px rgba(40,25,10,.45)}
 .app{position:relative;height:100%;display:flex;flex-direction:column;background:var(--kraft);padding-top:38px}
-.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 12px 120px;-webkit-overflow-scrolling:touch}
-.tabs .scroll{padding-right:40px}
-.bar .scroll{padding-bottom:40px}
-
-/* encabezado de la app */
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 40px 120px 12px;-webkit-overflow-scrolling:touch}
 .ah{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px}
-.brand{font:italic 500 21px var(--serif);color:var(--ink)}
-.brand small{font:11px var(--mono);font-style:normal;color:var(--soft);margin-left:6px}
+.brand{font:italic 500 24px var(--serif)}
 .ah-r{display:flex;gap:10px;align-items:center}
 .ib{width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
 .mini{width:34px;height:38px;border:1px solid var(--line);border-radius:6px;background:var(--paper);display:grid;place-items:center;font:600 16px/1 var(--serif);padding-top:3px;box-shadow:0 2px 0 rgba(59,47,39,.08)}
-.mini small{font:9px var(--mono);color:var(--vino);text-transform:uppercase}
+.mini small{font:italic 11px var(--serif);color:var(--vino)}
 
-/* la página */
-.page{position:relative;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px;background-position:-1px -1px;border-radius:4px;padding:18px 14px 250px;box-shadow:0 1px 0 rgba(59,47,39,.06),0 10px 24px -14px rgba(60,40,20,.35)}
-.page::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--vino),var(--vino)) no-repeat;background-size:1px 100%;background-position:10px 0;opacity:.0}
-.meta{font:11px var(--mono);color:var(--soft);margin:0}
-.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-h1{font:500 40px/1 var(--serif);margin:4px 0 2px;letter-spacing:-.01em}
-.dsub{font:italic 400 18px/1.2 var(--serif);color:var(--vino);margin:0;padding-bottom:6px;border-bottom:1px solid var(--vino);display:inline-block}
-.dstamp{color:var(--tinta);border:2px solid currentColor;border-radius:6px;padding:4px 8px 3px;text-align:center;transform:rotate(-7deg);font-family:var(--mono);line-height:1.05;margin:6px 4px 0 0;opacity:.88;filter:url(#rough)}
+/* la página: todo va sobre renglones de 14 px. El contenido empieza 3 px debajo de una línea
+   para que la base de la letra caiga justo en la línea siguiente. */
+.page{position:relative;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--L) var(--L);background-position:-1px -1px;border-radius:4px;padding:16px 14px 266px;box-shadow:0 1px 0 rgba(59,47,39,.06),0 10px 24px -14px rgba(60,40,20,.35);line-height:var(--L)}
+.page,.page p,.page li,.page button{font-family:var(--fp);font-size:calc(13.5px*var(--zp));line-height:var(--L)}
+.up{position:relative;top:5px}
+.meta{font:italic calc(12px*var(--za))/var(--L) var(--fa)!important;color:var(--soft)}
+.dhead{position:relative}
+h1{font:500 calc(40px*var(--zp))/42px var(--fp);margin:0;letter-spacing:-.01em}
+.dsub{font:italic calc(18px*var(--zp))/28px var(--fp)!important;color:var(--vino);display:inline-block;box-shadow:0 1px 0 var(--vino)}
+.dstamp{position:absolute;right:4px;top:4px;color:var(--tinta);border:2px solid currentColor;border-radius:6px;padding:4px 8px 3px;text-align:center;transform:rotate(-7deg);font-family:var(--mono);line-height:1.05;opacity:.88;filter:url(#rough)}
 .dstamp span{display:block;font-size:10px;letter-spacing:.12em}
-.dstamp b{display:block;font-size:26px;letter-spacing:.02em}
-.lbl{font:600 13px/1 var(--serif);font-variant:small-caps;letter-spacing:.07em;color:var(--vino);margin:22px 0 8px;display:flex;align-items:center;gap:8px}
-.lbl::after{content:"";flex:1;height:1px;background:var(--line)}
-.q{font:italic 400 21px/1.25 var(--serif);margin:0;max-width:26ch}
-.dots{display:flex;gap:6px}
-.dot{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px;font:10px var(--mono);color:var(--soft)}
-.dot i{width:24px;height:24px;border-radius:50%;background:var(--c);opacity:.85;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08);transition:transform .15s}
-.dot.on i{outline:1.5px solid var(--ink);outline-offset:3px;opacity:1}
-.mlog{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
-.mlog em{font:italic 14px var(--serif);color:var(--soft);margin-right:2px}
-.mchip{display:flex;align-items:center;gap:5px;min-height:28px;padding:0 9px 0 6px;border-radius:20px;background:color-mix(in srgb,var(--c) 22%,#FFFDF8);font:italic 15px var(--serif)}
-.mchip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.mchip time{font:11px var(--mono);font-style:normal;color:var(--soft)}
+.dstamp b{display:block;font-size:26px}
+.lbl{font:600 calc(13px*var(--zp))/var(--L) var(--fp)!important;font-variant:small-caps!important;letter-spacing:.07em;color:var(--vino);margin-top:28px;display:flex;align-items:flex-start;gap:8px;height:var(--L);position:relative;top:-3px}
+.lbl::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+.q{font:italic calc(20px*var(--zp))/28px var(--fp)!important;max-width:24ch}
+
+/* ánimo */
+.dots{display:flex;gap:4px;margin-top:14px;height:42px}
+.dot{display:flex;flex-direction:column;align-items:center;gap:0;padding-top:1px;width:46px;color:var(--soft);font-style:italic!important;font-size:calc(12.5px*var(--zp))!important}
+.dot i{width:24px;height:24px;border-radius:50%;background:var(--c);opacity:.85;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.dot.on i{outline:1.5px solid var(--ink);outline-offset:2px;opacity:1}
 .dot.on{color:var(--ink)}
+.mlog{display:flex;flex-wrap:wrap;gap:0 6px;margin-top:14px;align-items:center;min-height:28px}
+.mlog em{color:var(--soft);margin-right:2px;line-height:28px}
+.page .mchip{display:flex;align-items:center;gap:5px;height:24px;margin:2px 0;padding:0 9px 0 7px;border-radius:20px;background:color-mix(in srgb,var(--c) 22%,#FFFDF8);font-style:italic}
+.mchip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.mchip time{font:calc(11.5px*var(--za)) var(--fa);font-style:normal;color:var(--soft)}
 
 /* horario + pendientes */
-.day{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;margin-top:4px}
-.hcol{position:relative;height:448px;margin-top:2px}
-.hr{position:absolute;left:0;right:0;height:28px;border-top:1px dashed rgba(59,47,39,.14);font:10px/1 var(--mono);color:var(--soft);padding-top:2px}
-.blk{position:absolute;left:22px;right:0;border-radius:3px;background:color-mix(in srgb,var(--c) 30%,transparent);border-left:2.5px solid var(--c);padding:3px 5px;font:11px/1.2 var(--mono);color:var(--ink);overflow:hidden}
-.blk small{display:block;font-size:9.5px;color:var(--soft)}
+.day{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px}
+.hcol{position:relative;top:-3px;height:448px}
+.hr{position:absolute;left:0;padding-top:3px;font:calc(11.5px*var(--za))/var(--L) var(--fa);color:var(--soft)}
+.blk{position:absolute;left:20px;right:0;border-radius:2px;background:color-mix(in srgb,var(--c) 28%,transparent);border-left:2.5px solid var(--c);padding:3px 4px 0;font:calc(12.5px*var(--za))/var(--L) var(--fa);overflow:hidden}
+.blk small{display:block;font-size:.85em;color:var(--soft)}
 .todo{list-style:none;margin:0;padding:0}
-.todo li{display:flex;gap:8px;align-items:flex-start;font:calc(13px*var(--ms,1))/1.35 var(--mono);padding:4px 0}
-.ck{flex:none;width:14px;height:14px;border:1.3px solid var(--ink);border-radius:2px;margin-top:2px;position:relative}
-.done .ck::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid var(--vino);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.page .todo li{display:flex;gap:7px;align-items:flex-start;font-family:var(--fa);font-size:calc(13.5px*var(--za))}
+.ck{flex:none;width:10px;height:10px;border:1.2px solid var(--ink);border-radius:2px;margin-top:2px;position:relative}
+.done .ck::after{content:"";position:absolute;left:2px;top:-1px;width:3.5px;height:7px;border:solid var(--vino);border-width:0 1.8px 1.8px 0;transform:rotate(40deg)}
 .done span{text-decoration:line-through;text-decoration-color:var(--vino);color:var(--soft)}
 
-/* entradas */
-.entry{position:relative;padding:8px 0 12px;border-bottom:1px dotted var(--line)}
-.em{display:flex;align-items:center;gap:7px;margin-bottom:4px;flex-wrap:wrap}
-.em time{font:11px var(--mono);color:var(--soft)}
-.tag{font:11px/1 var(--mono);color:var(--tag,var(--tinta));border:1px solid currentColor;border-radius:20px;padding:3px 7px 2px}
-.fn{margin-left:auto;font:italic 11px var(--serif);color:var(--soft)}
-.entry p{margin:0}
-.f-serif p{font:400 16px/1.4 var(--serif)}
-.f-mono p{font:calc(13px*var(--ms,1))/1.5 var(--mono)}
-.f-hand p{font:400 calc(20px*var(--hs,1))/1.2 var(--hand)}
+/* entradas: un renglón en blanco entre cada una */
+.entry{position:relative;padding-top:var(--L)}
+.em{display:flex;align-items:flex-start;gap:7px;height:var(--L)}
+.em time{font:calc(11.5px*var(--za))/var(--L) var(--fa);color:var(--soft)}
+.tag{font:calc(10.5px*var(--za))/12px var(--fa);color:var(--tag,var(--tinta));border:1px solid currentColor;border-radius:20px;padding:0 6px;height:var(--L)}
+.fn{margin-left:auto;font:italic 11px/var(--L) var(--serif);color:var(--soft)}
+.page .f-a p{font-family:var(--fa);font-size:calc(13.5px*var(--za))}
+.page .f-h p{font-family:var(--fh);font-size:calc(13.5px*var(--zh))}
 mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:2px;background:color-mix(in srgb,var(--h) 45%,transparent)}
-.note{position:absolute;font:600 calc(18px*var(--hs,1))/1 var(--hand);color:var(--red);transform:rotate(-6deg);white-space:nowrap;pointer-events:none}
-.sample{font:italic 12px var(--serif);color:var(--soft);margin:14px 0 0}
+.note{position:absolute;font:600 calc(16px*var(--zh))/1 var(--fh);color:var(--red);transform:rotate(-6deg);white-space:nowrap;pointer-events:none}
+.page .sample{margin-top:var(--L);font-style:italic;color:var(--soft)}
 
 /* stickers */
-.stk{position:absolute;touch-action:none;cursor:grab;transform:rotate(var(--r,0deg));filter:drop-shadow(0 2px 2px rgba(60,40,20,.22));transition:filter .15s,transform .15s;z-index:3;user-select:none;-webkit-user-select:none}
+.stk{position:absolute;touch-action:none;cursor:grab;transform:rotate(var(--r,0deg));filter:drop-shadow(0 2px 2px rgba(60,40,20,.22));transition:filter .15s,transform .15s;z-index:3;user-select:none;-webkit-user-select:none;line-height:1}
 .stk.drag{cursor:grabbing;transform:rotate(var(--r,0deg)) scale(1.07);filter:drop-shadow(0 8px 10px rgba(60,40,20,.3));z-index:9}
 .stk svg{display:block}
 .pola{background:#FFFDF8;padding:7px 7px 6px;width:118px}
-.pola figcaption{font:400 17px/1 var(--hand);color:var(--ink);text-align:center;margin:6px 0 0}
-.washi{width:78px;height:20px;background:repeating-linear-gradient(90deg,var(--w1) 0 6px,var(--w2) 6px 12px);opacity:.82;clip-path:polygon(0 0,4% 18%,0 36%,4% 54%,0 72%,4% 90%,0 100%,100% 100%,96% 82%,100% 64%,96% 46%,100% 28%,96% 10%,100% 0);filter:none}
-.washi.dots{background:radial-gradient(circle,var(--w1) 1.6px,transparent 2px) 0 0/8px 8px,var(--w2)}
+.pola figcaption{font:400 17px/1 "Caveat",cursive;text-align:center;margin:6px 0 0}
+.washi{display:block;width:78px;height:20px;background:repeating-linear-gradient(90deg,var(--w1) 0 6px,var(--w2) 6px 12px);opacity:.82;clip-path:polygon(0 0,4% 18%,0 36%,4% 54%,0 72%,4% 90%,0 100%,100% 100%,96% 82%,100% 64%,96% 46%,100% 28%,96% 10%,100% 0)}
 
-/* navegación A: pestañas laterales */
+/* pestañas laterales */
 .side-tabs{position:absolute;right:0;top:132px;display:flex;flex-direction:column;gap:5px;z-index:5}
 .side-tabs button{writing-mode:vertical-rl;width:28px;height:72px;border-radius:9px 0 0 9px;background:var(--c);color:#FDF8EF;font:600 14px/1 var(--serif);font-variant:small-caps;letter-spacing:.08em;box-shadow:-2px 2px 4px -2px rgba(60,40,20,.35);transition:width .15s}
 .side-tabs button.on{width:34px}
 .fab{position:absolute;right:46px;bottom:26px;width:54px;height:54px;border-radius:50%;background:var(--tinta);color:#F9F4EA;display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(36,52,79,.6);z-index:6}
-/* navegación B: barra inferior */
-.botbar{position:relative;z-index:6;background:var(--paper);display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:14px 6px 24px;box-shadow:0 -6px 14px -10px rgba(60,40,20,.35)}
-.botbar::before{content:"";position:absolute;left:0;right:0;top:-7px;height:8px;background:var(--paper);clip-path:polygon(0 100%,0 40%,3% 70%,6% 30%,9% 60%,12% 20%,15% 55%,18% 35%,21% 70%,24% 25%,27% 60%,30% 40%,33% 75%,36% 30%,39% 55%,42% 20%,45% 60%,48% 40%,51% 70%,54% 25%,57% 55%,60% 35%,63% 65%,66% 30%,69% 60%,72% 20%,75% 55%,78% 40%,81% 70%,84% 30%,87% 60%,90% 35%,93% 65%,96% 30%,100% 55%,100% 100%)}
-.bi{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12px/1 var(--serif);font-variant:small-caps;letter-spacing:.07em;color:var(--soft);min-height:44px}
-.bi.on{color:var(--vino)}
-.bi.add .plus{width:50px;height:50px;border-radius:50%;background:var(--tinta);color:#F9F4EA;display:grid;place-items:center;margin-top:-26px;box-shadow:0 6px 14px -6px rgba(36,52,79,.6)}
+
 /* menú agregar */
-.sheet{position:absolute;left:12px;right:12px;bottom:92px;background:var(--paper);border-radius:14px;padding:12px 14px 14px;box-shadow:0 18px 40px -12px rgba(40,25,10,.5);z-index:8;display:none}
-.tabs .sheet{right:44px}
+.sheet{position:absolute;left:12px;right:44px;bottom:92px;background:var(--paper);border-radius:14px;padding:14px 16px 16px;box-shadow:0 18px 40px -12px rgba(40,25,10,.5);z-index:8;display:none;max-height:72%;overflow:auto}
 .sheet.open{display:block}
-.sheet{max-height:72%;overflow:auto;padding:14px 16px 16px}
-.sh-t{font:italic 500 20px var(--serif);margin:0 0 2px}
-.sheet .lbl{margin:14px 0 6px}
+.sh-t{font:italic 500 20px var(--serif)}
+.sheet .slbl{font:600 13px/1 var(--serif);font-variant:small-caps;letter-spacing:.07em;color:var(--vino);margin:16px 0 6px;display:flex;gap:8px;align-items:center}
+.sheet .slbl::after{content:"";flex:1;height:1px;background:var(--line)}
 .wr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .wr button{display:flex;align-items:center;gap:10px;min-height:44px;font:17px var(--serif);border-bottom:1px dotted var(--line);text-align:left}
 .dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -137,9 +138,7 @@ mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decorati
 .ph{display:flex;gap:26px;justify-content:center;padding:4px 0 2px}
 .ph button{display:flex;flex-direction:column;align-items:center;gap:8px;font:italic 16px var(--serif)}
 .mpola{background:#fff;padding:5px 5px 14px;box-shadow:0 3px 6px rgba(60,40,20,.2);transform:rotate(-5deg)}
-.mpola i,.mst i{display:block;width:56px;height:56px;background:linear-gradient(#C9B6C4,#F0D9C4 55%,#7F8EA5 56%)}
-.mst{padding:5px;background:#FBF6EC;transform:rotate(4deg);filter:drop-shadow(0 3px 3px rgba(60,40,20,.2));-webkit-mask:radial-gradient(circle,transparent 2.2px,#000 2.6px) -3.5px -3.5px/7px 7px,linear-gradient(#000,#000) 3.5px 3.5px/calc(100% - 7px) calc(100% - 7px) no-repeat;mask:radial-gradient(circle,transparent 2.2px,#000 2.6px) -3.5px -3.5px/7px 7px,linear-gradient(#000,#000) 3.5px 3.5px/calc(100% - 7px) calc(100% - 7px) no-repeat}
-.mst i{background:linear-gradient(#E7C49A,#F4E3C6 55%,#8DA287 56%)}
+.mpola i{display:block;width:56px;height:56px;background:linear-gradient(#C9B6C4,#F0D9C4 55%,#7F8EA5 56%)}
 
 @media (max-width:899px){
   body{background:var(--kraft)}
@@ -151,16 +150,15 @@ mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decorati
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body data-v="tabs">
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
 
 <div class="topbar"><button id="fpBtn">Probar tipografías</button></div>
 <div class="fp" id="fp"><div class="fp-h"><p>Tipografías</p><button id="fpClose">Listo</button></div>
-<p class="lbl">letra de apoyo · horas, pendientes, etiquetas</p><div class="fopts" id="foM"></div>
-<p class="lbl">letra a mano · notas y entradas manuscritas</p><div class="fopts" id="foH"></div></div>
+<div class="roles" id="roles"></div><div class="fopts" id="fopts"></div></div>
 
 <div class="stage">
-  <figure id="pA"><figcaption>Página del día<small>con pestañas laterales</small></figcaption><div class="phone"><div class="app tabs"></div></div></figure>
+  <figure><figcaption>Journal<small>página del día</small></figcaption><div class="phone"><div class="app"></div></div></figure>
 </div>
 
 <script>
@@ -172,68 +170,68 @@ const R=28,H0=7;
 const ico={
   search:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3B2F27" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21" stroke-linecap="round"/></svg>',
   plus:'<svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
-  hoy:'<svg width="26" height="26" viewBox="0 0 32 32"><g fill="#C68C90">'+[0,72,144,216,288].map(a=>`<ellipse cx="16" cy="9" rx="4.6" ry="7" transform="rotate(${a} 16 16)" opacity=".9"/>`).join('')+'</g><circle cx="16" cy="16" r="3.2" fill="#D2A04A"/></svg>',
-  sem:'<svg width="26" height="26" viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="2" fill="#8DA287"/><rect x="7" y="4" width="3.5" height="24" fill="#6E8569"/><path d="M14 11h8M14 15h8M14 19h5" stroke="#F3EEDC" stroke-width="1.3"/></svg>',
-  mes:'<svg width="26" height="26" viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="2" fill="#F3E7D3" stroke="#B9A88F"/><rect x="5" y="7" width="22" height="6" rx="2" fill="#C46F4E"/><g fill="#8C7B6B">'+[0,1,2,3].map(c=>[0,1].map(r=>`<rect x="${9+c*4.5}" y="${16+r*5}" width="2.6" height="2.6"/>`).join('')).join('')+'</g></svg>',
-  stk:'<svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="#24344F" stroke-width="1.8" stroke-dasharray="2.4 1.6"/><circle cx="16" cy="16" r="6.5" fill="none" stroke="#24344F" stroke-width="1.2"/><path d="m16 12.5 1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="#24344F"/></svg>'
+  stk:'<svg width="40" height="40" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="#24344F" stroke-width="1.8" stroke-dasharray="2.4 1.6"/><circle cx="16" cy="16" r="6.5" fill="none" stroke="#24344F" stroke-width="1.2"/><path d="m16 12.5 1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="#24344F"/></svg>'
 };
-/* sticker art */
 const ticket=`<svg width="96" height="52" viewBox="0 0 96 52"><path d="M5 0H91a5 5 0 0 0 5 5V20a6 6 0 0 0 0 12V47a5 5 0 0 0-5 5H5a5 5 0 0 0-5-5V32a6 6 0 0 0 0-12V5a5 5 0 0 0 5-5Z" fill="#C46F4E"/><rect x="8" y="6" width="80" height="40" fill="none" stroke="#F6E4D0" stroke-width=".8" stroke-dasharray="2 2"/><text x="48" y="21" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" font-size="11" letter-spacing="2.5" fill="#FBF0E3">CAMIÓN</text><text x="48" y="31" text-anchor="middle" font-family="Courier Prime,monospace" font-size="6.5" letter-spacing="1" fill="#FBF0E3">RUTA 629 · IDA</text><text x="48" y="41" text-anchor="middle" font-family="Courier Prime,monospace" font-size="7.5" fill="#FBF0E3">Nº 736421</text></svg>`;
-const ginkgo=`<svg width="62" height="70" viewBox="0 0 70 80"><path d="M35 78C35 66 35.5 54 35 42" stroke="#9C7630" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M35 44C19 42 4 31 2 12 14 3 27 2 33 11L35 17 37 11C43 2 56 3 68 12 66 31 51 42 35 44Z" fill="#D2A04A"/><g stroke="#9C7630" stroke-width=".6" opacity=".45" fill="none">${[6,13,20,27,43,50,57,64].map(x=>`<path d="M35 43Q${(35+x)/2} ${30} ${x} ${x<35?14-(35-x)*.1:14-(x-35)*.1}"/>`).join('')}</g></svg>`;
-const flower=`<svg width="46" height="46" viewBox="0 0 48 48"><g fill="#C68C90">${[0,72,144,216,288].map(a=>`<ellipse cx="24" cy="12" rx="7" ry="11" transform="rotate(${a} 24 24)" opacity=".85"/>`).join('')}</g><g stroke="#A86F73" stroke-width=".5" opacity=".6">${[0,72,144,216,288].map(a=>`<path d="M24 22V5" transform="rotate(${a} 24 24)"/>`).join('')}</g><circle cx="24" cy="24" r="4.5" fill="#D2A04A"/><g fill="#9C7630">${[0,60,120,180,240,300].map(a=>`<circle cx="24" cy="21.5" r=".7" transform="rotate(${a} 24 24)"/>`).join('')}</g></svg>`;
+const ginkgo=`<svg width="62" height="70" viewBox="0 0 70 80"><path d="M35 78C35 66 35.5 54 35 42" stroke="#9C7630" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M35 44C19 42 4 31 2 12 14 3 27 2 33 11L35 17 37 11C43 2 56 3 68 12 66 31 51 42 35 44Z" fill="#D2A04A"/><g stroke="#9C7630" stroke-width=".6" opacity=".45" fill="none">${[6,13,20,27,43,50,57,64].map(x=>`<path d="M35 43Q${(35+x)/2} 30 ${x} ${14-Math.abs(35-x)*.1}"/>`).join('')}</g></svg>`;
+const flower=`<svg width="46" height="46" viewBox="0 0 48 48"><g fill="#C68C90">${[0,72,144,216,288].map(a=>`<ellipse cx="24" cy="12" rx="7" ry="11" transform="rotate(${a} 24 24)" opacity=".85"/>`).join('')}</g><g stroke="#A86F73" stroke-width=".5" opacity=".6">${[0,72,144,216,288].map(a=>`<path d="M24 22V5" transform="rotate(${a} 24 24)"/>`).join('')}</g><circle cx="24" cy="24" r="4.5" fill="#D2A04A"/></svg>`;
 const scene=(k,a,b,c,d)=>`<defs><linearGradient id="sk${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#sk${k})"/><circle cx="68" cy="40" r="11" fill="#FBEBD0" opacity=".9"/><path d="M0 70Q22 48 44 64T100 58V100H0Z" fill="${c}"/><path d="M0 82Q30 66 58 80T100 76V100H0Z" fill="${d}"/>`;
 function stamp(k){const W=78,Hh=92,s=7.8;let h='';for(let x=0;x<=W+.1;x+=s)h+=`<circle cx="${x}" cy="0" r="2.7"/><circle cx="${x}" cy="${Hh}" r="2.7"/>`;for(let y=0;y<=Hh+.1;y+=s*1.05)h+=`<circle cx="0" cy="${y}" r="2.7"/><circle cx="${W}" cy="${y}" r="2.7"/>`;
 return `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}"><defs><mask id="pm${k}"><rect width="${W}" height="${Hh}" fill="#fff"/><g fill="#000">${h}</g></mask></defs><g mask="url(#pm${k})"><rect width="${W}" height="${Hh}" fill="#FBF6EC"/><svg x="7" y="7" width="64" height="64" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${scene('s'+k,'#E7C49A','#F4E3C6','#8DA287','#6E7F69')}<rect width="100" height="100" fill="#C46F4E" opacity=".12"/></svg><text x="10" y="84" font-family="Courier Prime,monospace" font-size="7" fill="#24344F" letter-spacing="1">CORREOS</text><text x="68" y="85" text-anchor="end" font-family="Cormorant Garamond,serif" font-size="13" font-weight="600" fill="#7B2D3B">5</text></g></svg>`}
-const pola=k=>`<div class="pola"><svg width="104" height="104" viewBox="0 0 100 100">${scene('p'+k,'#C9B6C4','#F0D9C4','#7F8EA5','#5E6B80')}<rect width="100" height="100" fill="#8a6a3a" opacity=".13"/></svg><figcaption>domingo en el lago</figcaption></div>`;
-const S=(cls,x,y,r,html,st='')=>`<div class="stk ${cls}" style="left:${x}px;top:${y}px;--r:${r}deg;${st}">${html}</div>`;
+const pola=`<div class="pola"><svg width="104" height="104" viewBox="0 0 100 100">${scene('p','#C9B6C4','#F0D9C4','#7F8EA5','#5E6B80')}<rect width="100" height="100" fill="#8a6a3a" opacity=".13"/></svg><figcaption>domingo en el lago</figcaption></div>`;
+const S=(x,y,r,html)=>`<div class="stk" style="left:${x}px;top:${y}px;--r:${r}deg">${html}</div>`;
 
-function page(k){
-  const hrs=[];for(let h=H0;h<=22;h++)hrs.push(`<div class="hr" style="top:${(h-H0)*R}px">${h}</div>`);
-  const bl=blocks.map(([s,e,t,c,lab])=>`<div class="blk" style="--c:var(${c});top:${(s-H0)*R+1}px;height:${(e-s)*R-2}px">${t}${lab&&(e-s)>1?`<small>${lab}</small>`:''}</div>`).join('');
-  return `<article class="page">
-  <div class="dhead"><div><p class="meta">semana 50 · día 342</p><h1>Martes</h1><p class="dsub">ocho de diciembre</p></div>
+const hrs=[];for(let h=H0;h<=22;h++)hrs.push(`<div class="hr" style="top:${(h-H0)*R}px">${h}</div>`);
+const bl=blocks.map(([s,e,t,c,lab])=>`<div class="blk" style="--c:var(${c});top:${(s-H0)*R}px;height:${(e-s)*R-1}px">${t}${lab&&(e-s)>1?`<small>${lab}</small>`:''}</div>`).join('');
+const page=`<article class="page">
+  <div class="dhead"><p class="meta">semana 50 · día 342</p><h1 class="up">Martes</h1><p class="dsub up">ocho de diciembre</p>
   <div class="dstamp"><span>DIC</span><b>08</b><span>2026</span></div></div>
-  <p class="lbl">pregunta del día</p><p class="q">¿Qué cosa pequeña te hizo sonreír hoy?</p>
+  <p class="lbl">pregunta del día</p><p class="q up">¿Qué cosa pequeña te hizo sonreír hoy?</p>
   <p class="lbl">ánimo</p><div class="dots">${moods.map(([n,c],i)=>`<button class="dot" data-m="${i}" style="--c:var(${c})"><i></i>${n}</button>`).join('')}</div><div class="mlog"></div>
   <div class="day"><div><p class="lbl">horario</p><div class="hcol">${hrs.join('')}${bl}</div></div>
-  <div><p class="lbl">pendientes</p><ul class="todo">${todos.map(([d,t])=>`<li class="${d?'done':''}"><button class="ck" aria-label="marcar"></button><span>${t}</span></li>`).join('')}</ul>
-  <div class="entry f-mono" style="margin-top:14px"><div class="em"><time>08:42</time><span class="tag" style="--tag:var(--terra)">mañana</span></div><p>Mañana fría, café de olla y la luz entrando chueca por la ventana.</p></div></div></div>
+  <div><p class="lbl">pendientes</p><ul class="todo">${todos.map(([d,t])=>`<li class="${d?'done':''}"><span class="ck"></span><span>${t}</span></li>`).join('')}</ul>
+  <div class="entry f-a"><div class="em"><time>08:42</time><span class="tag" style="--tag:var(--terra)">mañana</span></div><p>Mañana fría, café de olla y la luz entrando chueca por la ventana.</p></div></div></div>
   <p class="lbl">entradas</p>
-  <div class="entry f-serif"><div class="em"><time>13:20</time><span class="tag">ideas</span><span class="fn">Cormorant</span></div><p>Pensé que el capítulo podría empezar con una caminata y no con los datos. <mark style="--h:var(--mostaza)">Contar el lugar antes de explicarlo.</mark></p></div>
-  <div class="entry f-hand"><div class="em"><time>17:05</time><span class="tag" style="--tag:var(--salvia)">lugares</span><span class="fn fnH"></span></div><p>Encontré una librería de viejo en la esquina y me traje un libro de botánica de 1962.</p><span class="note" style="right:4px;bottom:-6px">¡volver pronto!</span></div>
-  <div class="entry f-mono"><div class="em"><time>21:30</time><span class="tag" style="--tag:var(--vino)">gratitud</span><span class="fn fnM"></span></div><p>Que A. me esperó con <mark style="--h:var(--rosa)">pan dulce</mark> y que el día no fue perfecto pero fue <mark style="--h:var(--salvia)">bueno</mark>.</p></div>
+  <div class="entry"><div class="em"><time>13:20</time><span class="tag">ideas</span><span class="fn fnP"></span></div><p>Pensé que el capítulo podría empezar con una caminata y no con los datos. <mark style="--h:var(--mostaza)">Contar el lugar antes de explicarlo.</mark> Me gusta cómo suena eso.</p></div>
+  <div class="entry f-h"><div class="em"><time>17:05</time><span class="tag" style="--tag:var(--salvia)">lugares</span><span class="fn fnH"></span></div><p>Encontré una librería de viejo en la esquina y me traje un libro de botánica de 1962.</p><span class="note" style="right:4px;bottom:-12px">¡volver pronto!</span></div>
+  <div class="entry f-a"><div class="em"><time>21:30</time><span class="tag" style="--tag:var(--vino)">gratitud</span><span class="fn fnA"></span></div><p>Que A. me esperó con <mark style="--h:var(--rosa)">pan dulce</mark> y que el día no fue perfecto pero fue <mark style="--h:var(--salvia)">bueno</mark>.</p></div>
   <p class="sample">Contenido de ejemplo. Toca un ánimo para registrarlo con la hora; toca la pastilla para quitarlo. Los stickers se arrastran.</p>
-  ${S('',-10,-8,-4,'<div class="washi" style="--w1:#C68C90;--w2:#F3DCD6"></div>')}
-  ${S('',240,180,12,ginkgo)}
-  ${S('',168,790,-9,ticket)}
-  ${S('',236,690,14,flower)}
-  ${S('',196,1262,6,stamp(k))}
-  ${S('',34,1250,-5,`<div style="position:relative">${pola(k)}<div class="washi" style="position:absolute;top:-9px;left:22px;--w1:rgba(141,162,135,.9);--w2:#EEF0E2;transform:rotate(-4deg)"></div></div>`)}
-  </article>`;
-}
-const L=(d)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B2D3B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  ${S(-10,-8,-4,'<span class="washi" style="--w1:#C68C90;--w2:#F3DCD6"></span>')}
+  ${S(250,128,12,ginkgo)}
+  ${S(236,520,14,flower)}
+  ${S(168,610,-9,ticket)}
+  ${S(196,1130,6,stamp('a'))}
+  ${S(34,1118,-5,`<div style="position:relative">${pola}<span class="washi" style="position:absolute;top:-9px;left:22px;--w1:rgba(141,162,135,.9);--w2:#EEF0E2;transform:rotate(-4deg)"></span></div>`)}
+</article>`;
+const L=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B2D3B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const wr=[['Entrada',L('<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>')],['Pendiente',L('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/>')],['Horario',L('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>')],['Resaltador',L('<path d="m14 4 6 6-8 8H6v-6z"/><path d="M4 21h10" stroke="#D2A04A" stroke-width="3"/>')]];
 const sheet=`<div class="sheet"><p class="sh-t">Agregar a hoy</p>
-<p class="lbl">escribir</p><div class="wr">${wr.map(([t,i])=>`<button>${i}${t}</button>`).join('')}</div>
-<p class="lbl">decorar</p><div class="dec"><button><span style="transform:scale(.8)">${flower}</span>sticker</button><button><span class="washi" style="--w1:#C68C90;--w2:#F3DCD6;width:56px;transform:rotate(-8deg)"></span>washi</button><button>${ico.stk.replace(/26/g,'40')}sello</button></div>
-<p class="lbl">fotos de tu galería</p><div class="ph"><button><span class="mpola"><i></i></span>polaroid</button><button><span style="display:block;transform:rotate(4deg) scale(.7);margin:-14px -12px -10px;filter:drop-shadow(0 3px 3px rgba(60,40,20,.2))">${stamp('m')}</span>estampilla</button></div></div>`;
-const head=`<header class="ah"><span class="brand">tu diario<small>nombre por definir</small></span><span class="ah-r"><button class="ib" aria-label="Buscar">${ico.search}</button><span class="mini"><small>dic</small>8</span></span></header>`;
-const navA=`<nav class="side-tabs">${[['hoy','--vino',1],['semana','--salvia'],['mes','--mostaza'],['stickers','--bruma']].map(([t,c,on])=>`<button class="${on?'on':''}" style="--c:var(${c})">${t}</button>`).join('')}</nav><button class="fab add-btn" aria-label="Agregar">${ico.plus}</button>`;
+<p class="slbl">escribir</p><div class="wr">${wr.map(([t,i])=>`<button>${i}${t}</button>`).join('')}</div>
+<p class="slbl">decorar</p><div class="dec"><button><span style="transform:scale(.8)">${flower}</span>sticker</button><button><span class="washi" style="--w1:#C68C90;--w2:#F3DCD6;width:56px;transform:rotate(-8deg)"></span>washi</button><button>${ico.stk}sello</button></div>
+<p class="slbl">fotos de tu galería</p><div class="ph"><button><span class="mpola"><i></i></span>polaroid</button><button><span style="display:block;transform:rotate(4deg) scale(.7);margin:-14px -12px -10px;filter:drop-shadow(0 3px 3px rgba(60,40,20,.2))">${stamp('m')}</span>estampilla</button></div></div>`;
+const head=`<header class="ah"><span class="brand">journal</span><span class="ah-r"><button class="ib" aria-label="Buscar">${ico.search}</button><span class="mini"><small>dic</small>8</span></span></header>`;
+const nav=`<nav class="side-tabs">${[['hoy','--vino',1],['semana','--salvia'],['mes','--mostaza'],['stickers','--bruma']].map(([t,c,on])=>`<button class="${on?'on':''}" style="--c:var(${c})">${t}</button>`).join('')}</nav><button class="fab" aria-label="Agregar">${ico.plus}</button>`;
 const a=document.querySelector('.app');
-a.innerHTML=head+`<div class="scroll">${page('a')}</div>`+navA+sheet;
+a.innerHTML=head+`<div class="scroll">${page}</div>`+nav+sheet;
+
 /* ánimos múltiples */
 const log=[[3,'08:40'],[2,'15:10']];
 const pad=n=>String(n).padStart(2,'0');
 function drawMood(){a.querySelector('.mlog').innerHTML=(log.length?'<em>hoy:</em>':'')+log.map(([m,t],j)=>`<button class="mchip" data-j="${j}" style="--c:var(${moods[m][1]})"><i></i>${moods[m][0]} <time>${t}</time></button>`).join('');
 a.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',log.some(l=>l[0]==d.dataset.m)))}
 drawMood();
-/* tipografías */
-const FM=[['Cutive Mono','máquina fina',1.08],['Special Elite','máquina gastada',1],['DM Mono','mono moderna',.95],['Spectral','serif de libro',1.1],['Jost','sans geométrica',1.05],['Karla','sans suave',1.05]];
-const FH=[['Caveat','actual',1],['Homemade Apple','pluma cursiva',.62],['Nothing You Could Do','lápiz suelto',.72],['Reenie Beanie','plumón',1.05],['Kalam','bolígrafo',.78],['Patrick Hand','letra de molde',.85]];
-const fo=(arr,id,v,sv)=>{const el=document.getElementById(id);el.innerHTML=arr.map(([f,d,z],i)=>`<button class="fo${i?'':' on'}" data-i="${i}" style="font-family:'${f}';font-size:${Math.round((v=='--hand'?19:14)*z)}px">Café de olla, 8:42<b>${f} · ${d}</b></button>`).join('');
-const set=i=>{const [f,,z]=arr[i];document.documentElement.style.setProperty(v,`"${f}",serif`);document.documentElement.style.setProperty(sv,z);document.querySelectorAll(v=='--hand'?'.fnH':'.fnM').forEach(x=>x.textContent=f);el.querySelectorAll('.fo').forEach((b,j)=>b.classList.toggle('on',j==i))};
-el.onclick=e=>{const b=e.target.closest('.fo');if(b)set(+b.dataset.i)};set(0)};
-fo(FM,'foM','--mono','--ms');fo(FH,'foH','--hand','--hs');
+
+/* tipografías: [nombre, tipo, escala para caber en el renglón] */
+const FONTS=[['Cormorant Garamond','serif elegante',1],['EB Garamond','serif clásica',.9],['Spectral','serif de libro',.84],['Jost','sans geométrica',.84],['Karla','sans suave',.86],['Cutive Mono','máquina fina',.92],['Special Elite','máquina gastada',.8],['DM Mono','mono moderna',.78],['Caveat','a mano',1.12],['Kalam','bolígrafo',.8],['Patrick Hand','letra de molde',.95],['Reenie Beanie','plumón',1.2],['Nothing You Could Do','lápiz suelto',.74],['Homemade Apple','pluma cursiva',.64]];
+const ROLES=[['p','Principal','títulos y entradas'],['a','Apoyo','horas y pendientes'],['h','A mano','notas manuscritas']];
+const cur={p:0,a:0,h:0};let role='p';
+const root=document.documentElement.style;
+function apply(r){const [f,,z]=FONTS[cur[r]];root.setProperty('--f'+r,`"${f}",Georgia,serif`);root.setProperty('--z'+r,z);document.querySelectorAll('.fn'+r.toUpperCase()).forEach(x=>x.textContent=f)}
+function drawFP(){document.getElementById('roles').innerHTML=ROLES.map(([k,t,d])=>`<button data-r="${k}" class="${k==role?'on':''}">${t}<small>${d}</small></button>`).join('');
+document.getElementById('fopts').innerHTML=FONTS.map(([f,d,z],i)=>`<button class="fo${cur[role]==i?' on':''}" data-i="${i}" style="font-family:'${f}';font-size:${Math.round(17*z)}px">Café de olla, 8:42<b>${f} · ${d}</b></button>`).join('')}
+ROLES.forEach(([k])=>apply(k));drawFP();
+document.getElementById('fp').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;drawFP();return}
+const o=e.target.closest('.fo');if(o){cur[role]=+o.dataset.i;apply(role);drawFP()}});
 document.getElementById('fpBtn').onclick=()=>document.getElementById('fp').classList.toggle('open');
 document.getElementById('fpClose').onclick=()=>document.getElementById('fp').classList.remove('open');
 
@@ -242,10 +240,10 @@ document.addEventListener('click',e=>{
   const d=t.closest('.dot');if(d){const n=new Date();log.push([+d.dataset.m,pad(n.getHours())+':'+pad(n.getMinutes())]);drawMood();return}
   const mc=t.closest('.mchip');if(mc){log.splice(+mc.dataset.j,1);drawMood();return}
   const c=t.closest('.todo li');if(c){c.classList.toggle('done');return}
-  const add=t.closest('.add-btn');const app=t.closest('.app');
-  if(add&&app){app.querySelector('.sheet').classList.toggle('open');return}
-  if(app&&!t.closest('.sheet'))app.querySelector('.sheet').classList.remove('open');
-  const tb=t.closest('.side-tabs button');if(tb){tb.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===tb))}
+  const sh=a.querySelector('.sheet');
+  if(t.closest('.fab')){sh.classList.toggle('open');return}
+  if(!t.closest('.sheet'))sh.classList.remove('open');
+  const tb=t.closest('.side-tabs button');if(tb)tb.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===tb));
 });
 let drag=null;
 document.addEventListener('pointerdown',e=>{const s=e.target.closest('.stk');if(!s)return;e.preventDefault();s.setPointerCapture(e.pointerId);drag={s,x:e.clientX,y:e.clientY,l:s.offsetLeft,t:s.offsetTop};s.classList.add('drag')});
