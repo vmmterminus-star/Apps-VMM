@@ -280,7 +280,7 @@ return `<article class="page short">${head2('mes 12 · 31 días','Diciembre','do
 <p class="lbl">notas del mes</p><p>Cerrar el semestre sin correr.</p><p>Una foto bonita cada semana para la página.</p><p>Leer el libro de botánica.</p>
 ${washi('#D2A04A','#F6E9CC')}</article>`}
 /* biblioteca: tuyos (recortados) + dibujados */
-const LIB=["balanza", "burbujas", "cerillos", "conejo", "estampilla-corazon", "estampilla-gris", "estampilla-peonias", "frase-camino", "frase-poco-a-poco", "gato-acuarela", "gato-negro", "gatos-yinyang", "libro-abierto", "libros", "lucky", "magnolia", "sello-ovalo", "with-love"].map(n=>({src:'stickers/'+n+'.webp'}));
+const LIB=["as-trebol", "balanza", "boleto-frase", "burbujas", "cerillos", "conejo", "destello", "estampilla-corazon", "estampilla-flores", "estampilla-gato-azul", "estampilla-gato-chef", "estampilla-gris", "estampilla-peonias", "estampilla-tulipanes", "frase-camino", "frase-poco-a-poco", "gato-acuarela", "gato-asomado", "gato-negro", "gatos-yinyang", "libro-abierto", "libros", "lucky", "lunas", "magnolia", "nube", "pajaros", "periodico", "sello-ovalo", "with-love"].map(n=>({src:'stickers/'+n+'.webp'}));
 const svgURL=x=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x.includes('xmlns')?x:x.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
 const DRAWN=[ticket,ginkgo,flower,stamp('lib')].map(x=>({src:svgURL(x)}));
 const placed=[];const bcache={};
