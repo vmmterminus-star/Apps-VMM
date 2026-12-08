@@ -142,6 +142,22 @@ mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decorati
 .mbar{height:8px;margin-top:3px;border-radius:4px;background:var(--c);opacity:.85}
 .page .mrow b{font:calc(11.5px*var(--za))/var(--L) var(--fa);color:var(--soft);text-align:right}
 
+/* biblioteca de stickers */
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.stile{aspect-ratio:1;display:block;border-radius:8px;background:rgba(255,253,248,.55);border:1px dashed rgba(59,47,39,.18);padding:8px;cursor:pointer;overflow:hidden}
+.stile img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 2px rgba(60,40,20,.2))}
+.page .stile.upl{display:grid;place-items:center;font-style:italic;color:var(--soft);text-align:center;line-height:1.2}
+.upl b{display:block;font-size:26px;font-weight:400;color:var(--vino)}
+.pick{position:absolute;left:12px;right:44px;bottom:92px;background:var(--paper);border-radius:14px;padding:14px 16px 16px;box-shadow:0 18px 40px -12px rgba(40,25,10,.5);z-index:9;display:none}
+.pick.open{display:block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.po{display:flex;flex-direction:column;align-items:center;gap:6px;font:italic 16px var(--serif);border:1px solid var(--line);border-radius:12px;padding:10px 8px 8px;background:#FFFDF8}
+.po.on{border-color:var(--vino);box-shadow:0 0 0 1px var(--vino);color:var(--vino)}
+.po span{height:110px;width:100%;display:grid;place-items:center;border-radius:8px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
+.po img{max-width:88%;max-height:96px;filter:drop-shadow(0 2px 2px rgba(60,40,20,.25))}
+.go{width:100%;min-height:46px;border-radius:10px;background:var(--tinta);color:#F9F4EA;font:500 17px var(--serif)}
+.stk img{display:block}
+
 /* stickers */
 .stk{position:absolute;touch-action:none;cursor:grab;transform:rotate(var(--r,0deg));filter:drop-shadow(0 2px 2px rgba(60,40,20,.22));transition:filter .15s,transform .15s;z-index:3;user-select:none;-webkit-user-select:none;line-height:1}
 .stk.drag{cursor:grabbing;transform:rotate(var(--r,0deg)) scale(1.07);filter:drop-shadow(0 8px 10px rgba(60,40,20,.3));z-index:9}
@@ -263,10 +279,29 @@ return `<article class="page short">${head2('mes 12 · 31 días','Diciembre','do
 <p class="lbl">ánimo del mes</p>${moods.map(([n,c],i)=>`<div class="mrow"><span>${n}</span><div><div class="mbar" style="--c:var(${c});width:${cnt[i]?Math.max(6,cnt[i]/mx*100):0}%"></div></div><b>${cnt[i]}</b></div>`).join('')}
 <p class="lbl">notas del mes</p><p>Cerrar el semestre sin correr.</p><p>Una foto bonita cada semana para la página.</p><p>Leer el libro de botánica.</p>
 ${washi('#D2A04A','#F6E9CC')}</article>`}
-const VIEWS={hoy:()=>page,semana:weekView,mes:monthView};
+/* biblioteca: tuyos (recortados) + dibujados */
+const LIB=["balanza", "burbujas", "cerillos", "conejo", "estampilla-corazon", "estampilla-gris", "estampilla-peonias", "frase-camino", "frase-poco-a-poco", "gato-acuarela", "gato-negro", "gatos-yinyang", "libro-abierto", "libros", "lucky", "magnolia", "sello-ovalo", "with-love"].map(n=>({src:'stickers/'+n+'.webp'}));
+const svgURL=x=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x.includes('xmlns')?x:x.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
+const DRAWN=[ticket,ginkgo,flower,stamp('lib')].map(x=>({src:svgURL(x)}));
+const placed=[];const bcache={};
+function bordered(src){if(bcache[src])return bcache[src];bcache[src]=new Promise(res=>{const im=new Image();im.onload=()=>{const w=im.naturalWidth||200,h=im.naturalHeight||200,r=Math.round(Math.max(w,h)*.035)+2,c=document.createElement('canvas');c.width=w+2*r;c.height=h+2*r;const x=c.getContext('2d');
+for(let k=0;k<36;k++){const t=k/36*Math.PI*2;x.drawImage(im,r+Math.cos(t)*r,r+Math.sin(t)*r,w,h)}x.globalCompositeOperation='source-in';x.fillStyle='#FFFDF8';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over';x.drawImage(im,r,r,w,h);
+try{res(c.toDataURL('image/png'))}catch(e){res(src)}};im.onerror=()=>res(src);im.src=src});return bcache[src]}
+const tile=(it,i,g)=>`<button class="stile" data-g="${g}" data-i="${i}"><img src="${it.src}" alt="" loading="lazy"></button>`;
+function stickView(){return `<article class="page short">${head2('tu colección','Stickers',`${LIB.length} tuyos · ${DRAWN.length} dibujados`,'MIS','★','2026')}
+<p class="lbl">tuyos</p><div class="sgrid"><label class="stile upl"><span><b>+</b>subir PNG</span><input type="file" accept="image/*" id="upIn" hidden></label>${LIB.map((it,i)=>tile(it,i,'L')).join('')}</div>
+<p class="lbl">dibujados</p><div class="sgrid">${DRAWN.map((it,i)=>tile(it,i,'D')).join('')}</div>
+<p class="sample">Toca uno para elegir con o sin borde y pegarlo en hoy.</p></article>`}
+const placedHTML=()=>placed.map((p,i)=>`<div class="stk" data-pi="${i}" style="left:${p.x}px;top:${p.y}px;--r:${p.r}deg"><img src="${p.src}" style="width:${p.w}px" alt=""></div>`).join('');
+const VIEWS={hoy:()=>page.replace(/<\/article>$/,placedHTML()+'</article>'),semana:weekView,mes:monthView,stickers:stickView};
+let pickIt=null,pickB=0;
+async function openPick(it){pickIt=it;pickB=0;const pk=a.querySelector('.pick');pk.querySelector('[data-b="0"] img').src=it.src;const b=pk.querySelector('[data-b="1"] img');b.src=it.src;pk.querySelectorAll('.po').forEach(x=>x.classList.toggle('on',x.dataset.b=='0'));pk.classList.add('open');b.src=await bordered(it.src)}
+function paste(){const pk=a.querySelector('.pick');const src=pk.querySelector(`[data-b="${pickB}"] img`).src;const im=new Image();im.onload=()=>{const ar=(im.naturalWidth||1)/(im.naturalHeight||1);const w=Math.round(Math.min(170,Math.max(56,110*Math.sqrt(ar))));
+placed.push({src,w,x:Math.round(150-w/2+Math.random()*40-20),y:180+placed.length*24,r:Math.round(Math.random()*16-8)});pk.classList.remove('open');show('hoy');const sc=a.querySelector('.scroll');sc.scrollTop=100};im.src=src}
 function show(v){if(!VIEWS[v])return;const sc=a.querySelector('.scroll');sc.innerHTML=VIEWS[v]();sc.scrollTop=0;if(v=='hoy')drawMood();ROLES.forEach(([k])=>apply(k));requestAnimationFrame(snap);
 a.querySelectorAll('.side-tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v==v))}
-a.innerHTML=head+`<div class="scroll">${page}</div>`+nav+sheet;
+a.innerHTML=head+`<div class="scroll">${page}</div>`+nav+sheet+`<div class="pick"><p class="sh-t">¿Cómo lo quieres?</p><div class="opts"><button class="po on" data-b="0"><span><img alt=""></span>sin borde</button><button class="po" data-b="1"><span><img alt=""></span>con borde</button></div><button class="go">Pegar en hoy</button></div>`;
+a.addEventListener('change',e=>{if(e.target.id!='upIn'||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{LIB.unshift({src:fr.result});show('stickers')};fr.readAsDataURL(e.target.files[0])});
 
 /* ánimos múltiples */
 const log=[[3,'08:40'],[2,'15:10']];
@@ -300,6 +335,10 @@ document.getElementById('fpClose').onclick=()=>document.getElementById('fp').cla
 
 document.addEventListener('click',e=>{
   const t=e.target;
+  const st=t.closest('.stile:not(.upl)');if(st){openPick((st.dataset.g=='L'?LIB:DRAWN)[+st.dataset.i]);return}
+  const po=t.closest('.po');if(po){pickB=+po.dataset.b;a.querySelectorAll('.po').forEach(x=>x.classList.toggle('on',x===po));return}
+  if(t.closest('.go')){paste();return}
+  if(!t.closest('.pick'))a.querySelector('.pick').classList.remove('open');
   const d=t.closest('.dot');if(d){const n=new Date();log.push([+d.dataset.m,pad(n.getHours())+':'+pad(n.getMinutes())]);drawMood();return}
   const mc=t.closest('.mchip');if(mc){log.splice(+mc.dataset.j,1);drawMood();return}
   const c=t.closest('.todo li');if(c){c.classList.toggle('done');return}
@@ -312,7 +351,7 @@ document.addEventListener('click',e=>{
 let drag=null;
 document.addEventListener('pointerdown',e=>{const s=e.target.closest('.stk');if(!s)return;e.preventDefault();s.setPointerCapture(e.pointerId);drag={s,x:e.clientX,y:e.clientY,l:s.offsetLeft,t:s.offsetTop};s.classList.add('drag')});
 document.addEventListener('pointermove',e=>{if(!drag)return;drag.s.style.left=drag.l+e.clientX-drag.x+'px';drag.s.style.top=drag.t+e.clientY-drag.y+'px'});
-const end=()=>{if(drag){drag.s.classList.remove('drag');drag=null}};
+const end=()=>{if(drag){const pi=drag.s.dataset.pi;if(pi!=null){placed[pi].x=drag.s.offsetLeft;placed[pi].y=drag.s.offsetTop}drag.s.classList.remove('drag');drag=null}};
 document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
 }
 </script>
