@@ -111,6 +111,37 @@ mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decorati
 .note{position:absolute;font:600 calc(16px*var(--zh))/1 var(--fh);color:var(--red);transform:rotate(-6deg);white-space:nowrap;pointer-events:none}
 .page .sample{margin-top:var(--L);font-style:italic;color:var(--soft)}
 
+/* semana */
+.page.short{padding-bottom:56px}
+.wday{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 8px;height:56px;cursor:pointer}
+.wday::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:rgba(59,47,39,.22)}
+.wday.today{background:color-mix(in srgb,var(--vino) 6%,transparent)}
+.page .wn{font:500 calc(24px*var(--zp))/28px var(--fp);position:relative;top:4px;display:block}
+.page .wd{font:600 calc(12px*var(--zp))/var(--L) var(--fp);font-variant:small-caps;letter-spacing:.07em;color:var(--soft);display:block}
+.today .wn,.today .wd{color:var(--vino)}
+.wl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:var(--L)}
+.wl.dots-l{display:flex;gap:4px;align-items:center}
+.md{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.page .plan{font-family:var(--fa);font-size:calc(12.5px*var(--za))}
+.plan i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:1px}
+.page .snip{font-style:italic;color:var(--soft)}
+/* mes */
+.wkh{display:grid;grid-template-columns:repeat(7,42px);margin:14px 0 0 -1px}
+.page .wkh span{text-align:center;font:600 calc(12px*var(--zp))/var(--L) var(--fp);font-variant:small-caps;letter-spacing:.07em;color:var(--soft)}
+.cal{position:relative;top:-3px;display:grid;grid-template-columns:repeat(7,42px);margin-left:-1px;box-shadow:1px 1px 0 rgba(59,47,39,.25);width:max-content}
+.cell{position:relative;height:56px;box-shadow:inset 1px 1px 0 rgba(59,47,39,.25);padding:3px 3px 0 4px;cursor:pointer}
+.cell.out{opacity:.35}
+.page .cn{display:inline-block;font:500 calc(13.5px*var(--zp))/var(--L) var(--fp)}
+.cell.today .cn{background:var(--vino);color:#FDF8EF;border-radius:7px;padding:0 5px;margin-left:-3px}
+.cdots{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px;height:11px}
+.cdots .md{width:6px;height:6px}
+.page .ev{position:absolute;left:3px;right:2px;top:31px;font:calc(9.5px*var(--za))/var(--L) var(--fa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px;padding:0 3px;background:color-mix(in srgb,var(--c) 30%,transparent);height:13px}
+.cstk{position:absolute;right:1px;bottom:2px;transform:rotate(12deg) scale(.36);transform-origin:bottom right}
+.mrow{display:grid;grid-template-columns:62px minmax(0,1fr) 22px;gap:8px;height:var(--L)}
+.page .mrow span{font-style:italic}
+.mbar{height:8px;margin-top:3px;border-radius:4px;background:var(--c);opacity:.85}
+.page .mrow b{font:calc(11.5px*var(--za))/var(--L) var(--fa);color:var(--soft);text-align:right}
+
 /* stickers */
 .stk{position:absolute;touch-action:none;cursor:grab;transform:rotate(var(--r,0deg));filter:drop-shadow(0 2px 2px rgba(60,40,20,.22));transition:filter .15s,transform .15s;z-index:3;user-select:none;-webkit-user-select:none;line-height:1}
 .stk.drag{cursor:grabbing;transform:rotate(var(--r,0deg)) scale(1.07);filter:drop-shadow(0 8px 10px rgba(60,40,20,.3));z-index:9}
@@ -210,14 +241,37 @@ const sheet=`<div class="sheet"><p class="sh-t">Agregar a hoy</p>
 <p class="slbl">decorar</p><div class="dec"><button><span style="transform:scale(.8)">${flower}</span>sticker</button><button><span class="washi" style="--w1:#C68C90;--w2:#F3DCD6;width:56px;transform:rotate(-8deg)"></span>washi</button><button>${ico.stk}sello</button></div>
 <p class="slbl">fotos de tu galería</p><div class="ph"><button><span class="mpola"><i></i></span>polaroid</button><button><span style="display:block;transform:rotate(4deg) scale(.7);margin:-14px -12px -10px;filter:drop-shadow(0 3px 3px rgba(60,40,20,.2))">${stamp('m')}</span>estampilla</button></div></div>`;
 const head=`<header class="ah"><span class="brand">journal</span><span class="ah-r"><button class="ib" aria-label="Buscar">${ico.search}</button><span class="mini"><small>dic</small>8</span></span></header>`;
-const nav=`<nav class="side-tabs">${[['hoy','--vino',1],['semana','--salvia'],['mes','--mostaza'],['stickers','--bruma']].map(([t,c,on])=>`<button class="${on?'on':''}" style="--c:var(${c})">${t}</button>`).join('')}</nav><button class="fab" aria-label="Agregar">${ico.plus}</button>`;
+const nav=`<nav class="side-tabs">${[['hoy','--vino',1],['semana','--salvia'],['mes','--mostaza'],['stickers','--bruma']].map(([t,c,on])=>`<button data-v="${t}" class="${on?'on':''}" style="--c:var(${c})">${t}</button>`).join('')}</nav><button class="fab" aria-label="Agregar">${ico.plus}</button>`;
 const a=document.querySelector('.app');
+const md=m=>`<i class="md" style="--c:var(${moods[m][1]})"></i>`;
+const washi=(w1,w2)=>S(-10,-8,-4,`<span class="washi" style="--w1:${w1};--w2:${w2}"></span>`);
+const head2=(meta,t,sub,s1,s2,s3)=>`<div class="dhead"><p class="meta">${meta}</p><h1 class="up">${t}</h1><p class="dsub up">${sub}</p><div class="dstamp"><span>${s1}</span><b>${s2}</b><span>${s3}</span></div></div>`;
+const WEEK=[[7,'lun',[2],[['taller 9–12','--bruma']],'Día lento. Terminé el borrador de la intro.'],[8,'mar',[3,2],[['yoga · taller','--salvia']],'Café de olla y una librería de viejo.',1],[9,'mié',[],[['10:00 dentista','--rosa']],''],[10,'jue',[],[['entrega de lámina','--bruma']],''],[11,'vie',[],[['comida con A.','--mostaza']],''],[12,'sáb',[],[['cumple de S.','--rosa']],''],[13,'dom',[],[],'']];
+function weekView(){return `<article class="page short">${head2('diciembre 2026','Semana 50','del 7 al 13 de diciembre','SEM','50','2026')}
+<p class="lbl">intención de la semana</p><p class="q up">Ir despacio y terminar una cosa a la vez.</p>
+<p class="lbl">días</p>${WEEK.map(([n,d,ms,pl,sn,t])=>`<div class="wday${t?' today':''}"><div><span class="wn">${n}</span><span class="wd">${d}</span></div><div><div class="wl dots-l">${ms.map(md).join('')}</div>${pl.map(([x,c])=>`<p class="wl plan"><i style="--c:var(${c})"></i>${x}</p>`).join('')}${sn?`<p class="wl snip">${sn}</p>`:''}</div></div>`).join('')}
+<p class="lbl">notas de la semana</p><p>Comprar regalo para S. antes del viernes.</p><p>Probar el café nuevo de la esquina.</p>
+${washi('#8DA287','#EEF0E2')}${S(258,330,10,flower)}</article>`}
+const MD={1:[3],2:[2,3],3:[1],4:[3,4],5:[4],6:[4,3],7:[2],8:[3,2]};
+const EV={12:['cumple S.','--rosa'],18:['entrega','--bruma'],24:['cena','--mostaza'],31:['año nuevo','--terra']};
+const CST={1:ginkgo,6:flower};
+function monthView(){const cells=[[30,1]];for(let d=1;d<=31;d++)cells.push([d]);for(let d=1;d<=3;d++)cells.push([d,1]);
+const cnt=moods.map((_,i)=>Object.values(MD).flat().filter(x=>x==i).length),mx=Math.max(...cnt);
+return `<article class="page short">${head2('mes 12 · 31 días','Diciembre','dos mil veintiséis','DIC','12','2026')}
+<div class="wkh">${['lun','mar','mié','jue','vie','sáb','dom'].map(x=>`<span>${x}</span>`).join('')}</div>
+<div class="cal">${cells.map(([d,o])=>`<div class="cell${o?' out':''}${!o&&d==8?' today':''}"><span class="cn">${d}</span>${!o?`<div class="cdots">${(MD[d]||[]).map(md).join('')}</div>${EV[d]?`<span class="ev" style="--c:var(${EV[d][1]})">${EV[d][0]}</span>`:''}${CST[d]?`<span class="cstk">${CST[d]}</span>`:''}`:''}</div>`).join('')}</div>
+<p class="lbl">ánimo del mes</p>${moods.map(([n,c],i)=>`<div class="mrow"><span>${n}</span><div><div class="mbar" style="--c:var(${c});width:${cnt[i]?Math.max(6,cnt[i]/mx*100):0}%"></div></div><b>${cnt[i]}</b></div>`).join('')}
+<p class="lbl">notas del mes</p><p>Cerrar el semestre sin correr.</p><p>Una foto bonita cada semana para la página.</p><p>Leer el libro de botánica.</p>
+${washi('#D2A04A','#F6E9CC')}</article>`}
+const VIEWS={hoy:()=>page,semana:weekView,mes:monthView};
+function show(v){if(!VIEWS[v])return;const sc=a.querySelector('.scroll');sc.innerHTML=VIEWS[v]();sc.scrollTop=0;if(v=='hoy')drawMood();ROLES.forEach(([k])=>apply(k));
+a.querySelectorAll('.side-tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v==v))}
 a.innerHTML=head+`<div class="scroll">${page}</div>`+nav+sheet;
 
 /* ánimos múltiples */
 const log=[[3,'08:40'],[2,'15:10']];
 const pad=n=>String(n).padStart(2,'0');
-function drawMood(){a.querySelector('.mlog').innerHTML=(log.length?'<em>hoy:</em>':'')+log.map(([m,t],j)=>`<button class="mchip" data-j="${j}" style="--c:var(${moods[m][1]})"><i></i>${moods[m][0]} <time>${t}</time></button>`).join('');
+function drawMood(){if(!a.querySelector('.mlog'))return;a.querySelector('.mlog').innerHTML=(log.length?'<em>hoy:</em>':'')+log.map(([m,t],j)=>`<button class="mchip" data-j="${j}" style="--c:var(${moods[m][1]})"><i></i>${moods[m][0]} <time>${t}</time></button>`).join('');
 a.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',log.some(l=>l[0]==d.dataset.m)))}
 drawMood();
 
@@ -243,7 +297,8 @@ document.addEventListener('click',e=>{
   const sh=a.querySelector('.sheet');
   if(t.closest('.fab')){sh.classList.toggle('open');return}
   if(!t.closest('.sheet'))sh.classList.remove('open');
-  const tb=t.closest('.side-tabs button');if(tb)tb.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===tb));
+  const tb=t.closest('.side-tabs button');if(tb){show(tb.dataset.v);return}
+  if(t.closest('.wday,.cell:not(.out)'))show('hoy');
 });
 let drag=null;
 document.addEventListener('pointerdown',e=>{const s=e.target.closest('.stk');if(!s)return;e.preventDefault();s.setPointerCapture(e.pointerId);drag={s,x:e.clientX,y:e.clientY,l:s.offsetLeft,t:s.offsetTop};s.classList.add('drag')});
