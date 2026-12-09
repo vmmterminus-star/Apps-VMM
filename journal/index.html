@@ -81,6 +81,25 @@ h1{font:500 calc(40px*var(--zp))/42px var(--fp);margin:0;letter-spacing:-.01em}
 .mchip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .mchip time{font:calc(11.5px*var(--za)) var(--fa);font-style:normal;color:var(--soft)}
 
+/* energía */
+.dot .bt{height:24px;display:grid;place-items:center;border-radius:6px;padding:0 3px;transition:transform .15s}
+.dot:active .bt{transform:scale(.9)}
+.dot.on .bt{outline:1.5px solid var(--ink);outline-offset:2px}
+.page .mchip .bt{display:inline-grid;place-items:center}
+/* dictado */
+.txh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.mic{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#FFFDF8;font:italic 16px var(--serif);color:var(--vino);margin:8px 0 6px;white-space:nowrap}
+.mic i{width:10px;height:10px;border-radius:50%;background:var(--vino)}
+.mic.rec{background:var(--red);color:#fff;border-color:var(--red)}
+.mic.rec i{background:#fff;animation:pulse 1s infinite}
+.mic.busy{opacity:.7;pointer-events:none}
+@keyframes pulse{50%{opacity:.25}}
+.inrow{display:flex;gap:8px;align-items:center}.inrow .mic{margin:0;padding:0 12px}
+.keyst{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font:17px var(--serif)}
+.keyst b{font:italic 15px var(--serif);color:var(--soft);font-weight:400}
+.steps{margin:6px 0 10px 18px;padding:0;font:16px/1.45 var(--serif)}
+.steps a{color:var(--vino)}
+#sheet2{z-index:23}
 /* horario + pendientes */
 .day{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px}
 .hcol{position:relative;top:-3px;height:476px}
@@ -250,7 +269,7 @@ mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decorati
     <span class="ah-r">
       <button class="ib nav" data-a="prev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B2F27" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="ib nav" data-a="next" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B2F27" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="ib" data-a="fonts" aria-label="Tipografías">Aa</button>
+      <button class="ib" data-a="fonts" aria-label="Ajustes">Aa</button>
       <button class="mini" data-a="today" aria-label="Ir a hoy"><small id="miniM">dic</small><span id="miniD">8</span></button>
     </span>
   </header>
@@ -273,6 +292,7 @@ mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decorati
   </div>
   <div class="scrim" id="scrim"></div>
   <div class="sheet" id="sheet"></div>
+  <div class="sheet" id="sheet2"></div>
   <div class="toast" id="toast"><span></span><button>Deshacer</button></div>
   <input type="file" id="fileIn" accept="image/*" hidden>
 </div>
@@ -316,6 +336,9 @@ const saveDay=(k,d)=>DB.set('d:'+k,d);
 
 /* ---------- catálogos ---------- */
 const MOODS=[['pesado','bruma'],['bajo','rosa'],['normal','mostaza'],['bien','salvia'],['pleno','terra']];
+const ENERGY=['vacía','baja','media','buena','llena'];
+const ECOL=['terra','terra','mostaza','salvia','salvia'];
+const bat=(l,sz=1)=>{const f=[.12,.32,.55,.78,1][l];return `<svg width="${Math.round(26*sz)}" height="${Math.round(14*sz)}" viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="21" height="12" rx="2.5" fill="none" stroke="#3B2F27" stroke-width="1.3"/><rect x="23" y="4.5" width="2" height="5" rx="1" fill="#3B2F27"/><rect x="3" y="3" width="${(17*f).toFixed(1)}" height="8" rx="1.2" fill="var(--${ECOL[l]})"/></svg>`};
 const COLORS=['salvia','bruma','mostaza','rosa','terra','vino'];
 const tagColor=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
 const HL={m:'mostaza',r:'rosa',s:'salvia',b:'bruma'};
@@ -393,7 +416,7 @@ const H0=7,H1=23,R=28;
 
 /* ---------- vista: hoy ---------- */
 async function vHoy(k){const d=await getDay(k);const dt=parse(k);const isT=k==todayK();
-const p=PROMPTS[((d.p??0)+doy(k))%PROMPTS.length];
+d.energy=d.energy||[];const p=PROMPTS[((d.p??0)+doy(k))%PROMPTS.length];
 const rows=[];for(let h=H0;h<=H1;h++)rows.push(`<div class="hrow" data-a="block-new" data-h="${h}" style="top:${(h-H0)*R}px">${h}</div>`);
 const blocks=d.blocks.map(b=>`<div class="blk" data-a="block-edit" data-id="${b.id}" style="--c:var(--${b.c});top:${Math.max(0,(b.s-H0)*R)}px;height:${Math.max(R/2,(Math.min(b.e,H1+1)-Math.max(b.s,H0))*R-1)}px">${esc(b.t)}${(b.e-b.s)>1?`<small>${fmtH(b.s)}–${fmtH(b.e)}</small>`:''}</div>`).join('');
 let carry='';if(!d.carried){const y=await getDay(addDays(k,-1));const n=y.todos.filter(t=>!t.done).length;if(n)carry=`<button class="addl" data-a="todo-carry">↪ traer ${n} pendiente${n>1?'s':''} de ayer</button>`}
@@ -403,6 +426,8 @@ ${head(`semana ${isoWeek(k)} · día ${doy(k)}${isT?' · hoy':''}`,cap(DIAS[dt.g
 <p class="lbl">pregunta del día<button class="lact" data-a="prompt-next">otra</button></p><p class="q up" data-a="prompt-write">${esc(p)}</p>
 <p class="lbl">ánimo</p><div class="dots">${MOODS.map(([n,c],i)=>`<button class="dot${d.moods.some(x=>x.m==i)?' on':''}" data-a="mood" data-m="${i}" style="--c:var(--${c})"><i></i>${n}</button>`).join('')}</div>
 <div class="mlog">${d.moods.length?'<em>hoy:</em>':''}${d.moods.map((x,j)=>`<button class="mchip" data-a="mood-del" data-i="${j}" style="--c:var(--${MOODS[x.m][1]})"><i></i>${MOODS[x.m][0]} <time>${esc(x.t)}</time></button>`).join('')}</div>
+<p class="lbl">energía</p><div class="dots">${ENERGY.map((n,i)=>`<button class="dot${d.energy.some(x=>x.e==i)?' on':''}" data-a="energy" data-e="${i}"><span class="bt">${bat(i)}</span>${n}</button>`).join('')}</div>
+<div class="mlog">${d.energy.length?'<em>hoy:</em>':''}${d.energy.map((x,j)=>`<button class="mchip" data-a="en-del" data-i="${j}" style="--c:var(--${ECOL[x.e]})"><span class="bt">${bat(x.e,.7)}</span>${ENERGY[x.e]} <time>${esc(x.t)}</time></button>`).join('')}</div>
 <div class="day"><div><p class="lbl">horario</p><div class="hcol">${rows.join('')}${blocks}</div></div>
 <div><p class="lbl">pendientes</p><ul class="todo">${d.todos.map(t=>`<li class="${t.done?'done':''}" data-id="${t.id}"><button class="ck" data-a="todo-tog" aria-label="marcar"></button><span data-a="todo-edit">${esc(t.t)}</span></li>`).join('')}</ul>
 <button class="addl" data-a="todo-new">+ pendiente</button>${carry}</div></div>
@@ -420,7 +445,7 @@ const rows=ks.map((k,i)=>{const d=ds[i],dt=parse(k);const lines=[];
  const bl=[...d.blocks].sort((x,y)=>x.s-y.s).slice(0,1).map(x=>`<p class="wl plan"><i style="--c:var(--${x.c})"></i>${fmtH(x.s)} ${esc(x.t)}</p>`);lines.push(...bl);
  if(d.todos.length)lines.push(`<p class="wl plan"><i style="--c:var(--vino)"></i>${d.todos.filter(x=>x.done).length}/${d.todos.length} pendientes</p>`);
  const e=[...d.entries].sort((x,y)=>(x.time||'').localeCompare(y.time||''))[0];if(e)lines.push(`<p class="wl snip">${esc(plain(e.text))}</p>`);
- return `<div class="wday${k==t?' today':''}" data-a="go-day" data-k="${k}"><div><span class="wn">${dt.getDate()}</span><span class="wd">${DIAS[dt.getDay()].slice(0,3)}</span></div><div><div class="wl dl">${d.moods.slice(0,8).map(x=>md(x.m)).join('')}</div>${lines.slice(0,2).join('')}</div></div>`}).join('');
+ return `<div class="wday${k==t?' today':''}" data-a="go-day" data-k="${k}"><div><span class="wn">${dt.getDate()}</span><span class="wd">${DIAS[dt.getDay()].slice(0,3)}</span></div><div><div class="wl dl">${d.moods.slice(0,7).map(x=>md(x.m)).join('')}${(d.energy||[]).length?`<span style="margin-left:4px;display:inline-grid">${bat(d.energy[d.energy.length-1].e,.75)}</span>`:''}</div>${lines.slice(0,2).join('')}</div></div>`}).join('');
 return `<article class="page short">${head(`${MESES[b.getMonth()]} ${b.getFullYear()}`,`Semana ${isoWeek(m)}`,sub,`<span>SEM</span><b>${pad(isoWeek(m))}</b><span>${b.getFullYear()}</span>`)}
 <p class="lbl">intención de la semana</p>${w.intent?`<p class="q up txt" data-a="week-intent">${esc(w.intent)}</p>`:`<p class="empty txt" data-a="week-intent" style="margin-top:14px">Toca para escribir tu intención.</p>`}
 <p class="lbl">días</p>${rows}
@@ -434,9 +459,11 @@ ks.forEach((k,i)=>{const d=ds[i];const ev=[...d.blocks].sort((a,b)=>a.s-b.s)[0]|
  cells.push(`<div class="cell${k==t?' today':''}" data-a="go-day" data-k="${k}"><span class="cn">${i+1}</span><div class="cdots">${d.moods.slice(0,6).map(x=>md(x.m)).join('')}</div>${ev?`<span class="ev" style="--c:var(--${ev.c})">${esc(ev.t)}</span>`:td?`<span class="ev" style="--c:var(--vino)">${esc(td.t)}</span>`:''}${st&&!ev&&!td?`<img class="cstk" data-ref="${esc(st.ref)}" src="${esc(srcOf(st.ref))}" alt="">`:''}</div>`)});
 let tail=1;while(cells.length%7)cells.push(`<div class="cell out"><span class="cn">${tail++}</span></div>`);
 const cnt=MOODS.map((_,i)=>ds.reduce((s,d)=>s+d.moods.filter(x=>x.m==i).length,0)),mx=Math.max(1,...cnt);
+const ecnt=ENERGY.map((_,i)=>ds.reduce((s,d)=>s+(d.energy||[]).filter(x=>x.e==i).length,0)),emx=Math.max(1,...ecnt);
 return `<article class="page short">${head(`mes ${mo} · ${n} días`,cap(MESES[mo-1]),yearW(y),`<span>${MESES[mo-1].slice(0,3).toUpperCase()}</span><b>${pad(mo)}</b><span>${y}</span>`)}
 <div class="wkh">${['lun','mar','mié','jue','vie','sáb','dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${cells.join('')}</div>
 <p class="lbl">ánimo del mes</p>${MOODS.map(([nm,c],i)=>`<div class="mrow"><span>${nm}</span><div><div class="mbar" style="--c:var(--${c});width:${cnt[i]?Math.max(6,cnt[i]/mx*100):0}%"></div></div><b>${cnt[i]}</b></div>`).join('')}
+<p class="lbl">energía del mes</p>${ENERGY.map((nm,i)=>`<div class="mrow"><span>${nm}</span><div><div class="mbar" style="--c:var(--${ECOL[i]});width:${ecnt[i]?Math.max(6,ecnt[i]/emx*100):0}%"></div></div><b>${ecnt[i]}</b></div>`).join('')}
 <p class="lbl">notas del mes</p><p class="txt${mn.notes?'':' empty'}" data-a="month-notes">${mn.notes?esc(mn.notes):'Toca para escribir.'}</p></article>`}
 
 /* ---------- vista: stickers ---------- */
@@ -462,11 +489,46 @@ const go=(v,extra)=>{Object.assign(S,{view:v,sel:null},extra||{});render()};
 /* ---------- hojas ---------- */
 const sheet=$('#sheet'),scrim=$('#scrim');
 function openSheet(html,bind){sheet.innerHTML=html;sheet.scrollTop=0;scrim.classList.add('on');requestAnimationFrame(()=>sheet.classList.add('on'));bind&&bind(sheet)}
-function closeSheet(){sheet.classList.remove('on');scrim.classList.remove('on');document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}
-scrim.addEventListener('click',closeSheet);
+const sheet2=$('#sheet2');
+function openSheet2(html,bind){sheet2.innerHTML=html;scrim.classList.add('on');requestAnimationFrame(()=>sheet2.classList.add('on'));bind&&bind(sheet2)}
+function closeSheet2(){sheet2.classList.remove('on');if(!sheet.classList.contains('on'))scrim.classList.remove('on')}
+function closeSheet(){if(REC){REC.discard=true;REC.stop()}sheet2.classList.remove('on');sheet.classList.remove('on');scrim.classList.remove('on');document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}
+scrim.addEventListener('click',()=>{if(sheet2.classList.contains('on'))closeSheet2();else closeSheet()});
 let toastT;function toast(msg,undo){const t=$('#toast');t.querySelector('span').textContent=msg;const b=t.querySelector('button');b.style.display=undo?'':'none';b.onclick=()=>{undo&&undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4500)}
 const segBind=(root,sel,cb)=>root.querySelectorAll(sel).forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb&&cb(b)});
 const timeOpts=(v)=>{let o='';for(let h=6;h<=24;h+=.5)o+=`<option value="${h}"${h==v?' selected':''}>${fmtH(h)}</option>`;return o};
+
+/* ---------- dictado con Gemini ---------- */
+let REC=null;
+const MIC='<i></i><span>dictar</span>';
+const DPROMPT='Transcribe este audio en español exactamente como se dijo, con puntuación, acentos y mayúsculas correctas. No resumas, no traduzcas, no agregues comentarios ni comillas. Devuelve solo el texto transcrito.';
+function insertAt(f,txt){const s=f.selectionStart??f.value.length,e=f.selectionEnd??s;const before=f.value.slice(0,s);const sep=before&&!/\s$/.test(before)?' ':'';f.setRangeText(sep+txt,s,e,'end');f.dispatchEvent(new Event('input'));f.focus()}
+async function transcribe(blob){const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(blob)});
+const body=JSON.stringify({contents:[{parts:[{inline_data:{mime_type:blob.type||'audio/mp4',data:b64}},{text:DPROMPT}]}],generationConfig:{temperature:0}});
+for(const m of ['gemini-flash-latest','gemini-2.5-flash']){let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(SET.gk)}`,{method:'POST',headers:{'Content-Type':'application/json'},body})}catch(e){throw new Error('Sin conexión: no pude mandar el audio')}
+ if(r.status==404)continue;const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(r.status==400||r.status==401||r.status==403?'La llave de Gemini no funcionó. Revísala en Ajustes (Aa).':r.status==429?'Gemini dice que llegaste al límite por ahora. Intenta en un rato.':'Gemini no respondió ('+r.status+')');
+ const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('').trim();if(!t)throw new Error('No se escuchó nada');return t}
+throw new Error('No encontré un modelo de Gemini disponible')}
+async function dictate(btn,field){if(REC){REC.stop();return}
+if(!SET.gk){keyForm();return}
+if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||!window.MediaRecorder){toast('Aquí no se puede grabar; ábrela desde el ícono');return}
+let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('Necesito permiso del micrófono');return}
+const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(x=>MediaRecorder.isTypeSupported(x))||'';
+const mr=new MediaRecorder(stream,mt?{mimeType:mt}:undefined);const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+const lab=btn.querySelector('span'),t0=Date.now();btn.classList.add('rec');const tick=setInterval(()=>{const q=Math.floor((Date.now()-t0)/1000);lab.textContent=`${Math.floor(q/60)}:${pad(q%60)} · toca para terminar`},500);REC=mr;
+mr.onstop=async()=>{clearInterval(tick);stream.getTracks().forEach(x=>x.stop());REC=null;btn.classList.remove('rec');if(mr.discard){lab.textContent='dictar';return}
+ btn.classList.add('busy');lab.textContent='transcribiendo…';
+ try{const blob=new Blob(chunks,{type:(mr.mimeType||mt||'audio/mp4').split(';')[0]});insertAt(field,await transcribe(blob))}catch(err){toast(err.message||'No se pudo transcribir')}
+ btn.classList.remove('busy');lab.textContent='dictar'};
+mr.start(1000);lab.textContent='0:00 · toca para terminar'}
+function keyForm(){openSheet2(`<p class="sh-t">Dictado con Gemini</p><p style="font:16px/1.45 var(--serif)">Para dictar con buena calidad, la app manda tu audio a Gemini (de Google) y te regresa el texto. Necesita tu llave, que se queda guardada solo en este teléfono.</p>
+<ol class="steps"><li>Entra a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.</li><li>Toca <b>Create API key</b> y cópiala.</li><li>Pégala aquí abajo.</li></ol>
+<input id="kI" value="${esc(SET.gk||'')}" placeholder="AIza…" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="btns">${SET.gk?'<button class="del">Quitar</button>':''}<button class="ok">Guardar</button></div>`,sh=>{
+$('.ok',sh).onclick=()=>{const v=$('#kI',sh).value.trim();if(!v){toast('Pega tu llave primero');return}SET.gk=v;DB.set('settings',SET);closeSheet2();toast('Listo: ya puedes dictar');const st=$('#kS');if(st)st.textContent='guardada ✓'};
+const del=$('.del',sh);if(del)del.onclick=()=>{delete SET.gk;DB.set('settings',SET);closeSheet2();toast('Llave quitada');const st=$('#kS');if(st)st.textContent='sin llave'}})}
+const micBind=(sh,field)=>{const b=$('.mic',sh);if(b)b.onclick=()=>dictate(b,field)};
 
 async function withDay(fn){const d=await getDay(S.date);const r=await fn(d);saveDay(S.date,d);render();return r}
 
@@ -477,11 +539,11 @@ openSheet(`<p class="sh-t">${id?'Editar entrada':'Nueva entrada'}</p>${e.q?`<p s
 <div class="frow"><div><label class="fl">hora</label><input type="time" id="fT" value="${esc(e.time)}"></div><div><label class="fl">letra</label><div class="seg" id="fF">${[['p','Principal'],['a','Apoyo'],['h','A mano']].map(([k,l])=>`<button data-f="${k}" class="${font==k?'on':''}" style="font-size:13px">${l}</button>`).join('')}</div></div></div>
 <label class="fl">etiqueta</label><div class="chips" id="fG">${TAGS.map(t=>`<button data-t="${esc(t)}" class="${t==tag?'on':''}" style="--c:var(--${tagColor(t)})">${esc(t)}</button>`).join('')}</div>
 <input id="fN" placeholder="otra etiqueta…" style="margin-top:8px" autocomplete="off">
-<label class="fl">texto</label><textarea id="fX" placeholder="¿Qué pasó?">${esc(e.text)}</textarea>
+<div class="txh"><label class="fl">texto</label><button class="mic" type="button">${MIC}</button></div><textarea id="fX" placeholder="¿Qué pasó?">${esc(e.text)}</textarea>
 <div class="hlb">resaltar lo seleccionado:${Object.entries(HL).map(([k,c])=>`<button data-h="${k}" style="--c:var(--${c})" aria-label="resaltar ${c}"></button>`).join('')}</div>
 <div class="prev" id="fP"></div>
 <div class="btns">${id?'<button class="del">Borrar</button>':''}<button class="ok">Guardar</button></div>`,sh=>{
-const X=$('#fX',sh),P=$('#fP',sh);const pv=()=>{const has=/\[\[/.test(X.value);P.style.display=has?'block':'none';if(has)P.innerHTML=hlText(X.value)};pv();X.oninput=pv;
+const X=$('#fX',sh),P=$('#fP',sh);micBind(sh,X);const pv=()=>{const has=/\[\[/.test(X.value);P.style.display=has?'block':'none';if(has)P.innerHTML=hlText(X.value)};pv();X.oninput=pv;
 segBind(sh,'#fF button',b=>font=b.dataset.f);
 sh.querySelectorAll('#fG button').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');sh.querySelectorAll('#fG button').forEach(x=>x.classList.remove('on'));if(on)b.classList.add('on');tag=on?b.dataset.t:'';$('#fN',sh).value=''});
 sh.querySelectorAll('.hlb button').forEach(b=>b.onclick=()=>{const s=X.selectionStart,en=X.selectionEnd;if(s==en){toast('Primero selecciona el texto');return}X.setRangeText(`[[${b.dataset.h}|${X.value.slice(s,en)}]]`,s,en,'end');pv();X.focus()});
@@ -492,8 +554,8 @@ if(!id)setTimeout(()=>X.focus(),300)})}
 
 /* pendiente */
 async function todoForm(id){const d=await getDay(S.date);const t=id?d.todos.find(x=>x.id==id):null;
-openSheet(`<p class="sh-t">${id?'Editar pendiente':'Pendientes'}</p><input id="tI" value="${esc(t?t.t:'')}" placeholder="Escribe y da Enter para agregar otro" enterkeyhint="${id?'done':'next'}" autocomplete="off">${id?'':'<p style="font:italic 15px var(--serif);color:var(--soft);margin-top:8px">Puedes agregar varios seguidos.</p>'}
-<div class="btns">${id?'<button class="del">Borrar</button>':''}<button class="ok">${id?'Guardar':'Listo'}</button></div>`,sh=>{const I=$('#tI',sh);
+openSheet(`<p class="sh-t">${id?'Editar pendiente':'Pendientes'}</p><div class="inrow"><input id="tI" value="${esc(t?t.t:'')}" placeholder="Escribe y da Enter para agregar otro" enterkeyhint="${id?'done':'next'}" autocomplete="off"><button class="mic" type="button" aria-label="dictar"><i></i><span>dictar</span></button></div>${id?'':'<p style="font:italic 15px var(--serif);color:var(--soft);margin-top:8px">Puedes agregar varios seguidos.</p>'}
+<div class="btns">${id?'<button class="del">Borrar</button>':''}<button class="ok">${id?'Guardar':'Listo'}</button></div>`,sh=>{const I=$('#tI',sh);micBind(sh,I);
 const addOne=()=>{const v=I.value.trim();if(!v)return;withDay(dd=>{dd.todos.push({id:uid(),t:v,done:false})});I.value=''};
 I.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();if(id){$('.ok',sh).click()}else addOne()}};
 $('.ok',sh).onclick=()=>{if(id){const v=I.value.trim();closeSheet();if(v)withDay(dd=>{dd.todos.find(x=>x.id==id).t=v})}else{addOne();closeSheet()}};
@@ -514,8 +576,8 @@ if(!id)setTimeout(()=>$('#bT',sh).focus(),300)})}
 
 /* textos de semana y mes */
 async function textForm(title,dbKey,field,def){const o=await DB.get(dbKey,def);
-openSheet(`<p class="sh-t">${title}</p><textarea id="tX">${esc(o[field]||'')}</textarea><div class="btns"><button class="ok">Guardar</button></div>`,sh=>{
-$('.ok',sh).onclick=()=>{o[field]=$('#tX',sh).value.trim();DB.set(dbKey,o);closeSheet();render()};setTimeout(()=>$('#tX',sh).focus(),300)})}
+openSheet(`<div class="txh"><p class="sh-t">${title}</p><button class="mic" type="button">${MIC}</button></div><textarea id="tX">${esc(o[field]||'')}</textarea><div class="btns"><button class="ok">Guardar</button></div>`,sh=>{
+micBind(sh,$('#tX',sh));$('.ok',sh).onclick=()=>{o[field]=$('#tX',sh).value.trim();DB.set(dbKey,o);closeSheet();render()};setTimeout(()=>$('#tX',sh).focus(),300)})}
 
 /* decoración */
 function placeAt(w,h){const pg=$('.page',sc);const pw=pg?pg.clientWidth:320;const y=Math.max(20,sc.scrollTop+sc.clientHeight*.38-(pg?pg.offsetTop:0)-h/2);return{x:Math.round((pw-w)/2+(Math.random()*40-20)),y:Math.round(y),r:Math.round(Math.random()*12-6)}}
@@ -534,8 +596,8 @@ openSheet(`<p class="sh-t">Sellos</p><label class="fl">tinta</label><div class="
 const bindG=()=>sh.querySelectorAll('#sG button').forEach(b=>b.onclick=()=>{closeSheet();addStamp(+b.dataset.i,ink)});bindG();
 segBind(sh,'.sw button',x=>{ink=x.dataset.c;$('#sG',sh).innerHTML=grid();bindG()})})}
 const addStamp=(i,ink='tinta')=>{const s=STAMPS[i];addItem({type:'stamp',kind:s[0],text:s[1],ink,date:S.date,w:s[0]=='texto'?110:80,h:40})};
-function noteForm(it){let col=it?it.color:'red';openSheet(`<p class="sh-t">Nota al margen</p><input id="nT" value="${esc(it?it.text:'')}" placeholder="¡volver pronto!" autocomplete="off"><label class="fl">color</label><div class="sw">${['red','tinta','vino','salvia'].map(k=>`<button data-c="${k}" class="${k==col?'on':''}" style="--c:var(--${k})"></button>`).join('')}</div><div class="btns"><button class="ok">${it?'Guardar':'Pegar'}</button></div>`,sh=>{
-segBind(sh,'.sw button',x=>col=x.dataset.c);$('.ok',sh).onclick=async()=>{const t=$('#nT',sh).value.trim();closeSheet();if(!t)return;if(it){const d=await getDay(S.date);Object.assign(d.items.find(x=>x.id==it.id),{text:t,color:col});saveDay(S.date,d);render()}else addItem({type:'note',text:t,color:col,w:100,h:20})};setTimeout(()=>$('#nT',sh).focus(),300)})}
+function noteForm(it){let col=it?it.color:'red';openSheet(`<p class="sh-t">Nota al margen</p><div class="inrow"><input id="nT" value="${esc(it?it.text:'')}" placeholder="¡volver pronto!" autocomplete="off"><button class="mic" type="button"><i></i><span>dictar</span></button></div><label class="fl">color</label><div class="sw">${['red','tinta','vino','salvia'].map(k=>`<button data-c="${k}" class="${k==col?'on':''}" style="--c:var(--${k})"></button>`).join('')}</div><div class="btns"><button class="ok">${it?'Guardar':'Pegar'}</button></div>`,sh=>{
+micBind(sh,$('#nT',sh));segBind(sh,'.sw button',x=>col=x.dataset.c);$('.ok',sh).onclick=async()=>{const t=$('#nT',sh).value.trim();closeSheet();if(!t)return;if(it){const d=await getDay(S.date);Object.assign(d.items.find(x=>x.id==it.id),{text:t,color:col});saveDay(S.date,d);render()}else addItem({type:'note',text:t,color:col,w:100,h:20})};setTimeout(()=>$('#nT',sh).focus(),300)})}
 let fileMode='photo',photoStyle='polaroid';
 function pickFile(mode,style){fileMode=mode;photoStyle=style||'polaroid';const f=$('#fileIn');f.value='';f.click()}
 $('#fileIn').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{
@@ -562,7 +624,7 @@ openSheet(`<p class="sh-t">Agregar a ${S.date==todayK()?'hoy':'este día'}</p><p
 ({entry:()=>entryForm(),todo:()=>todoForm(),block:()=>blockForm(),note:()=>noteForm(),sticker:()=>go('stickers'),washi:washiForm,stamp:stampForm,polaroid:()=>pickFile('photo','polaroid'),estampilla:()=>pickFile('photo','estampilla')})[m]()}))}
 function fontsForm(){let role='p';FONTS.forEach(f=>loadFont(f[0]));const draw=sh=>{$('#roles',sh).innerHTML=ROLES.map(([k,t,d])=>`<button data-r="${k}" class="${k==role?'on':''}" style="font-size:14px">${t}<br><small style="font-size:11px;font-style:italic">${d}</small></button>`).join('');
 $('#fo',sh).innerHTML=FONTS.map(([f,d,z])=>`<button class="fo${SET[role]==f?' on':''}" data-f="${esc(f)}" style="font-family:'${f}';font-size:${Math.round(17*z)}px">Café de olla, 8:42<b>${f} · ${d}</b></button>`).join('')};
-openSheet(`<p class="sh-t">Tipografías</p><div class="seg" id="roles" style="margin-bottom:10px"></div><div class="fopts" id="fo"></div>`,sh=>{draw(sh);sh.onclick=e=>{const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;draw(sh);return}const f=e.target.closest('.fo');if(f){SET[role]=f.dataset.f;DB.set('settings',SET);applyFonts();draw(sh);document.fonts.load(`16px "${SET[role]}"`).then(resnap)}}})}
+openSheet(`<p class="sh-t">Ajustes</p><p class="slbl">dictado</p><div class="keyst">Llave de Gemini <b id="kS">${SET.gk?'guardada ✓':'sin llave'}</b></div><div class="btns" style="margin-top:4px"><button class="sec" id="kB">${SET.gk?'Cambiar llave':'Configurar dictado'}</button></div><p class="slbl">tipografías</p><div class="seg" id="roles" style="margin-bottom:10px"></div><div class="fopts" id="fo"></div>`,sh=>{draw(sh);$('#kB',sh).onclick=keyForm;sh.onclick=e=>{const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;draw(sh);return}const f=e.target.closest('.fo');if(f){SET[role]=f.dataset.f;DB.set('settings',SET);applyFonts();draw(sh);document.fonts.load(`16px "${SET[role]}"`).then(resnap)}}})}
 
 /* ---------- selección y gestos de la decoración ---------- */
 const selbar=$('#selbar');
@@ -605,6 +667,8 @@ case'fonts':fontsForm();break;
 case'add':addMenu();break;
 case'go-day':{const k=t.dataset.k;go('hoy',{date:k,wk:monday(k),mo:k.slice(0,7)});break}
 case'mood':withDay(d=>{d.moods.push({m:+t.dataset.m,t:S.date==todayK()?nowT():'—'})});break;
+case'energy':withDay(d=>{(d.energy=d.energy||[]).push({e:+t.dataset.e,t:S.date==todayK()?nowT():'—'})});break;
+case'en-del':withDay(d=>{const i=+t.dataset.i;const [rm]=d.energy.splice(i,1);toast('Energía quitada',()=>withDay(d2=>{d2.energy.splice(i,0,rm)}))});break;
 case'mood-del':withDay(d=>{const i=+t.dataset.i;const [rm]=d.moods.splice(i,1);toast('Ánimo quitado',()=>withDay(d2=>{d2.moods.splice(i,0,rm)}))});break;
 case'prompt-next':withDay(d=>{d.p=(d.p||0)+1});break;
 case'prompt-write':entryForm(null,t.textContent);break;
