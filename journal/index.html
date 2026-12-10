@@ -110,6 +110,7 @@ h1{font:500 calc(40px*var(--zp))/42px var(--fp);margin:0;letter-spacing:-.01em}
 .mic.busy{opacity:.7;pointer-events:none}
 @keyframes pulse{50%{opacity:.25}}
 .inrow{display:flex;gap:8px;align-items:center}.inrow .mic{margin:0;padding:0 12px}
+.code{font:600 20px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-align:center;padding:14px 8px;margin:10px 0;border:1px dashed var(--line);border-radius:10px;background:#FFFDF8;user-select:all;-webkit-user-select:all;color:var(--ink)}
 .keyst{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font:17px var(--serif)}
 .keyst b{font:italic 15px var(--serif);color:var(--soft);font-weight:400}
 .steps{margin:6px 0 10px 18px;padding:0;font:16px/1.45 var(--serif)}
@@ -342,8 +343,53 @@ const DB=(()=>{let db=null;const mem=new Map();
 const open=()=>new Promise((res,rej)=>{if(db)return res(db);let r;try{r=indexedDB.open('journal',1)}catch(e){return rej(e)}r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>rej(r.error)});
 return{async get(k,def){if(mem.has(k))return mem.get(k);let v;try{const d=await open();v=await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){}
 if(v===undefined&&def!==undefined)v=structuredClone(def);mem.set(k,v);return v},
-set(k,v){mem.set(k,v);open().then(d=>d.transaction('kv','readwrite').objectStore('kv').put(v,k)).catch(()=>{})},
-del(k){mem.delete(k);open().then(d=>d.transaction('kv','readwrite').objectStore('kv').delete(k)).catch(()=>{})}}})();
+raw(k,v){mem.set(k,v);return open().then(d=>new Promise(r=>{const x=d.transaction('kv','readwrite');x.objectStore('kv').put(v,k);x.oncomplete=r;x.onerror=r})).catch(()=>{})},
+rawDel(k){mem.delete(k);return open().then(d=>d.transaction('kv','readwrite').objectStore('kv').delete(k)).catch(()=>{})},
+set(k,v){this.raw(k,v);if(!k.startsWith('sync:'))SY.touch(k)},
+del(k){this.rawDel(k);if(!k.startsWith('sync:'))SY.touch(k)},
+async keys(){try{const d=await open();return await new Promise(res=>{const q=d.transaction('kv').objectStore('kv').getAllKeys();q.onsuccess=()=>res(q.result);q.onerror=()=>res([])})}catch(e){return[...mem.keys()]}}}})();
+
+/* ---------- sincronización (Supabase) ---------- */
+const SB='https://ltucqshfnqdrmxkjzchk.supabase.co/rest/v1/rpc/',SBK='sb_publishable_SDTnGcnpFtQ2UOq8Svuhgw_bZ5IF2GK';
+const SY={code:'',T:{},dirty:new Set(),since:null,last:0,err:'',busy:false,pend:false,timer:null,
+ async init(){this.code=await DB.get('sync:code','')||'';this.T=await DB.get('sync:t',{})||{};this.dirty=new Set(await DB.get('sync:dirty',[])||[]);this.since=await DB.get('sync:since',null);
+  if(this.code){this.run();setInterval(()=>this.run(),30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.run()});addEventListener('online',()=>this.run())}},
+ save(){DB.raw('sync:t',this.T);DB.raw('sync:dirty',[...this.dirty])},
+ touch(k){if(!this.code)return;this.T[k]=Date.now();this.dirty.add(k);this.save();clearTimeout(this.timer);this.timer=setTimeout(()=>this.run(),1500)},
+ async rpc(fn,body){const r=await fetch(SB+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null},
+ async push(){const ks=[...this.dirty];let batch=[],size=0;
+  const send=async()=>{if(!batch.length)return;await this.rpc('j_push',{code:this.code,rows:batch});batch.forEach(r=>{if(this.T[r.k]==r.t)this.dirty.delete(r.k)});this.save();batch=[];size=0};
+  for(const k of ks){const v=await DB.get(k);const sv=v===undefined?null:JSON.stringify(v);batch.push({k,v:sv,t:this.T[k]||1});size+=(sv||'').length;if(size>1500000||batch.length>=80)await send()}await send()},
+ async pull(){let changed=new Set(),since=this.since;
+  for(let n=0;n<200;n++){const rows=await this.rpc('j_pull',{code:this.code,since:since?new Date(new Date(since).getTime()-10000).toISOString():null,lim:40});if(!rows||!rows.length)break;
+   let fresh=0;for(const r of rows){if(!since||r.srv>since){since=r.srv;fresh++}
+    if((this.T[r.k]||0)<r.t&&!(this.dirty.has(r.k)&&this.T[r.k]>r.t)){if(r.v==null)await DB.rawDel(r.k);else await DB.raw(r.k,JSON.parse(r.v));this.T[r.k]=r.t;this.dirty.delete(r.k);changed.add(r.k);if(r.k.startsWith('img:'))delete imgCache[r.k.slice(4)]}}
+   if(!fresh||rows.length<40)break}
+  this.since=since;DB.raw('sync:since',since);this.save();return changed},
+ async run(){if(!this.code)return;if(this.busy){this.pend=true;return}this.busy=true;
+  try{const ch=await this.pull();await this.push();this.last=Date.now();this.err='';if(ch.size)this.apply(ch)}
+  catch(e){this.err=navigator.onLine?'no se pudo conectar':'sin internet'}
+  this.busy=false;this.ui();if(this.pend){this.pend=false;this.run()}},
+ async apply(ch){if(ch.has('settings')){SET=Object.assign(SET,await DB.get('settings',{}));applyFonts()}if(ch.has('tags'))TAGS=await DB.get('tags',TAGS);
+  if(sheet.classList.contains('on')||sheet2.classList.contains('on')||G){this.later=true;return}render()},
+ ui(){const el=document.getElementById('syS');if(el)el.textContent=this.label()},
+ label(){if(!this.code)return'sin conectar';if(this.err)return this.err;if(this.busy&&!this.last)return'sincronizando…';return this.last?'al día · '+new Date(this.last).toTimeString().slice(0,5):'conectado'},
+ async connect(code){this.code=code;await DB.raw('sync:code',code);this.since=null;this.busy=true;this.ui();
+  try{const ch=await this.pull();const ks=(await DB.keys()).filter(k=>!k.startsWith('sync:'));for(const k of ks)if(!(k in this.T)){this.T[k]=1;this.dirty.add(k)}this.save();await this.push();this.last=Date.now();this.err='';this.busy=false;this.ui();if(ch.size)this.apply(ch);
+   setInterval(()=>this.run(),30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.run()});return true}
+  catch(e){this.busy=false;this.err='no se pudo conectar';this.ui();return false}},
+ async off(){this.code='';await DB.raw('sync:code','');this.ui()}};
+const newCode=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789',b=crypto.getRandomValues(new Uint8Array(16));return [...b].map(x=>a[x%a.length]).join('').match(/.{4}/g).join('-')};
+function syncForm(){const c=SY.code;openSheet2(`<p class="sh-t">Sincronizar</p>
+${c?`<p class="txh">Este dispositivo está conectado. Para usar tu diario en otro lado, abre la app ahí y pega este código:</p><div class="code">${esc(c)}</div><div class="btns"><button class="del" id="sOff">Desconectar</button><button class="ok" id="sCp">Copiar código</button></div>`
+:`<ol class="steps"><li><b>Primera vez:</b> crea un código en el dispositivo donde ya tienes tu diario.</li><li><b>En los demás:</b> pega ese mismo código.</li></ol>
+<div class="btns" style="margin-top:6px"><button class="ok" id="sNew">Crear código nuevo</button></div><p class="slbl">ya tengo código</p><div class="inrow"><input id="sIn" placeholder="xxxx-xxxx-xxxx-xxxx" autocapitalize="off" autocomplete="off" spellcheck="false"></div><div class="btns"><button class="ok" id="sGo">Conectar</button></div>`}
+<p class="txh">Guárdalo en un lugar seguro: quien tenga este código puede leer tu diario.</p>`,sh=>{
+ const go=async code=>{toast('Conectando…');const ok=await SY.connect(code);closeSheet();toast(ok?'Conectado ✓':'No se pudo conectar, revisa tu internet');if(ok)render()};
+ const n=$('#sNew',sh);if(n)n.onclick=()=>go(newCode());
+ const g=$('#sGo',sh);if(g)g.onclick=()=>{const v=$('#sIn',sh).value.trim().toLowerCase();if(v.length<12){toast('Ese código está incompleto');return}go(v)};
+ const cp=$('#sCp',sh);if(cp)cp.onclick=()=>{navigator.clipboard.writeText(c).then(()=>toast('Código copiado')).catch(()=>toast('Mantén presionado el código para copiarlo'))};
+ const o=$('#sOff',sh);if(o)o.onclick=async()=>{await SY.off();closeSheet();toast('Desconectado: tus datos siguen en este dispositivo')}})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const NEWDAY={moods:[],todos:[],blocks:[],entries:[],items:[]};
 const getDay=k=>DB.get('d:'+k,NEWDAY);
@@ -513,7 +559,7 @@ function openSheet(html,bind){sheet.innerHTML=html;sheet.scrollTop=0;scrim.class
 const sheet2=$('#sheet2');
 function openSheet2(html,bind){sheet2.innerHTML=html;scrim.classList.add('on');requestAnimationFrame(()=>sheet2.classList.add('on'));bind&&bind(sheet2)}
 function closeSheet2(){sheet2.classList.remove('on');if(!sheet.classList.contains('on'))scrim.classList.remove('on')}
-function closeSheet(){if(REC){REC.discard=true;REC.stop()}sheet2.classList.remove('on');sheet.classList.remove('on');scrim.classList.remove('on');document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}
+function closeSheet(){if(SY.later){SY.later=false;setTimeout(render,350)}if(REC){REC.discard=true;REC.stop()}sheet2.classList.remove('on');sheet.classList.remove('on');scrim.classList.remove('on');document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}
 scrim.addEventListener('click',()=>{if(sheet2.classList.contains('on'))closeSheet2();else closeSheet()});
 let toastT;function toast(msg,undo){const t=$('#toast');t.querySelector('span').textContent=msg;const b=t.querySelector('button');b.style.display=undo?'':'none';b.onclick=()=>{undo&&undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4500)}
 const segBind=(root,sel,cb)=>root.querySelectorAll(sel).forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb&&cb(b)});
@@ -645,7 +691,7 @@ openSheet(`<p class="sh-t">Agregar a ${S.date==todayK()?'hoy':'este día'}</p><p
 ({entry:()=>entryForm(),todo:()=>todoForm(),block:()=>blockForm(),note:()=>noteForm(),sticker:()=>go('stickers'),washi:washiForm,stamp:stampForm,polaroid:()=>pickFile('photo','polaroid'),estampilla:()=>pickFile('photo','estampilla')})[m]()}))}
 function fontsForm(){let role='p';FONTS.forEach(f=>loadFont(f[0]));const draw=sh=>{$('#roles',sh).innerHTML=ROLES.map(([k,t,d])=>`<button data-r="${k}" class="${k==role?'on':''}" style="font-size:14px">${t}<br><small style="font-size:11px;font-style:italic">${d}</small></button>`).join('');
 $('#fo',sh).innerHTML=FONTS.map(([f,d,z])=>`<button class="fo${SET[role]==f?' on':''}" data-f="${esc(f)}" style="font-family:'${f}';font-size:${Math.round(17*z)}px">Café de olla, 8:42<b>${f} · ${d}</b></button>`).join('')};
-openSheet(`<p class="sh-t">Ajustes</p><p class="slbl">dictado</p><div class="keyst">Llave de Gemini <b id="kS">${SET.gk?'guardada ✓':'sin llave'}</b></div><div class="btns" style="margin-top:4px"><button class="sec" id="kB">${SET.gk?'Cambiar llave':'Configurar dictado'}</button></div><p class="slbl">tipografías</p><div class="seg" id="roles" style="margin-bottom:10px"></div><div class="fopts" id="fo"></div>`,sh=>{draw(sh);$('#kB',sh).onclick=keyForm;sh.onclick=e=>{const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;draw(sh);return}const f=e.target.closest('.fo');if(f){SET[role]=f.dataset.f;DB.set('settings',SET);applyFonts();draw(sh);document.fonts.load(`16px "${SET[role]}"`).then(resnap)}}})}
+openSheet(`<p class="sh-t">Ajustes</p><p class="slbl">sincronizar</p><div class="keyst">Celular y compu <b id="syS">${SY.label()}</b></div><div class="btns" style="margin-top:4px"><button class="sec" id="syB">${SY.code?'Ver código':'Conectar este dispositivo'}</button></div><p class="slbl">dictado</p><div class="keyst">Llave de Gemini <b id="kS">${SET.gk?'guardada ✓':'sin llave'}</b></div><div class="btns" style="margin-top:4px"><button class="sec" id="kB">${SET.gk?'Cambiar llave':'Configurar dictado'}</button></div><p class="slbl">tipografías</p><div class="seg" id="roles" style="margin-bottom:10px"></div><div class="fopts" id="fo"></div>`,sh=>{draw(sh);$('#kB',sh).onclick=keyForm;$('#syB',sh).onclick=syncForm;sh.onclick=e=>{const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;draw(sh);return}const f=e.target.closest('.fo');if(f){SET[role]=f.dataset.f;DB.set('settings',SET);applyFonts();draw(sh);document.fonts.load(`16px "${SET[role]}"`).then(resnap)}}})}
 
 /* ---------- selección y gestos de la decoración ---------- */
 const selbar=$('#selbar');
@@ -714,7 +760,7 @@ case'add-stamp':addStamp(+t.dataset.i);break;
 }});
 
 /* ---------- arranque ---------- */
-(async()=>{SET=Object.assign(SET,await DB.get('settings',{}));TAGS=await DB.get('tags',TAGS);applyFonts();await render();document.fonts.ready.then(resnap)})();
+(async()=>{SET=Object.assign(SET,await DB.get('settings',{}));TAGS=await DB.get('tags',TAGS);applyFonts();await render();SY.init();document.fonts.ready.then(resnap)})();
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(resnap,150)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view=='hoy'&&S.date!=todayK()&&lastDay!=todayK()){lastDay=todayK()}});
 let lastDay=todayK();
