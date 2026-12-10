@@ -77,7 +77,14 @@ h1{font:500 calc(40px*var(--zp))/42px var(--fp);margin:0;letter-spacing:-.01em}
 .dot.on{color:var(--ink)}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dots.sm{height:28px;gap:2px}
-.dots.sm .dot{width:26px;padding-top:2px}
+.quick{grid-template-columns:auto auto auto;justify-content:space-between;gap:0}
+.dots.sm{gap:1px}
+.dots.sm .dot{width:18px;padding-top:2px;flex:none}
+.dots.sm .dot:has(.bt){width:21px}
+.dots.sm .dot.on .bt{outline-offset:0;border-radius:4px;padding:0 1px}
+.dots.sm .dot i{width:15px!important;height:15px!important}
+.dots.sm .dot.st{padding-top:4px}
+.sts{display:inline-flex;gap:1px;align-items:center}
 .dots.sm .dot i{width:18px;height:18px}
 .dots.sm .bt{height:24px}
 .qh{margin-top:0;color:var(--soft);font-style:italic;font-size:calc(12.5px*var(--zp));line-height:28px}
@@ -343,6 +350,9 @@ const saveDay=(k,d)=>DB.set('d:'+k,d);
 /* ---------- catálogos ---------- */
 const MOODS=[['pesado','bruma'],['bajo','rosa'],['normal','mostaza'],['bien','salvia'],['pleno','terra']];
 const ENERGY=['vacía','baja','media','buena','llena'];
+const MOTIV=['nada','poca','algo','bastante','mucha'];
+const star=(on,sz=16)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z" fill="${on?'var(--mostaza)':'none'}" stroke="${on?'#9A7426':'#3B2F27'}" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+const stars=(l,sz=8)=>`<span class="sts">${[...Array(l+1)].map(()=>star(1,sz)).join('')}</span>`;
 const ECOL=['terra','terra','mostaza','salvia','salvia'];
 const bat=(l,sz=1)=>{const f=[.12,.32,.55,.78,1][l];return `<svg width="${Math.round(26*sz)}" height="${Math.round(14*sz)}" viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="21" height="12" rx="2.5" fill="none" stroke="#3B2F27" stroke-width="1.3"/><rect x="23" y="4.5" width="2" height="5" rx="1" fill="#3B2F27"/><rect x="3" y="3" width="${(17*f).toFixed(1)}" height="8" rx="1.2" fill="var(--${ECOL[l]})"/></svg>`};
 const COLORS=['salvia','bruma','mostaza','rosa','terra','vino'];
@@ -422,7 +432,7 @@ const H0=7,H1=23,R=28;
 
 /* ---------- vista: hoy ---------- */
 async function vHoy(k){const d=await getDay(k);const dt=parse(k);const isT=k==todayK();
-d.energy=d.energy||[];const p=PROMPTS[((d.p??0)+doy(k)*7)%PROMPTS.length];const nq=d.entries.filter(e=>e.q).length;
+d.energy=d.energy||[];d.motiv=d.motiv||[];const lm=d.motiv.length?d.motiv[d.motiv.length-1].v:-1;const p=PROMPTS[((d.p??0)+doy(k)*7)%PROMPTS.length];const nq=d.entries.filter(e=>e.q).length;
 const rows=[];for(let h=H0;h<=H1;h++)rows.push(`<div class="hrow" data-a="block-new" data-h="${h}" style="top:${(h-H0)*R}px">${h}</div>`);
 const blocks=d.blocks.map(b=>`<div class="blk" data-a="block-edit" data-id="${b.id}" style="--c:var(--${b.c});top:${Math.max(0,(b.s-H0)*R)}px;height:${Math.max(R/2,(Math.min(b.e,H1+1)-Math.max(b.s,H0))*R-1)}px">${esc(b.t)}${(b.e-b.s)>1?`<small>${fmtH(b.s)}–${fmtH(b.e)}</small>`:''}</div>`).join('');
 let carry='';if(!d.carried){const y=await getDay(addDays(k,-1));const n=y.todos.filter(t=>!t.done).length;if(n)carry=`<button class="addl" data-a="todo-carry">↪ traer ${n} pendiente${n>1?'s':''} de ayer</button>`}
@@ -430,8 +440,9 @@ const ents=[...d.entries].sort((a,b)=>(a.time||'').localeCompare(b.time||''));
 return `<article class="page" data-k="${k}">
 ${head(`semana ${isoWeek(k)} · día ${doy(k)}${isT?' · hoy':''}`,cap(DIAS[dt.getDay()]),`${numW(dt.getDate())} de ${MESES[dt.getMonth()]}`,stampDate(k))}
 <div class="quick"><div><p class="lbl">ánimo</p><div class="dots sm">${MOODS.map(([n,c],i)=>`<button class="dot${d.moods.some(x=>x.m==i)?' on':''}" data-a="mood" data-m="${i}" style="--c:var(--${c})" aria-label="${n}"><i></i></button>`).join('')}</div></div>
-<div><p class="lbl">energía</p><div class="dots sm">${ENERGY.map((n,i)=>`<button class="dot${d.energy.some(x=>x.e==i)?' on':''}" data-a="energy" data-e="${i}" aria-label="${n}"><span class="bt">${bat(i,.8)}</span></button>`).join('')}</div></div></div>
-${d.moods.length||d.energy.length?`<div class="mlog"><em>hoy:</em>${d.moods.map((x,j)=>`<button class="mchip" data-a="mood-del" data-i="${j}" style="--c:var(--${MOODS[x.m][1]})"><i></i>${MOODS[x.m][0]} <time>${esc(x.t)}</time></button>`).join('')}${d.energy.map((x,j)=>`<button class="mchip" data-a="en-del" data-i="${j}" style="--c:var(--${ECOL[x.e]})"><span class="bt">${bat(x.e,.7)}</span>${ENERGY[x.e]} <time>${esc(x.t)}</time></button>`).join('')}</div>`:''}
+<div><p class="lbl">energía</p><div class="dots sm">${ENERGY.map((n,i)=>`<button class="dot${d.energy.some(x=>x.e==i)?' on':''}" data-a="energy" data-e="${i}" aria-label="${n}"><span class="bt">${bat(i,.6)}</span></button>`).join('')}</div></div>
+<div><p class="lbl">motivación</p><div class="dots sm">${MOTIV.map((n,i)=>`<button class="dot st" data-a="motiv" data-v="${i}" aria-label="${n}">${star(i<=lm,16)}</button>`).join('')}</div></div></div>
+${d.moods.length||d.energy.length||d.motiv.length?`<div class="mlog"><em>hoy:</em>${d.moods.map((x,j)=>`<button class="mchip" data-a="mood-del" data-i="${j}" style="--c:var(--${MOODS[x.m][1]})"><i></i>${MOODS[x.m][0]} <time>${esc(x.t)}</time></button>`).join('')}${d.energy.map((x,j)=>`<button class="mchip" data-a="en-del" data-i="${j}" style="--c:var(--${ECOL[x.e]})"><span class="bt">${bat(x.e,.7)}</span>${ENERGY[x.e]} <time>${esc(x.t)}</time></button>`).join('')}${d.motiv.map((x,j)=>`<button class="mchip" data-a="mo-del" data-i="${j}" style="--c:var(--mostaza)">${stars(x.v)}${MOTIV[x.v]} <time>${esc(x.t)}</time></button>`).join('')}</div>`:''}
 <p class="lbl">entradas</p>
 ${ents.length?ents.map(e=>`<div class="entry f-${e.font||'p'}" data-a="entry-edit" data-id="${e.id}"><div class="em"><time>${esc(e.time||'')}</time>${e.tag?`<span class="tag" style="--tag:var(--${tagColor(e.tag)})">${esc(e.tag)}</span>`:''}</div>${e.q?`<p class="eq">${esc(e.q)}</p>`:''}<p class="tx">${hlText(e.text)}</p></div>`).join(''):`<p class="empty" style="margin-top:14px">Toca + para escribir lo que pasó hoy.</p>`}
 <button class="addl" data-a="entry-new" style="margin-top:14px">+ entrada</button>
@@ -451,7 +462,7 @@ const rows=ks.map((k,i)=>{const d=ds[i],dt=parse(k);const lines=[];
  const bl=[...d.blocks].sort((x,y)=>x.s-y.s).slice(0,1).map(x=>`<p class="wl plan"><i style="--c:var(--${x.c})"></i>${fmtH(x.s)} ${esc(x.t)}</p>`);lines.push(...bl);
  if(d.todos.length)lines.push(`<p class="wl plan"><i style="--c:var(--vino)"></i>${d.todos.filter(x=>x.done).length}/${d.todos.length} pendientes</p>`);
  const e=[...d.entries].sort((x,y)=>(x.time||'').localeCompare(y.time||''))[0];if(e)lines.push(`<p class="wl snip">${esc(plain(e.text))}</p>`);
- return `<div class="wday${k==t?' today':''}" data-a="go-day" data-k="${k}"><div><span class="wn">${dt.getDate()}</span><span class="wd">${DIAS[dt.getDay()].slice(0,3)}</span></div><div><div class="wl dl">${d.moods.slice(0,7).map(x=>md(x.m)).join('')}${(d.energy||[]).length?`<span style="margin-left:4px;display:inline-grid">${bat(d.energy[d.energy.length-1].e,.75)}</span>`:''}</div>${lines.slice(0,2).join('')}</div></div>`}).join('');
+ return `<div class="wday${k==t?' today':''}" data-a="go-day" data-k="${k}"><div><span class="wn">${dt.getDate()}</span><span class="wd">${DIAS[dt.getDay()].slice(0,3)}</span></div><div><div class="wl dl">${d.moods.slice(0,7).map(x=>md(x.m)).join('')}${(d.energy||[]).length?`<span style="margin-left:4px;display:inline-grid">${bat(d.energy[d.energy.length-1].e,.75)}</span>`:''}${(d.motiv||[]).length?`<span style="margin-left:4px;display:inline-flex">${stars(d.motiv[d.motiv.length-1].v,7)}</span>`:''}</div>${lines.slice(0,2).join('')}</div></div>`}).join('');
 return `<article class="page short">${head(`${MESES[b.getMonth()]} ${b.getFullYear()}`,`Semana ${isoWeek(m)}`,sub,`<span>SEM</span><b>${pad(isoWeek(m))}</b><span>${b.getFullYear()}</span>`)}
 <p class="lbl">intención de la semana</p>${w.intent?`<p class="q up txt" data-a="week-intent">${esc(w.intent)}</p>`:`<p class="empty txt" data-a="week-intent" style="margin-top:14px">Toca para escribir tu intención.</p>`}
 <p class="lbl">días</p>${rows}
@@ -465,11 +476,13 @@ ks.forEach((k,i)=>{const d=ds[i];const ev=[...d.blocks].sort((a,b)=>a.s-b.s)[0]|
  cells.push(`<div class="cell${k==t?' today':''}" data-a="go-day" data-k="${k}"><span class="cn">${i+1}</span><div class="cdots">${d.moods.slice(0,6).map(x=>md(x.m)).join('')}</div>${ev?`<span class="ev" style="--c:var(--${ev.c})">${esc(ev.t)}</span>`:td?`<span class="ev" style="--c:var(--vino)">${esc(td.t)}</span>`:''}${st&&!ev&&!td?`<img class="cstk" data-ref="${esc(st.ref)}" src="${esc(srcOf(st.ref))}" alt="">`:''}</div>`)});
 let tail=1;while(cells.length%7)cells.push(`<div class="cell out"><span class="cn">${tail++}</span></div>`);
 const cnt=MOODS.map((_,i)=>ds.reduce((s,d)=>s+d.moods.filter(x=>x.m==i).length,0)),mx=Math.max(1,...cnt);
+const mcnt=MOTIV.map((_,i)=>ds.reduce((s,d)=>s+(d.motiv||[]).filter(x=>x.v==i).length,0)),mmx=Math.max(1,...mcnt);
 const ecnt=ENERGY.map((_,i)=>ds.reduce((s,d)=>s+(d.energy||[]).filter(x=>x.e==i).length,0)),emx=Math.max(1,...ecnt);
 return `<article class="page short">${head(`mes ${mo} · ${n} días`,cap(MESES[mo-1]),yearW(y),`<span>${MESES[mo-1].slice(0,3).toUpperCase()}</span><b>${pad(mo)}</b><span>${y}</span>`)}
 <div class="wkh">${['lun','mar','mié','jue','vie','sáb','dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${cells.join('')}</div>
 <p class="lbl">ánimo del mes</p>${MOODS.map(([nm,c],i)=>`<div class="mrow"><span>${nm}</span><div><div class="mbar" style="--c:var(--${c});width:${cnt[i]?Math.max(6,cnt[i]/mx*100):0}%"></div></div><b>${cnt[i]}</b></div>`).join('')}
 <p class="lbl">energía del mes</p>${ENERGY.map((nm,i)=>`<div class="mrow"><span>${nm}</span><div><div class="mbar" style="--c:var(--${ECOL[i]});width:${ecnt[i]?Math.max(6,ecnt[i]/emx*100):0}%"></div></div><b>${ecnt[i]}</b></div>`).join('')}
+<p class="lbl">motivación del mes</p>${MOTIV.map((nm,i)=>`<div class="mrow"><span>${nm}</span><div><div class="mbar" style="--c:var(--mostaza);width:${mcnt[i]?Math.max(6,mcnt[i]/mmx*100):0}%"></div></div><b>${mcnt[i]}</b></div>`).join('')}
 <p class="lbl">notas del mes</p><p class="txt${mn.notes?'':' empty'}" data-a="month-notes">${mn.notes?esc(mn.notes):'Toca para escribir.'}</p></article>`}
 
 /* ---------- vista: stickers ---------- */
@@ -674,6 +687,8 @@ case'add':addMenu();break;
 case'go-day':{const k=t.dataset.k;go('hoy',{date:k,wk:monday(k),mo:k.slice(0,7)});break}
 case'mood':withDay(d=>{d.moods.push({m:+t.dataset.m,t:S.date==todayK()?nowT():'—'})});break;
 case'energy':withDay(d=>{(d.energy=d.energy||[]).push({e:+t.dataset.e,t:S.date==todayK()?nowT():'—'})});break;
+case'motiv':withDay(d=>{(d.motiv=d.motiv||[]).push({v:+t.dataset.v,t:S.date==todayK()?nowT():'—'})});break;
+case'mo-del':withDay(d=>{const i=+t.dataset.i;const [rm]=d.motiv.splice(i,1);toast('Motivación quitada',()=>withDay(d2=>{d2.motiv.splice(i,0,rm)}))});break;
 case'en-del':withDay(d=>{const i=+t.dataset.i;const [rm]=d.energy.splice(i,1);toast('Energía quitada',()=>withDay(d2=>{d2.energy.splice(i,0,rm)}))});break;
 case'mood-del':withDay(d=>{const i=+t.dataset.i;const [rm]=d.moods.splice(i,1);toast('Ánimo quitado',()=>withDay(d2=>{d2.moods.splice(i,0,rm)}))});break;
 case'prompt-next':withDay(d=>{d.p=(d.p||0)+1});break;
