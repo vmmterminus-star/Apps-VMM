@@ -75,6 +75,11 @@ h1{font:500 calc(40px*var(--zp))/42px var(--fp);margin:0;letter-spacing:-.01em}
 .dot:active i{transform:scale(.88)}
 .dot.on i{outline:1.5px solid var(--ink);outline-offset:2px;opacity:1}
 .dot.on{color:var(--ink)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dots.sm{height:28px;gap:2px}
+.dots.sm .dot{width:26px;padding-top:2px}
+.dots.sm .dot i{width:18px;height:18px}
+.dots.sm .bt{height:24px}
 .mlog{display:flex;flex-wrap:wrap;gap:0 6px;margin-top:14px;align-items:center;min-height:28px}
 .mlog em{color:var(--soft);margin-right:2px;line-height:28px}
 .page .mchip{display:flex;align-items:center;gap:5px;height:24px;margin:2px 0;padding:0 9px 0 7px;border-radius:20px;background:color-mix(in srgb,var(--c) 22%,#FFFDF8);font-style:italic}
@@ -423,17 +428,17 @@ let carry='';if(!d.carried){const y=await getDay(addDays(k,-1));const n=y.todos.
 const ents=[...d.entries].sort((a,b)=>(a.time||'').localeCompare(b.time||''));
 return `<article class="page" data-k="${k}">
 ${head(`semana ${isoWeek(k)} · día ${doy(k)}${isT?' · hoy':''}`,cap(DIAS[dt.getDay()]),`${numW(dt.getDate())} de ${MESES[dt.getMonth()]}`,stampDate(k))}
-<p class="lbl">pregunta del día<button class="lact" data-a="prompt-next">otra</button></p><p class="q up" data-a="prompt-write">${esc(p)}</p>
-<p class="lbl">ánimo</p><div class="dots">${MOODS.map(([n,c],i)=>`<button class="dot${d.moods.some(x=>x.m==i)?' on':''}" data-a="mood" data-m="${i}" style="--c:var(--${c})"><i></i>${n}</button>`).join('')}</div>
-<div class="mlog">${d.moods.length?'<em>hoy:</em>':''}${d.moods.map((x,j)=>`<button class="mchip" data-a="mood-del" data-i="${j}" style="--c:var(--${MOODS[x.m][1]})"><i></i>${MOODS[x.m][0]} <time>${esc(x.t)}</time></button>`).join('')}</div>
-<p class="lbl">energía</p><div class="dots">${ENERGY.map((n,i)=>`<button class="dot${d.energy.some(x=>x.e==i)?' on':''}" data-a="energy" data-e="${i}"><span class="bt">${bat(i)}</span>${n}</button>`).join('')}</div>
-<div class="mlog">${d.energy.length?'<em>hoy:</em>':''}${d.energy.map((x,j)=>`<button class="mchip" data-a="en-del" data-i="${j}" style="--c:var(--${ECOL[x.e]})"><span class="bt">${bat(x.e,.7)}</span>${ENERGY[x.e]} <time>${esc(x.t)}</time></button>`).join('')}</div>
-<div class="day"><div><p class="lbl">horario</p><div class="hcol">${rows.join('')}${blocks}</div></div>
-<div><p class="lbl">pendientes</p><ul class="todo">${d.todos.map(t=>`<li class="${t.done?'done':''}" data-id="${t.id}"><button class="ck" data-a="todo-tog" aria-label="marcar"></button><span data-a="todo-edit">${esc(t.t)}</span></li>`).join('')}</ul>
-<button class="addl" data-a="todo-new">+ pendiente</button>${carry}</div></div>
+<div class="quick"><div><p class="lbl">ánimo</p><div class="dots sm">${MOODS.map(([n,c],i)=>`<button class="dot${d.moods.some(x=>x.m==i)?' on':''}" data-a="mood" data-m="${i}" style="--c:var(--${c})" aria-label="${n}"><i></i></button>`).join('')}</div></div>
+<div><p class="lbl">energía</p><div class="dots sm">${ENERGY.map((n,i)=>`<button class="dot${d.energy.some(x=>x.e==i)?' on':''}" data-a="energy" data-e="${i}" aria-label="${n}"><span class="bt">${bat(i,.8)}</span></button>`).join('')}</div></div></div>
+${d.moods.length||d.energy.length?`<div class="mlog"><em>hoy:</em>${d.moods.map((x,j)=>`<button class="mchip" data-a="mood-del" data-i="${j}" style="--c:var(--${MOODS[x.m][1]})"><i></i>${MOODS[x.m][0]} <time>${esc(x.t)}</time></button>`).join('')}${d.energy.map((x,j)=>`<button class="mchip" data-a="en-del" data-i="${j}" style="--c:var(--${ECOL[x.e]})"><span class="bt">${bat(x.e,.7)}</span>${ENERGY[x.e]} <time>${esc(x.t)}</time></button>`).join('')}</div>`:''}
 <p class="lbl">entradas</p>
 ${ents.length?ents.map(e=>`<div class="entry f-${e.font||'p'}" data-a="entry-edit" data-id="${e.id}"><div class="em"><time>${esc(e.time||'')}</time>${e.tag?`<span class="tag" style="--tag:var(--${tagColor(e.tag)})">${esc(e.tag)}</span>`:''}</div>${e.q?`<p class="eq">${esc(e.q)}</p>`:''}<p class="tx">${hlText(e.text)}</p></div>`).join(''):`<p class="empty" style="margin-top:14px">Toca + para escribir lo que pasó hoy.</p>`}
 <button class="addl" data-a="entry-new" style="margin-top:14px">+ entrada</button>
+<p class="lbl">pregunta del día<button class="lact" data-a="prompt-next">otra</button></p><p class="q up" data-a="prompt-write">${esc(p)}</p>
+<div class="day"><div><p class="lbl">horario</p><div class="hcol">${rows.join('')}${blocks}</div></div>
+<div><p class="lbl">pendientes</p><ul class="todo">${d.todos.map(t=>`<li class="${t.done?'done':''}" data-id="${t.id}"><button class="ck" data-a="todo-tog" aria-label="marcar"></button><span data-a="todo-edit">${esc(t.t)}</span></li>`).join('')}</ul>
+<button class="addl" data-a="todo-new">+ pendiente</button>${carry}</div></div>
+
 ${d.items.map(itemHTML).join('')}
 </article>`}
 
