@@ -188,6 +188,25 @@ mark{color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decorati
 .washi.puntos{background:radial-gradient(circle,var(--w1) 1.7px,transparent 2.1px) 0 0/9px 9px,var(--w2)}
 .washi.cuadros{background:repeating-linear-gradient(90deg,var(--w1) 0 5px,transparent 5px 10px),repeating-linear-gradient(0deg,var(--w1) 0 5px,transparent 5px 10px),var(--w2);background-blend-mode:multiply}
 .washi.liso{background:var(--w1)}
+.washi.foto{background:#E9DFCF;background-size:auto 100%;background-repeat:repeat-x}
+.chk{background:repeating-conic-gradient(#EFE7DA 0 25%,#FFFDF8 0 50%) 0 0/16px 16px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;min-height:200px;padding:12px;position:relative}
+.chk img{max-width:100%;max-height:240px;display:block;filter:drop-shadow(0 2px 3px rgba(60,40,20,.25))}
+.chk .wait{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;background:rgba(249,244,234,.82);font:italic 16px var(--serif);color:var(--ink);border-radius:10px;text-align:center;padding:0 20px}
+.chk .wait b{display:block;width:160px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.chk .wait b i{display:block;height:100%;width:0;background:var(--vino);transition:width .2s}
+.tapeprev{padding:26px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper,#F9F4EA)}
+.tapeprev .washi{height:34px;transform:rotate(-2deg)}
+input[type=range]{padding:0;border:0;background:none;-webkit-appearance:auto;appearance:auto;accent-color:var(--vino);height:32px}
+#cam{position:fixed;inset:0;z-index:40;background:#111;overflow:hidden;touch-action:none}
+#cam video,#cam .gimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam .gimg{inset:auto;left:0;top:0;width:auto;height:auto;max-width:none;object-fit:initial;transform-origin:0 0}
+#cam .frame{position:absolute;left:6%;right:6%;top:42%;aspect-ratio:3/1;transform:translateY(-50%);border:2px solid #F9F4EA;border-radius:4px;box-shadow:0 0 0 100vmax rgba(20,14,10,.58);pointer-events:none}
+#cam .frame::before,#cam .frame::after{content:'';position:absolute;top:-2px;bottom:-2px;width:8%;background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(249,244,234,.5) 6px 8px)}
+#cam .frame::before{left:-2px}#cam .frame::after{right:-2px}
+#cam .camt{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 22px);text-align:center;color:#F9F4EA;font:italic 17px var(--serif);padding:0 24px}
+#cam .cbar{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 26px);display:flex;align-items:center;justify-content:space-around}
+#cam .cbar button{color:#F9F4EA;font:16px var(--serif);min-width:84px;min-height:44px}
+#cam .shut{width:70px;height:70px;border-radius:50%;background:#F9F4EA;box-shadow:0 0 0 4px #111,0 0 0 7px #F9F4EA;min-width:0!important}
+.ph{gap:14px}
 .washi.diag{background:repeating-linear-gradient(45deg,var(--w1) 0 5px,var(--w2) 5px 10px)}
 .rs{display:inline-block;color:var(--c);border:2px solid currentColor;border-radius:6px;padding:.25em .5em .2em;font:700 1em/1.05 var(--mono);letter-spacing:.12em;text-align:center;opacity:.85;filter:url(#rough);white-space:nowrap}
 .rs.dbl{box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3.5px currentColor}
@@ -450,7 +469,8 @@ function bordered(src){if(!src)return Promise.resolve('');if(bcache[src])return 
 for(let i=0;i<36;i++){const t=i/36*Math.PI*2;x.drawImage(im,r+Math.cos(t)*r,r+Math.sin(t)*r,w,h)}x.globalCompositeOperation='source-in';x.fillStyle='#FFFDF8';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over';x.drawImage(im,r,r,w,h);
 try{res(c.toDataURL('image/png'))}catch(e){res(src)}};im.onerror=()=>res(src);im.src=src});return bcache[src]}
 async function mountImgs(root){for(const im of $$('img[data-ref]',root)){const ref=im.dataset.ref;let s=await resolveSrc(ref);if(im.dataset.b)s=await bordered(s);if(s)im.src=s}
-for(const im of $$('img[data-img]',root)){const s=await imgData(im.dataset.img);if(s)im.src=s}}
+for(const im of $$('img[data-img]',root)){const s=await imgData(im.dataset.img);if(s)im.src=s}
+for(const el of $$('[data-bg]',root)){const s=await imgData(el.dataset.bg);if(s)el.style.backgroundImage=`url(${s})`}}
 function readImage(file,max,type,q){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res({c,url:c.toDataURL(type,q)})};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 function floodRemove(c,tol=60){const x=c.getContext('2d'),w=c.width,h=c.height,id=x.getImageData(0,0,w,h),p=id.data,seen=new Uint8Array(w*h),st=[];
 const ok=i=>p[i*4+3]<12||(765-p[i*4]-p[i*4+1]-p[i*4+2])<tol;
@@ -464,7 +484,7 @@ function stampHTML(it){const c=`--c:var(--${it.ink||'tinta'})`;if(it.kind=='fech
 if(it.kind=='circ')return `<span class="rs circ" style="${c}"><span><b>${esc(it.text)}</b>${it.text=='★'?'BIEN':'CON CARIÑO'}</span></span>`;return `<span class="rs dbl" style="${c}">${esc(it.text)}</span>`}
 function itemInner(it){switch(it.type){
 case'sticker':return `<img data-ref="${esc(it.ref)}" ${it.border?'data-b="1"':''} src="${esc(srcOf(it.ref))}" alt="">`;
-case'washi':return `<span class="washi ${it.pat}" style="--w1:${it.c1};--w2:${it.c2};height:${Math.round(it.w*.24)}px"></span>`;
+case'washi':return it.img?`<span class="washi foto" data-bg="${esc(it.img)}" style="opacity:${it.op??.9};height:${Math.round(it.w*.24)}px"></span>`:`<span class="washi ${it.pat}" style="--w1:${it.c1};--w2:${it.c2};height:${Math.round(it.w*.24)}px"></span>`;
 case'stamp':return stampHTML(it);
 case'note':return `<span class="hnote" style="color:var(--${it.color||'red'})">${esc(it.text)}</span>`;
 case'photo':{const im=`<img class="phimg flt-${it.filter||'none'}" data-img="${esc(it.img)}" alt="">`;
@@ -534,11 +554,11 @@ return `<article class="page short">${head(`mes ${mo} · ${n} días`,cap(MESES[m
 <p class="lbl">notas del mes</p><p class="txt${mn.notes?'':' empty'}" data-a="month-notes">${mn.notes?esc(mn.notes):'Toca para escribir.'}</p></article>`}
 
 /* ---------- vista: stickers ---------- */
-async function vStickers(){const lib=await DB.get('lib',[]);
+async function vStickers(){const lib=await DB.get('lib',[]);const ws=await DB.get('washis',[]);
 return `<article class="page short">${head('tu colección','Stickers',`${lib.length+BUILTIN.length} tuyos · ${DRAWN.length} dibujados`,'<span>MIS</span><b>★</b><span>STK</span>')}
-<p class="lbl">tuyos</p><div class="sgrid"><button class="stile upl" data-a="upload"><span><b>+</b>subir imagen</span></button>${lib.map(id=>`<button class="stile" data-a="pick" data-ref="u:${id}"><img data-ref="u:${id}" alt=""></button>`).join('')}${BUILTIN.map(n=>`<button class="stile" data-a="pick" data-ref="b:${n}"><img src="stickers/${n}.webp" loading="lazy" alt=""></button>`).join('')}</div>
+<p class="lbl">tuyos</p><div class="sgrid"><button class="stile upl" data-a="upload"><span><b>+</b>foto o imagen</span></button><button class="stile upl" data-a="paste-cut"><span><b>⧉</b>pegar recorte</span></button>${lib.map(id=>`<button class="stile" data-a="pick" data-ref="u:${id}"><img data-ref="u:${id}" alt=""></button>`).join('')}${BUILTIN.map(n=>`<button class="stile" data-a="pick" data-ref="b:${n}"><img src="stickers/${n}.webp" loading="lazy" alt=""></button>`).join('')}</div>
 <p class="lbl">dibujados</p><div class="sgrid">${DRAWN.map((s,i)=>`<button class="stile" data-a="pick" data-ref="d:${i}"><img src="${s}" alt=""></button>`).join('')}</div>
-<p class="lbl">washi</p><div class="sgrid">${WASHI.map((w,i)=>`<button class="stile" data-a="add-washi" data-i="${i}"><span class="it-prev"><span class="washi ${w[0]}" style="--w1:${w[1]};--w2:${w[2]};width:80%;transform:rotate(-8deg)"></span></span></button>`).join('')}</div>
+<p class="lbl">washi</p><div class="sgrid"><button class="stile upl" data-a="washi-cam"><span><b>+</b>washi con foto</span></button>${ws.map((w,i)=>`<button class="stile" data-a="add-wfoto" data-i="${i}"><span class="it-prev"><span class="washi foto" data-bg="${esc(w.img)}" style="opacity:${w.op};width:80%;height:22px;transform:rotate(-8deg)"></span></span></button>`).join('')}${WASHI.map((w,i)=>`<button class="stile" data-a="add-washi" data-i="${i}"><span class="it-prev"><span class="washi ${w[0]}" style="--w1:${w[1]};--w2:${w[2]};width:80%;transform:rotate(-8deg)"></span></span></button>`).join('')}</div>
 <p class="lbl">sellos</p><div class="sgrid">${STAMPS.map((s,i)=>`<button class="stile" data-a="add-stamp" data-i="${i}"><span class="it-prev" style="font-size:11px">${stampHTML({kind:s[0],text:s[1],ink:'tinta',date:todayK()})}</span></button>`).join('')}</div>
 <p class="empty" style="margin-top:14px">Toca uno para pegarlo en el día que tengas abierto.</p></article>`}
 
@@ -656,7 +676,10 @@ openSheet(`<p class="sh-t">¿Cómo lo quieres?</p><div class="opts"><button clas
 $('.ok',sh).onclick=()=>{const im=new Image();im.onload=()=>{const ar=(im.naturalWidth||1)/(im.naturalHeight||1);const w=Math.round(Math.min(170,Math.max(60,112*Math.sqrt(ar))));closeSheet();addItem({type:'sticker',ref,border:!!b,w,h:w/ar})};im.onerror=()=>{closeSheet();addItem({type:'sticker',ref,border:!!b,w:110})};im.src=src};
 const del=$('.del',sh);if(del)del.onclick=async()=>{const lib=await DB.get('lib',[]);const id=ref.slice(2);DB.set('lib',lib.filter(x=>x!=id));closeSheet();render();toast('Quitado de tu colección')};
 const bs=await bordered(src);const pb=$('#pB',sh);if(pb)pb.src=bs})}
-function washiForm(){openSheet(`<p class="sh-t">Washi</p><div class="pgrid">${WASHI.map((w,i)=>`<button data-i="${i}"><span class="washi ${w[0]}" style="--w1:${w[1]};--w2:${w[2]};transform:rotate(-4deg)"></span></button>`).join('')}</div>`,sh=>sh.querySelectorAll('.pgrid button').forEach(b=>b.onclick=()=>{closeSheet();addWashi(+b.dataset.i)}))}
+async function washiForm(){const ws=await DB.get('washis',[]);openSheet(`<p class="sh-t">Washi</p><div class="btns" style="margin:0 0 14px"><button class="sec" id="wCam">${CAMI} Hacer washi con una foto</button></div>${ws.length?`<p class="slbl">tuyas</p><div class="pgrid">${ws.map((w,i)=>`<button data-f="${i}"><span class="washi foto" data-bg="${esc(w.img)}" style="opacity:${w.op};transform:rotate(-4deg)"></span></button>`).join('')}</div><p class="slbl">de la app</p>`:''}<div class="pgrid">${WASHI.map((w,i)=>`<button data-i="${i}"><span class="washi ${w[0]}" style="--w1:${w[1]};--w2:${w[2]};transform:rotate(-4deg)"></span></button>`).join('')}</div>`,sh=>{mountImgs(sh);$('#wCam',sh).onclick=()=>{closeSheet();washiCam()};
+ sh.querySelectorAll('.pgrid button').forEach(b=>b.onclick=()=>{closeSheet();if(b.dataset.f!=null)addWFoto(ws[+b.dataset.f]);else addWashi(+b.dataset.i)})})}
+const CAMI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const addWFoto=w=>addItem({type:'washi',pat:'foto',img:w.img,op:w.op,w:140,h:30});
 const addWashi=i=>{const w=WASHI[i];addItem({type:'washi',pat:w[0],c1:w[1],c2:w[2],w:120,h:28})};
 function stampForm(){let ink='tinta';const grid=()=>STAMPS.map((s,i)=>`<button data-i="${i}" style="font-size:12px">${stampHTML({kind:s[0],text:s[1],ink,date:S.date})}</button>`).join('');
 openSheet(`<p class="sh-t">Sellos</p><label class="fl">tinta</label><div class="sw">${INKS.map(k=>`<button data-c="${k}" class="${k==ink?'on':''}" style="--c:var(--${k})" aria-label="${k}"></button>`).join('')}</div><label class="fl">sello</label><div class="pgrid" id="sG">${grid()}</div>`,sh=>{
@@ -668,7 +691,7 @@ micBind(sh,$('#nT',sh));segBind(sh,'.sw button',x=>col=x.dataset.c);$('.ok',sh).
 let fileMode='photo',photoStyle='polaroid';
 function pickFile(mode,style){fileMode=mode;photoStyle=style||'polaroid';const f=$('#fileIn');f.value='';f.click()}
 $('#fileIn').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{
- if(fileMode=='photo'){const {url}=await readImage(file,1100,'image/jpeg',.85);photoForm(url)}else{const {c}=await readImage(file,700,'image/png');uploadForm(c)}}catch(err){toast('No pude abrir esa imagen')}});
+ if(fileMode=='photo'){const {url}=await readImage(file,1100,'image/jpeg',.85);photoForm(url)}else{const {c}=await readImage(file,1024,'image/png');cutForm(c,fileMode=='cut',hasAlpha(c)?'nada':fileMode=='cut'?'ia':'blanco')}}catch(err){toast('No pude abrir esa imagen')}});
 function photoForm(url,it){let st=it?it.style:photoStyle,fl=it?it.filter||'calido':'calido';
 const pv=()=>{const im=`<img class="phimg flt-${fl}" src="${url}" alt="" style="width:100%;display:block">`;return st=='polaroid'?`<div class="pola" style="width:170px;font-size:16px;box-shadow:0 4px 10px rgba(60,40,20,.2)">${im}<span class="cap">${esc($('#pC')?$('#pC').value:(it?it.cap:''))}</span></div>`:st=='estampilla'?`<div class="pst" style="width:170px">${im}</div>`:`<div style="width:170px;background:#fff;padding:3px">${im}</div>`};
 openSheet(`<p class="sh-t">${it?'Editar foto':'Foto'}</p><div class="photoprev" id="pV"></div><label class="fl">estilo</label><div class="seg" id="pS">${[['polaroid','Polaroid'],['estampilla','Estampilla'],['simple','Simple']].map(([k,l])=>`<button data-k="${k}" class="${k==st?'on':''}">${l}</button>`).join('')}</div>
@@ -678,17 +701,74 @@ openSheet(`<p class="sh-t">${it?'Editar foto':'Foto'}</p><div class="photoprev" 
 segBind(sh,'#pS button',b=>{st=b.dataset.k;up()});segBind(sh,'#pF button',b=>{fl=b.dataset.k;up()});$('#pC',sh).oninput=up;
 $('.ok',sh).onclick=async()=>{const capT=$('#pC',sh).value.trim();closeSheet();if(it){const d=await getDay(S.date);Object.assign(d.items.find(x=>x.id==it.id),{style:st,filter:fl,cap:capT});saveDay(S.date,d);render();return}
  const id=uid();DB.set('img:'+id,url);imgCache[id]=url;addItem({type:'photo',img:id,style:st,filter:fl,cap:capT,w:st=='polaroid'?140:120,h:150})}})}
-function uploadForm(c){const orig=c.toDataURL('image/png');let rm=true;const work=()=>{const k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d').drawImage(c,0,0);if(rm)floodRemove(k);return k.toDataURL('image/png')};let cur=work();
-openSheet(`<p class="sh-t">Nuevo sticker</p><div class="photoprev"><img id="uP" src="${cur}" style="max-width:80%;max-height:220px" alt=""></div><label class="toggle">Quitar fondo blanco<input type="checkbox" id="uR" checked></label><p style="font:italic 15px var(--serif);color:var(--soft)">Funciona con fondos lisos y claros. Si se come parte del dibujo, apágalo.</p><div class="btns"><button class="ok">Guardar en mi colección</button></div>`,sh=>{
-$('#uR',sh).onchange=e=>{rm=e.target.checked;cur=rm?work():orig;$('#uP',sh).src=cur};
-$('.ok',sh).onclick=async()=>{const id=uid();DB.set('img:'+id,cur);imgCache[id]=cur;const lib=await DB.get('lib',[]);lib.unshift(id);DB.set('lib',lib);closeSheet();go('stickers');toast('Guardado en tus stickers')}})}
+const hasAlpha=c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=16)if(d[i]<250)n++;return n>d.length/16*.02};
+function trimCanvas(c,max=700){const x=c.getContext('2d'),w=c.width,h=c.height,d=x.getImageData(0,0,w,h).data;let a=w,b=h,e=-1,f=-1;
+ for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>12){if(i<a)a=i;if(i>e)e=i;if(y<b)b=y;if(y>f)f=y}
+ if(e<0)return c;const p=6;a=Math.max(0,a-p);b=Math.max(0,b-p);e=Math.min(w-1,e+p);f=Math.min(h-1,f+p);const cw=e-a+1,ch=f-b+1,k=Math.min(1,max/Math.max(cw,ch));
+ const o=document.createElement('canvas');o.width=Math.round(cw*k);o.height=Math.round(ch*k);o.getContext('2d').drawImage(c,a,b,cw,ch,0,0,o.width,o.height);return o}
+let BGMOD=null;
+async function aiCut(c,onp){if(/claude/.test(location.hostname))throw new Error('artifact');BGMOD=BGMOD||import('./bg/bg.js');let m;try{m=await BGMOD}catch(e){BGMOD=null;throw e}
+ const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+ const out=await m.removeBackground(blob,{publicPath:new URL('bg/',location.href).href,model:'small',output:{format:'image/png'},progress:(k,cur,tot)=>onp&&onp(k,cur,tot)});
+ const im=await createImageBitmap(out);const k=document.createElement('canvas');k.width=im.width;k.height=im.height;k.getContext('2d').drawImage(im,0,0);return k}
+function cutForm(c,place,method){const cache={};
+ openSheet(`<p class="sh-t">${place?'Recorte':'Nuevo sticker'}</p><div class="chk"><img id="cP" alt=""><div class="wait" id="cW" hidden><span id="cWt">recortando…</span><b><i id="cWb"></i></b></div></div>
+<label class="fl">quitar fondo</label><div class="seg" id="cM">${[['ia','Con IA'],['blanco','Fondo blanco'],['nada','No quitar']].map(([k,l])=>`<button data-k="${k}" class="${k==method?'on':''}">${l}</button>`).join('')}</div>
+<p class="txh" id="cH"></p><div class="btns"><button class="ok" id="cOk">${place?'Siguiente':'Guardar en mi colección'}</button></div>`,sh=>{
+ const P=$('#cP',sh),W=$('#cW',sh),Wt=$('#cWt',sh),Wb=$('#cWb',sh),H=$('#cH',sh),ok=$('#cOk',sh);let cur=null,run=0;
+ const hints={ia:'Encuentra el objeto o la persona principal y borra todo lo demás. La primera vez descarga la IA (unos 60 MB) y luego ya no.',blanco:'Para dibujos o recortes sobre papel blanco liso.',nada:'Usa la imagen tal cual (por ejemplo, un recorte que copiaste de Fotos).'};
+ const runM=async k=>{const my=++run;H.textContent=hints[k];ok.disabled=true;
+  if(!cache[k]){if(k=='nada')cache[k]=trimCanvas(c);else if(k=='blanco'){const q=document.createElement('canvas');q.width=c.width;q.height=c.height;q.getContext('2d').drawImage(c,0,0);floodRemove(q);cache[k]=trimCanvas(q)}
+   else{W.hidden=false;Wt.textContent='preparando…';Wb.style.width='0';
+    try{const r=await aiCut(c,(key,a,b)=>{if(my!=run)return;if(key.startsWith('fetch')){Wt.textContent='descargando la IA (solo la primera vez)…';Wb.style.width=Math.round(100*a/(b||1))+'%'}else{Wt.textContent='recortando…';Wb.style.width='100%'}});cache[k]=trimCanvas(r)}
+    catch(e){if(my==run){W.hidden=true;H.textContent=/claude/.test(location.hostname)?'El recorte con IA solo funciona en la app (no en esta vista previa).':navigator.onLine?'No se pudo recortar con IA. Intenta otra vez o usa otra opción.':'Necesitas internet la primera vez para descargar la IA.'}return}}}
+  if(my!=run)return;W.hidden=true;cur=cache[k];P.src=cur.toDataURL('image/png');ok.disabled=false};
+ segBind(sh,'#cM button',b=>runM(b.dataset.k));runM(method);
+ ok.onclick=async()=>{if(!cur)return;const url=cur.toDataURL('image/png');const id=uid();DB.set('img:'+id,url);imgCache[id]=url;const lib=await DB.get('lib',[]);lib.unshift(id);DB.set('lib',lib);
+  closeSheet();if(place)setTimeout(()=>pickForm('u:'+id),320);else{go('stickers');toast('Guardado en tus stickers')}}})}
+async function pasteCut(place){try{if(!navigator.clipboard||!navigator.clipboard.read)throw 0;const items=await navigator.clipboard.read();
+ for(const it of items){const t=it.types.find(x=>x.startsWith('image/'));if(t){const bm=await createImageBitmap(await it.getType(t));const k=Math.min(1,1024/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);cutForm(c,place,hasAlpha(c)?'nada':'ia');return}}
+ toast('No hay ninguna imagen copiada')}catch(e){toast('No pude pegar. En Fotos: mantén presionado el objeto → Copiar, y vuelve aquí')}}
+/* ---------- washi con foto ---------- */
+function seamless(c){const W=c.width,Hh=c.height,o=Math.round(W*.25),tw=W-o;const x=c.getContext('2d');const s=x.getImageData(0,0,W,Hh).data;
+ const t=document.createElement('canvas');t.width=tw;t.height=Hh;const tx=t.getContext('2d');const out=tx.createImageData(tw,Hh),d=out.data;
+ for(let y=0;y<Hh;y++)for(let i=0;i<tw;i++){const p=(y*tw+i)*4,a=(y*W+i)*4;if(i<o){const f=i/o,b=(y*W+i+tw)*4;for(let ch=0;ch<3;ch++)d[p+ch]=s[a+ch]*f+s[b+ch]*(1-f)}else for(let ch=0;ch<3;ch++)d[p+ch]=s[a+ch];d[p+3]=255}
+ tx.putImageData(out,0,0);return t}
+async function washiCam(){const o=document.createElement('div');o.id='cam';
+ o.innerHTML=`<video playsinline muted autoplay></video><img class="gimg" alt="" hidden><div class="frame"></div><p class="camt">Acomoda la tela o el papel dentro del marco</p><div class="cbar"><button class="cx">Cancelar</button><button class="shut" aria-label="tomar foto"></button><button class="cg">Galería</button></div><input type="file" accept="image/*" hidden>`;
+ document.body.appendChild(o);const V=$('video',o),G=$('.gimg',o),F=$('.frame',o),T=$('.camt',o),inp=$('input',o);let stream=null,mode='video',tf={x:0,y:0,s:1};
+ const stop=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null};const close=()=>{stop();o.remove()};
+ const applyT=()=>{G.style.transform=`translate(${tf.x}px,${tf.y}px) scale(${tf.s})`};
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});V.srcObject=stream;await V.play().catch(()=>{})}
+ catch(e){T.textContent='No pude abrir la cámara. Elige una foto de tu galería.';V.hidden=true}
+ $('.cx',o).onclick=close;$('.cg',o).onclick=()=>{inp.value='';inp.click()};
+ inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{const {c}=await readImage(f,2000,'image/jpeg',.92);G.onload=()=>{stop();V.hidden=true;G.hidden=false;mode='img';const fr=F.getBoundingClientRect();const s=Math.max(fr.width/G.naturalWidth,fr.height/G.naturalHeight)*1.15;tf={s,x:fr.left+fr.width/2-G.naturalWidth*s/2,y:fr.top+fr.height/2-G.naturalHeight*s/2};applyT();T.textContent='Mueve y pellizca la foto para acomodarla en el marco';$('.shut',o).setAttribute('aria-label','usar')};G.src=c.toDataURL('image/jpeg',.92)}catch(e){toast('No pude abrir esa imagen')}};
+ const pts=new Map();let base=null;
+ o.addEventListener('pointerdown',e=>{if(mode!='img'||e.target.closest('button'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});base=null});
+ o.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size==1){tf.x+=e.clientX-prev.x;tf.y+=e.clientY-prev.y;applyT();return}
+  const [a,b]=[...pts.values()];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dd=Math.hypot(a.x-b.x,a.y-b.y);if(!base){base={dd,mx,my,tf:{...tf}};return}
+  const k=dd/base.dd,ns=Math.max(.05,base.tf.s*k);tf.s=ns;tf.x=mx-(base.mx-base.tf.x)*(ns/base.tf.s);tf.y=my-(base.my-base.tf.y)*(ns/base.tf.s);applyT()});
+ const up=e=>{pts.delete(e.pointerId);base=null};o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up);
+ $('.shut',o).onclick=()=>{const fr=F.getBoundingClientRect();let src,sx,sy,sw,sh2;
+  if(mode=='img'){src=G;sx=(fr.left-tf.x)/tf.s;sy=(fr.top-tf.y)/tf.s;sw=fr.width/tf.s;sh2=fr.height/tf.s}
+  else{if(!V.videoWidth){toast('La cámara todavía no está lista');return}src=V;const er=V.getBoundingClientRect(),vw=V.videoWidth,vh=V.videoHeight,k=Math.max(er.width/vw,er.height/vh),ox=er.left+(er.width-vw*k)/2,oy=er.top+(er.height-vh*k)/2;sx=(fr.left-ox)/k;sy=(fr.top-oy)/k;sw=fr.width/k;sh2=fr.height/k}
+  const Hh=180,c=document.createElement('canvas');c.width=Math.round(Hh*fr.width/fr.height);c.height=Hh;const x=c.getContext('2d');x.fillStyle='#E9DFCF';x.fillRect(0,0,c.width,c.height);x.drawImage(src,sx,sy,sw,sh2,0,0,c.width,c.height);
+  close();washiMake(seamless(c))}}
+function washiMake(t){const url=t.toDataURL('image/jpeg',.86);let tr=15;const op=()=>+(1-tr/100).toFixed(2);
+ openSheet(`<p class="sh-t">Tu washi</p><div class="tapeprev"><span class="washi foto" id="wP" style="background-image:url(${url});opacity:${op()}"></span><span class="washi foto" id="wP2" style="background-image:url(${url});opacity:${op()};width:60%;margin:18px 0 0 30%;transform:rotate(3deg)"></span></div>
+<label class="fl">transparencia <b id="wV">${tr}%</b></label><input type="range" id="wR" min="0" max="60" value="${tr}">
+<p class="txh">Las orillas se repiten sin costura, así que la puedes estirar todo lo que quieras.</p><div class="btns"><button class="sec" id="wAg">Otra foto</button><button class="ok" id="wOk">Guardar y pegar</button></div>`,sh=>{
+ $('#wR',sh).oninput=e=>{tr=+e.target.value;$('#wV',sh).textContent=tr+'%';$('#wP',sh).style.opacity=op();$('#wP2',sh).style.opacity=op()};
+ $('#wAg',sh).onclick=()=>{closeSheet();setTimeout(washiCam,300)};
+ $('#wOk',sh).onclick=async()=>{const id=uid();DB.set('img:'+id,url);imgCache[id]=url;const ws=await DB.get('washis',[]);const w={img:id,op:op()};ws.unshift(w);DB.set('washis',ws);closeSheet();addWFoto(w)}})}
 function addMenu(){const L=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B2D3B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 openSheet(`<p class="sh-t">Agregar a ${S.date==todayK()?'hoy':'este día'}</p><p class="slbl">escribir</p><div class="wr">
 <button data-m="entry">${L('<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>')}Entrada</button><button data-m="todo">${L('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/>')}Pendiente</button>
 <button data-m="block">${L('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>')}Horario</button><button data-m="note">${L('<path d="M5 19c3-1 4-4 6-8s5-6 8-6"/><path d="M15 19h4"/>')}Nota al margen</button></div>
 <p class="slbl">decorar</p><div class="dec"><button data-m="sticker"><img src="${DRAWN[2]}" style="width:44px" alt="">sticker</button><button data-m="washi"><span class="washi" style="--w1:#C68C90;--w2:#F3DCD6;width:58px;height:18px;transform:rotate(-8deg)"></span>washi</button><button data-m="stamp"><span class="rs circ" style="--c:var(--tinta);font-size:8px"><span><b>★</b>BIEN</span></span>sello</button></div>
-<p class="slbl">fotos de tu galería</p><div class="ph"><button data-m="polaroid"><span class="mpola"><i></i></span>polaroid</button><button data-m="estampilla"><span class="mst pst" style="padding:6px"><i></i></span>estampilla</button></div>`,sh=>sh.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;closeSheet();
-({entry:()=>entryForm(),todo:()=>todoForm(),block:()=>blockForm(),note:()=>noteForm(),sticker:()=>go('stickers'),washi:washiForm,stamp:stampForm,polaroid:()=>pickFile('photo','polaroid'),estampilla:()=>pickFile('photo','estampilla')})[m]()}))}
+<p class="slbl">fotos</p><div class="ph"><button data-m="polaroid"><span class="mpola"><i></i></span>polaroid</button><button data-m="estampilla"><span class="mst pst" style="padding:6px"><i></i></span>estampilla</button><button data-m="cut"><svg width="62" height="62" viewBox="0 0 62 62" aria-hidden="true"><path d="M31 8c9 0 13 8 12 15 8 1 12 8 9 15s-11 9-17 7c-3 7-13 9-19 3s-4-15 3-18c-5-6-3-15 4-19 3-2 6-3 8-3z" fill="#F0D9C4" stroke="#7B2D3B" stroke-width="1.5" stroke-dasharray="4 3"/></svg>sin fondo</button><button data-m="paste"><svg width="62" height="62" viewBox="0 0 62 62" fill="none" stroke="#7B2D3B" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="12" width="30" height="40" rx="3" fill="#FFFDF8"/><rect x="24" y="8" width="14" height="8" rx="2" fill="#F0D9C4"/><path d="M24 30c3-6 11-6 14 0s-2 12-7 12-10-6-7-12z" fill="#E7C9C4" stroke-dasharray="3 2"/></svg>pegar recorte</button></div>`,sh=>sh.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;closeSheet();
+({entry:()=>entryForm(),todo:()=>todoForm(),block:()=>blockForm(),note:()=>noteForm(),sticker:()=>go('stickers'),washi:washiForm,stamp:stampForm,polaroid:()=>pickFile('photo','polaroid'),estampilla:()=>pickFile('photo','estampilla'),cut:()=>pickFile('cut'),paste:()=>pasteCut(true)})[m]()}))}
 function fontsForm(){let role='p';FONTS.forEach(f=>loadFont(f[0]));const draw=sh=>{$('#roles',sh).innerHTML=ROLES.map(([k,t,d])=>`<button data-r="${k}" class="${k==role?'on':''}" style="font-size:14px">${t}<br><small style="font-size:11px;font-style:italic">${d}</small></button>`).join('');
 $('#fo',sh).innerHTML=FONTS.map(([f,d,z])=>`<button class="fo${SET[role]==f?' on':''}" data-f="${esc(f)}" style="font-family:'${f}';font-size:${Math.round(17*z)}px">Café de olla, 8:42<b>${f} · ${d}</b></button>`).join('')};
 openSheet(`<p class="sh-t">Ajustes</p><p class="slbl">sincronizar</p><div class="keyst">Celular y compu <b id="syS">${SY.label()}</b></div><div class="btns" style="margin-top:4px"><button class="sec" id="syB">${SY.code?'Ver código':'Conectar este dispositivo'}</button></div><p class="slbl">dictado</p><div class="keyst">Llave de Gemini <b id="kS">${SET.gk?'guardada ✓':'sin llave'}</b></div><div class="btns" style="margin-top:4px"><button class="sec" id="kB">${SET.gk?'Cambiar llave':'Configurar dictado'}</button></div><p class="slbl">tipografías</p><div class="seg" id="roles" style="margin-bottom:10px"></div><div class="fopts" id="fo"></div>`,sh=>{draw(sh);$('#kB',sh).onclick=keyForm;$('#syB',sh).onclick=syncForm;sh.onclick=e=>{const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;draw(sh);return}const f=e.target.closest('.fo');if(f){SET[role]=f.dataset.f;DB.set('settings',SET);applyFonts();draw(sh);document.fonts.load(`16px "${SET[role]}"`).then(resnap)}}})}
@@ -755,6 +835,9 @@ case'week-notes':textForm('Notas de la semana','w:'+S.wk,'notes',{intent:'',note
 case'month-notes':textForm('Notas del mes','m:'+S.mo,'notes',{notes:''});break;
 case'pick':pickForm(t.dataset.ref);break;
 case'upload':pickFile('sticker');break;
+case'paste-cut':pasteCut(false);break;
+case'washi-cam':washiCam();break;
+case'add-wfoto':DB.get('washis',[]).then(ws=>{const w=ws[+t.dataset.i];if(w)addWFoto(w)});break;
 case'add-washi':addWashi(+t.dataset.i);break;
 case'add-stamp':addStamp(+t.dataset.i);break;
 }});
