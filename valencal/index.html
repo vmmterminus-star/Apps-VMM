@@ -180,6 +180,18 @@ textarea.in{min-height:70px;resize:vertical;line-height:1.4}
 .pnl .banda:first-child{margin-top:4px}
 .colSub{font-size:12px;color:var(--mut);margin:-3px 2px 7px}
 .kanban .row{padding:8px 0}
+.hgWrap{overflow-x:auto;margin-bottom:22px;-webkit-overflow-scrolling:touch}
+.hg{display:grid;grid-template-columns:54px repeat(6,minmax(160px,1fr));column-gap:10px;min-width:1050px}
+.hgB{margin:0 0 4px}
+.hgL{font-size:11.5px;color:var(--mut);text-align:right;padding:7px 6px 0 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hgC{border-top:1px solid var(--line);min-height:32px;padding:3px 0;min-width:0}
+.hgC .row,.hgC .row:last-child{padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--card);margin:3px 0;gap:8px}
+.hgC .tt{font-size:14px}
+.hgL.sin{font-weight:600;color:var(--txt)}
+.hgL.sin,.hgC.sin{background:var(--soft);border-top-color:var(--line2)}
+.hgC.sin{border-radius:0}
+.hgL.ahora{color:var(--acc);font-weight:600}
+.hgL.ahora,.hgC.ahora{border-top:2px solid var(--acc)}
 .tbT .tcs{columns:4 290px;column-gap:14px}
 
 /* ---------- compu ---------- */
@@ -442,6 +454,7 @@ function renglon(it, op){
     const n = difDias(it.fecha, hoyIso());
     meta.push('<span class="dt'+(n<=2?' cerca':'')+'">'+esc(fechaCorta(it.fecha))+(it.hora?' · '+esc(hora12(it.hora)):'')+'</span>');
   }
+  if (op.clase && it.tipo==='evento'){ const c = ESTC[claseDe(it)], cl = CLASES.find(z=>z.k===claseDe(it)); meta.push('<span class="chip" style="background:'+c.bg+';color:'+c.tx+'">'+esc(cl.n)+'</span>'); }
   if (op.horaMeta && it.hora) meta.push('<span class="dt">'+esc(rangoHora(it))+'</span>');
   if (op.rango && it.fin) meta.push('<span class="dt">'+esc(rangoHora(it))+'</span>');
   if (op.estado !== false && !ev && (it.estado==='lo_hago_yo' || it.estado==='esperando')) meta.push('<span class="est">'+esc(EN[it.estado])+'</span>');
@@ -601,6 +614,46 @@ function temasCompactos(){
   if (!ab.length) s += '<div class="vacio">No tienes nada pendiente.</div>';
   return s+'</div>';
 }
+function tableroHoras(){
+  const h = hoyIso(), ab = abiertas();
+  const pend = ab.filter(x=>x.fecha && x.fecha<=h);
+  const cols = [
+    ['te_toca',    'Te toca',                pend.filter(x=>x.estado==='te_toca')],
+    ['lo_hago_yo', 'Lo hago yo',             pend.filter(x=>x.estado==='lo_hago_yo')],
+    ['esperando',  'Esperando a alguien',    pend.filter(x=>x.estado==='esperando')],
+    ['bloque',     'Bloques de trabajo',     items.filter(x=>x.fecha===h && claseDe(x)==='bloque' && x.estado!=='hecha')],
+    ['agenda',     'Citas, salidas y avisos',items.filter(x=>x.fecha===h && x.tipo==='evento' && claseDe(x)!=='bloque')],
+    ['hecha',      'Ya tachaste',            items.filter(x=>x.estado==='hecha' && tachable(x) && x.hecha_en && iso(new Date(x.hecha_en))===h)],
+  ];
+  const horaDe = x => (x.fecha===h && x.hora) ? parseInt(x.hora.slice(0,2),10) : null;
+  const conHora = cols.flatMap(c=>c[2]).map(horaDe).filter(n=>n!==null);
+  const ini = Math.min(7, ...conHora), fin = Math.max(22, ...conHora);
+  const ahora = new Date().getHours();
+  const opDe = (x,k) => {
+    const o = {estado:false, clase:k==='agenda'};
+    if (x.fecha && x.fecha<h) o.fecha = true;            // de días pasados
+    else if (x.hora && (x.fin || x.hora.slice(3,5)!=='00')) o.horaMeta = true; // hora exacta o rango
+    return o;
+  };
+  const celda = (lista, k, cls) => '<div class="hgC'+(cls||'')+'">'+lista.sort(porFecha).map(x=>renglon(x, opDe(x,k))).join('')+'</div>';
+  let s = '<div class="secH">Hoy, por hora</div><div class="hgWrap"><div class="hg">';
+  s += '<div></div>' + cols.map(([k,n,l])=> k==='agenda'
+      ? '<div class="banda hgB" style="background:var(--soft);color:var(--txt)">'+n+' <span>'+l.length+'</span></div>'
+      : banda(k, n, l.length, 'hgB')).join('');
+  // sin hora (y lo que quedó de días pasados)
+  const sinHora = cols.map(c=>c[2].filter(x=>horaDe(x)===null));
+  if (sinHora.some(l=>l.length)){
+    s += '<div class="hgL sin">Sin hora</div>' + sinHora.map((l,i)=>celda(l, cols[i][0], ' sin')).join('');
+  }
+  for (let hr=ini; hr<=fin; hr++){
+    const cls = hr===ahora ? ' ahora' : '';
+    s += '<div class="hgL'+cls+'">'+hora12(String(hr).padStart(2,'0')+':00')+'</div>';
+    s += cols.map(c=>celda(c[2].filter(x=>horaDe(x)===hr), c[0], cls)).join('');
+  }
+  s += '</div></div>';
+  if (pend.some(x=>x.fecha<h)) s += '<div class="colSub" style="margin:-14px 2px 18px">Lo que tiene fecha en "Sin hora" quedó de días pasados.</div>';
+  return s;
+}
 function vistaTablero(){
   const h = hoyIso(), ab = abiertas(), fin = masDias(h,6), ini = masDias(h,-6);
   const st = (n,t)=>'<div class="stat"><b>'+n+'</b><span>'+t+'</span></div>';
@@ -611,25 +664,8 @@ function vistaTablero(){
   s += st(ab.filter(x=>x.estado==='esperando').length, 'esperando a alguien');
   s += st(items.filter(x=>x.estado==='hecha' && tachable(x) && x.hecha_en && iso(new Date(x.hecha_en))>=ini).length, 'tachadas esta semana');
   s += '</div>';
-  // lo de hoy (y lo que quedó de días pasados), en columnas
-  const pend = ab.filter(x=>x.fecha && x.fecha<=h).sort(porFecha);
-  const bloques = items.filter(x=>x.fecha===h && claseDe(x)==='bloque' && x.estado!=='hecha').sort(porHora);
-  const agenda = items.filter(x=>x.fecha===h && x.tipo==='evento' && claseDe(x)!=='bloque').sort(porHora);
-  const tach = items.filter(x=>x.estado==='hecha' && tachable(x) && x.hecha_en && iso(new Date(x.hecha_en))===h);
-  const opT = x => x.fecha<h ? {fecha:true,estado:false} : {horaMeta:true,estado:false};
-  const col = (k, titulo, sub, lista, op, vacio) => '<div class="col">'+banda(k, titulo, lista.length)
-    + (sub ? '<div class="colSub">'+sub+'</div>' : '')
-    + '<div class="pnl">'+(lista.length ? lista.map(x=>renglon(x, typeof op==='function'?op(x):op)).join('') : '<div class="vacio">'+vacio+'</div>')+'</div></div>';
-  s += '<div class="secH">Hoy</div><div class="kanban">';
-  s += col('te_toca', 'Te toca', 'Incluye lo que quedó de días pasados', pend.filter(x=>x.estado==='te_toca'), opT, 'Nada por hoy');
-  s += col('lo_hago_yo', 'Lo hago yo', '', pend.filter(x=>x.estado==='lo_hago_yo'), opT, 'Nada por hoy');
-  s += col('esperando', 'Esperando a alguien', '', pend.filter(x=>x.estado==='esperando'), opT, 'Nada por hoy');
-  s += col('bloque', 'Bloques de trabajo', 'Tiempo apartado para avanzar algo', bloques, {horaMeta:true}, 'Sin bloques hoy');
-  s += '<div class="col"><div class="banda" style="background:var(--soft);color:var(--txt)">Citas, salidas y avisos <span>'+agenda.length+'</span></div>'
-    + '<div class="colSub">No se tachan</div>'
-    + '<div class="pnl">'+(agenda.length ? agrupado(agenda, {horaMeta:true}) : '<div class="vacio">Nada hoy</div>')+'</div></div>';
-  s += col('hecha', 'Ya tachaste', '', tach, {}, 'Lo que taches hoy sale aquí');
-  s += '</div>';
+  // lo de hoy en columnas, acomodado por hora (eje de horas a la izquierda)
+  s += tableroHoras();
   s += '<div class="tbT">'+temasCompactos()+'</div>';
   return s;
 }
