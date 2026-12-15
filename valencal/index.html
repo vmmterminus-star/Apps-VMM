@@ -202,6 +202,7 @@ textarea.in{min-height:70px;resize:vertical;line-height:1.4}
 .hg.k .bd{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
 .hg.k .tt{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .hg.k .meta{margin:0;flex:none;flex-wrap:nowrap}
+.cdot{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none}
 .hg.k .meta .chip,.hg.k .meta .dt{font-size:11px}
 .hgGap{grid-column:1/-1;font-size:11.5px;color:var(--hint);padding:3px 8px;border-top:1px dashed var(--line2);background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(162,160,142,.07) 6px 12px)}
 .tlW{min-width:1000px;padding:4px 2px 2px}
@@ -477,7 +478,9 @@ function renglon(it, op){
   if (ev) h += '<span class="evd"><i></i></span>';
   else h += '<button class="ck'+(hecha?' on':'')+'" data-ck="'+it.id+'" aria-label="Tachar">'+CHECK+'</button>';
   if (op.hora) h += '<span class="hr">'+(it.hora ? esc(hora12(it.hora)) : '')+'</span>';
-  h += '<div class="bd" data-ab="'+it.id+'"><div class="tt">'+esc(it.titulo)+'</div>';
+  h += '<div class="bd" data-ab="'+it.id+'">';
+  if (op.claseDot && it.tipo==='evento'){ const c = ESTC[claseDe(it)], cl = CLASES.find(z=>z.k===claseDe(it)); h += '<span class="cdot" style="background:'+c.tx+'" title="'+esc(cl.n)+'"></span>'; }
+  h += '<div class="tt">'+esc(it.titulo)+'</div>';
   const meta = [];
   if (op.tema !== false) meta.push(chipTema(it.tema));
   if (op.fecha && it.fecha){
@@ -485,6 +488,7 @@ function renglon(it, op){
     meta.push('<span class="dt'+(n<=2?' cerca':'')+'">'+esc(fechaCorta(it.fecha))+(it.hora?' · '+esc(hora12(it.hora)):'')+'</span>');
   }
   if (op.clase && it.tipo==='evento'){ const c = ESTC[claseDe(it)], cl = CLASES.find(z=>z.k===claseDe(it)); meta.push('<span class="chip" style="background:'+c.bg+';color:'+c.tx+'">'+esc(cl.n)+'</span>'); }
+  if (op.fechaSola && it.fecha) meta.push('<span class="dt cerca">'+esc(fechaCorta(it.fecha))+'</span>');
   if (op.horaMeta && it.hora) meta.push('<span class="dt">'+esc(rangoHora(it))+'</span>');
   if (op.rango && it.fin) meta.push('<span class="dt">'+esc(rangoHora(it))+'</span>');
   if (op.estado !== false && !ev && (it.estado==='lo_hago_yo' || it.estado==='esperando')) meta.push('<span class="est">'+esc(EN[it.estado])+'</span>');
@@ -660,12 +664,11 @@ function tableroHoras(){
   const ini = Math.min(7, ...conHora), fin = Math.max(22, ...conHora);
   const ahora = new Date().getHours();
   const opDe = (x,k) => {
-    const o = {estado:false, clase:k==='agenda', tema:false};
-    if (x.fecha && x.fecha<h) o.fecha = true;            // de días pasados
-    else if (x.hora && (x.fin || x.hora.slice(3,5)!=='00')) o.horaMeta = true; // hora exacta o rango
+    const o = {estado:false, claseDot:k==='agenda', tema:false};
+    if (x.fecha && x.fecha<h) o.fechaSola = true;        // de días pasados: solo el día, sin hora
     return o;
   };
-  const celda = (lista, k, cls) => '<div class="hgC'+(cls||'')+'">'+lista.sort(porFecha).map(x=>renglon(x, opDe(x,k))).join('')+'</div>';
+  const celda = (lista, k, cls) => '<div class="hgC'+(cls||'')+'">'+lista.sort(porFecha).map(x=>renglon(x, opDe(x,k)).replace('<div class="tt">','<div class="tt" title="'+esc(x.titulo)+'">')).join('')+'</div>';
   const sw = '<span class="hmSw"><button data-hm="columnas" class="'+(modoHoras==='columnas'?'on':'')+'">Columnas</button><button data-hm="linea" class="'+(modoHoras==='linea'?'on':'')+'">Línea de tiempo</button></span>';
   if (modoHoras==='linea') return lineaTiempo(cols, h, horaDe, ini, fin, ahora, sw, pend);
   let s = '<div class="secH">Hoy, por hora'+sw+'</div><div class="hgWrap"><div class="hg k">';
@@ -701,7 +704,7 @@ function lineaTiempo(cols, h, horaDe, ini, fin, ahora, sw, pend){
     let c = '<div class="kc'+(ev?' ev':'')+(hecha?' hecha':'')+'" style="border-left-color:'+t.sol+';'+(est||'')+'">';
     if (!ev) c += '<button class="ck'+(hecha?' on':'')+'" data-ck="'+x.id+'" aria-label="Tachar">'+CHECK+'</button>';
     if (x.fecha && x.fecha<h) c += '<em>'+esc(fechaCorta(x.fecha))+'</em>';
-    else if (x.hora && x.hora.slice(3,5)!=='00') c += '<em>'+esc(hora12(x.hora))+'</em>';
+    if (x.tipo==='evento' && claseDe(x)!=='bloque'){ const z = ESTC[claseDe(x)], cl = CLASES.find(q=>q.k===claseDe(x)); c += '<span class="cdot" style="background:'+z.tx+'" title="'+esc(cl.n)+'"></span>'; }
     return c + '<span data-ab="'+x.id+'" title="'+esc(x.titulo)+'">'+esc(x.titulo)+'</span></div>';
   };
   let s = '<div class="secH">Hoy, por hora'+sw+'</div><div class="hgWrap"><div class="tlW">';
