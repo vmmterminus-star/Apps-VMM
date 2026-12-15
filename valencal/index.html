@@ -192,6 +192,35 @@ textarea.in{min-height:70px;resize:vertical;line-height:1.4}
 .hgC.sin{border-radius:0}
 .hgL.ahora{color:var(--acc);font-weight:600}
 .hgL.ahora,.hgC.ahora{border-top:2px solid var(--acc)}
+.hmSw{display:inline-flex;gap:2px;background:var(--soft);border-radius:9px;padding:2px;margin-left:10px;vertical-align:middle;text-transform:none;letter-spacing:0}
+.hmSw button{font:inherit;font-size:12.5px;font-weight:500;border:0;background:transparent;color:var(--mut);padding:4px 10px;border-radius:7px;cursor:pointer}
+.hmSw button.on{background:var(--card);color:var(--txt);box-shadow:0 0 0 1px var(--line)}
+.hg.k .hgL{padding-top:5px}
+.hg.k .hgC{min-height:0;padding:2px 0}
+.hg.k .hgC .row,.hg.k .hgC .row:last-child{padding:3px 7px;margin:2px 0;gap:6px;align-items:center;border-radius:7px}
+.hg.k .ck{width:18px;height:18px;border-radius:6px}
+.hg.k .bd{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.hg.k .tt{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hg.k .meta{margin:0;flex:none;flex-wrap:nowrap}
+.hg.k .meta .chip,.hg.k .meta .dt{font-size:11px}
+.hgGap{grid-column:1/-1;font-size:11.5px;color:var(--hint);padding:3px 8px;border-top:1px dashed var(--line2);background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(162,160,142,.07) 6px 12px)}
+.tlW{min-width:1000px;padding:4px 2px 2px}
+.tlSin{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13px;color:var(--mut)}
+.tlSin>b{color:var(--txt);font-weight:600}
+.tlEsc,.tlLn{display:grid;grid-template-columns:150px 1fr}
+.tlEsc>div{position:relative;height:18px;font-size:11.5px;color:var(--hint)}
+.tlEsc span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tlLn{border-top:1px solid var(--line);align-items:start}
+.tlLn>.banda{margin:6px 10px 6px 0;font-size:11px}
+.tlP{position:relative;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px)}
+.tlP .ya{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);z-index:2}
+.kc{position:absolute;display:flex;align-items:center;gap:5px;height:26px;padding:0 7px 0 5px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--hint);border-radius:7px;font-size:12.5px;min-width:0;overflow:hidden;white-space:nowrap}
+.kc.ev{background:var(--soft)}
+.kc.hecha span{text-decoration:line-through;opacity:.45}
+.kc .ck{width:16px;height:16px;border-radius:5px}
+.kc span{overflow:hidden;text-overflow:ellipsis;cursor:pointer;min-width:0}
+.kc em{font-style:normal;color:var(--mut);font-size:11px;flex:none}
+.tlSin .kc{position:static;max-width:280px}
 .tbT .tcs{columns:4 290px;column-gap:14px}
 
 /* ---------- compu ---------- */
@@ -268,6 +297,7 @@ textarea.in{min-height:70px;resize:vertical;line-height:1.4}
 // Llave pública de Supabase (proyecto journal). Solo deja llamar a las funciones valencal_*, que piden el código.
 const SB_URL = 'https://ltucqshfnqdrmxkjzchk.supabase.co';
 const SB_KEY = 'sb_publishable_SDTnGcnpFtQ2UOq8Svuhgw_bZ5IF2GK';
+let modoHoras = localStorage.getItem('valencal_horas') || 'columnas';
 const KCOD = 'valencal_codigo', KVISTA = 'valencal_vista', KTEMA = 'valencal_tema', KCACHE = 'valencal_cache';
 
 const TEMAS = [
@@ -630,13 +660,15 @@ function tableroHoras(){
   const ini = Math.min(7, ...conHora), fin = Math.max(22, ...conHora);
   const ahora = new Date().getHours();
   const opDe = (x,k) => {
-    const o = {estado:false, clase:k==='agenda'};
+    const o = {estado:false, clase:k==='agenda', tema:false};
     if (x.fecha && x.fecha<h) o.fecha = true;            // de días pasados
     else if (x.hora && (x.fin || x.hora.slice(3,5)!=='00')) o.horaMeta = true; // hora exacta o rango
     return o;
   };
   const celda = (lista, k, cls) => '<div class="hgC'+(cls||'')+'">'+lista.sort(porFecha).map(x=>renglon(x, opDe(x,k))).join('')+'</div>';
-  let s = '<div class="secH">Hoy, por hora</div><div class="hgWrap"><div class="hg">';
+  const sw = '<span class="hmSw"><button data-hm="columnas" class="'+(modoHoras==='columnas'?'on':'')+'">Columnas</button><button data-hm="linea" class="'+(modoHoras==='linea'?'on':'')+'">Línea de tiempo</button></span>';
+  if (modoHoras==='linea') return lineaTiempo(cols, h, horaDe, ini, fin, ahora, sw, pend);
+  let s = '<div class="secH">Hoy, por hora'+sw+'</div><div class="hgWrap"><div class="hg k">';
   s += '<div></div>' + cols.map(([k,n,l])=> k==='agenda'
       ? '<div class="banda hgB" style="background:var(--soft);color:var(--txt)">'+n+' <span>'+l.length+'</span></div>'
       : banda(k, n, l.length, 'hgB')).join('');
@@ -645,11 +677,53 @@ function tableroHoras(){
   if (sinHora.some(l=>l.length)){
     s += '<div class="hgL sin">Sin hora</div>' + sinHora.map((l,i)=>celda(l, cols[i][0], ' sin')).join('');
   }
+  const hh = hr => hora12(String(hr).padStart(2,'0')+':00');
+  let vac = null;
+  const cierra = hr => { if (vac===null) return; s += '<div class="hgGap">'+hh(vac)+(hr-1>vac?' a '+hh(hr-1):'')+' · libre</div>'; vac = null; };
   for (let hr=ini; hr<=fin; hr++){
+    const tiene = cols.some(c=>c[2].some(x=>horaDe(x)===hr));
+    if (!tiene && hr!==ahora){ if (vac===null) vac = hr; continue; }
+    cierra(hr);
     const cls = hr===ahora ? ' ahora' : '';
-    s += '<div class="hgL'+cls+'">'+hora12(String(hr).padStart(2,'0')+':00')+'</div>';
+    s += '<div class="hgL'+cls+'">'+hh(hr)+'</div>';
     s += cols.map(c=>celda(c[2].filter(x=>horaDe(x)===hr), c[0], cls)).join('');
   }
+  cierra(fin+1);
+  s += '</div></div>';
+  if (pend.some(x=>x.fecha<h)) s += '<div class="colSub" style="margin:-14px 2px 18px">Lo que tiene fecha en "Sin hora" quedó de días pasados.</div>';
+  return s;
+}
+function lineaTiempo(cols, h, horaDe, ini, fin, ahora, sw, pend){
+  const span = fin + 1 - ini, pct = v => ((v - ini) / span * 100);
+  const aHoras = t => { const [H,M] = t.split(':').map(Number); return H + (M||0)/60; };
+  const chip = (x, est) => {
+    const t = TM[x.tema] || TM.dia, ev = !tachable(x), hecha = x.estado==='hecha';
+    let c = '<div class="kc'+(ev?' ev':'')+(hecha?' hecha':'')+'" style="border-left-color:'+t.sol+';'+(est||'')+'">';
+    if (!ev) c += '<button class="ck'+(hecha?' on':'')+'" data-ck="'+x.id+'" aria-label="Tachar">'+CHECK+'</button>';
+    if (x.fecha && x.fecha<h) c += '<em>'+esc(fechaCorta(x.fecha))+'</em>';
+    else if (x.hora && x.hora.slice(3,5)!=='00') c += '<em>'+esc(hora12(x.hora))+'</em>';
+    return c + '<span data-ab="'+x.id+'" title="'+esc(x.titulo)+'">'+esc(x.titulo)+'</span></div>';
+  };
+  let s = '<div class="secH">Hoy, por hora'+sw+'</div><div class="hgWrap"><div class="tlW">';
+  const sin = cols.flatMap(c=>c[2].filter(x=>horaDe(x)===null));
+  if (sin.length) s += '<div class="tlSin"><b>Sin hora:</b>'+sin.sort(porFecha).map(x=>chip(x)).join('')+'</div>';
+  s += '<div class="tlEsc"><div></div><div>';
+  for (let hr=ini; hr<=fin; hr++) s += '<span style="left:'+pct(hr)+'%">'+hora12(String(hr).padStart(2,'0')+':00').replace(' ',' ')+'</span>';
+  s += '</div></div>';
+  const ya = (ahora>=ini && ahora<=fin) ? (() => { const d = new Date(); return '<div class="ya" style="left:'+pct(d.getHours()+d.getMinutes()/60)+'%"></div>'; })() : '';
+  cols.forEach(([k,n,l])=>{
+    const con = l.filter(x=>horaDe(x)!==null).map(x=>{
+      const a = aHoras(x.hora), b = x.fin ? Math.max(aHoras(x.fin), a+0.5) : a+1;
+      return {x, a, b, vis: Math.max(b, a+1.6)};   // ancho mínimo para que se lea el título
+    }).sort((p,q)=>p.a-q.a);
+    const fil = [];
+    con.forEach(o=>{ let i = fil.findIndex(e=>e<=o.a); if (i<0){ i = fil.length; fil.push(0); } fil[i] = o.vis; o.f = i; });
+    const alto = Math.max(1, fil.length) * 30 + 8;
+    const cab = k==='agenda' ? '<div class="banda" style="background:var(--soft);color:var(--txt)">'+n+' <span>'+l.length+'</span></div>' : banda(k, n, l.length, '');
+    s += '<div class="tlLn">'+cab+'<div class="tlP" style="height:'+alto+'px;background-size:calc(100% / '+span+') 100%">'+ya;
+    con.forEach(o=>{ s += chip(o.x, 'top:'+(4+o.f*30)+'px;left:calc('+pct(o.a)+'% + 2px);width:calc('+(Math.min(o.b,fin+1)-o.a)/span*100+'% - 4px);min-width:120px;'); });
+    s += '</div></div>';
+  });
   s += '</div></div>';
   if (pend.some(x=>x.fecha<h)) s += '<div class="colSub" style="margin:-14px 2px 18px">Lo que tiene fecha en "Sin hora" quedó de días pasados.</div>';
   return s;
@@ -804,6 +878,7 @@ document.getElementById('tabs').onclick = e=>{
 };
 document.getElementById('vista').onclick = e=>{
   const ck = e.target.closest('[data-ck]'); if (ck) return tachar(ck.dataset.ck);
+  const hm = e.target.closest('[data-hm]'); if (hm){ modoHoras = hm.dataset.hm; localStorage.setItem('valencal_horas', modoHoras); return render(); }
   const rg = e.target.closest('[data-reg]'); if (rg) return cambiaEstado(rg.dataset.reg, 'te_toca', true);
   const tm = e.target.closest('[data-tm]'); if (tm){ temaSel = tm.dataset.tm; localStorage.setItem(KTEMA, temaSel); return render(); }
   const ir = e.target.closest('[data-ir]'); if (ir){ temaSel = ir.dataset.ir; localStorage.setItem(KTEMA, temaSel); vista = 'temas'; localStorage.setItem(KVISTA, vista); render(); return window.scrollTo(0,0); }
