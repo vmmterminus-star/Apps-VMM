@@ -261,6 +261,60 @@ textarea.in{min-height:70px;resize:vertical;line-height:1.4}
   .semG{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
   .kanban{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+
+/* ---------- menú ⋯ y vista de widgets ---------- */
+.menu{position:fixed;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;min-width:210px}
+.menu button{display:block;width:100%;text-align:left;border:none;background:transparent;font-size:15px;padding:10px 12px;border-radius:8px}
+.menu button:active,.menu button:hover{background:var(--soft)}
+.menu .sal{color:var(--acc)}
+.wgTop{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+.wgTop h2{font-size:19px;font-weight:600;margin:0}
+.wgVolver{border:1px solid var(--line);background:var(--card);border-radius:16px;font-size:14px;padding:6px 13px;color:var(--mut)}
+.wgIntro{font-size:13.5px;color:var(--mut);margin:0 0 14px}
+.wgIntro b{color:var(--txt);font-weight:600}
+.wgSec{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:20px 2px 9px}
+.wgGrid{display:grid;grid-template-columns:1fr;gap:12px}
+.wgOp{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:12px}
+.wgPrev{display:flex;justify-content:center;overflow:hidden}
+.wgInfo{display:flex;align-items:center;gap:12px}
+.wgInfo .tx{flex:1;min-width:0}
+.wgInfo h3{font-size:15.5px;font-weight:600;margin:0 0 2px}
+.wgInfo p{font-size:13px;color:var(--mut);margin:0}
+.wgPar{flex:none;border:1px solid var(--line2);background:var(--soft);border-radius:11px;padding:6px 10px;text-align:center;min-width:86px}
+.wgPar small{display:block;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.wgPar b{display:block;font-size:24px;font-weight:600;color:var(--acc);line-height:1.15}
+.wgPar em{display:block;font-style:normal;font-size:10.5px;color:var(--hint)}
+.wgPasos{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:4px 14px;margin-top:18px;font-size:14px}
+.wgPasos summary{font-weight:600;padding:10px 0;cursor:pointer}
+.wgPasos ol{margin:0 0 12px;padding-left:20px}
+.wgPasos li{margin:5px 0}
+/* widgets dibujados */
+.wgw{font-family:'Josefin Sans',system-ui,sans-serif;background:#FBF6EF;border-radius:22px;box-shadow:0 0 0 1px #EDE3D2;padding:12px 13px;color:#383A29;overflow:hidden;flex:none}
+.wgw.s{width:160px;height:160px}.wgw.m{width:338px;height:158px;max-width:100%}.wgw.l{width:338px;height:354px;max-width:100%}
+.wgh{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5C1638;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgbig{font-size:32px;font-weight:600;line-height:1;margin-top:5px}
+.wgsub{font-size:12px;color:#6C6D5B;line-height:1.3}
+.wgit{display:flex;gap:6px;align-items:center;font-size:12.5px;line-height:1.25;margin-top:6px;min-width:0}
+.wgit i{width:3px;height:14px;border-radius:2px;flex:none}
+.wgit em{font-style:normal;color:#6C6D5B;flex:none;width:38px;font-size:12px}
+.wgit em.at{color:#5C1638}
+.wgit span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wgbd{font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:3px 6px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgcols{display:flex;gap:10px;height:100%}
+.wgcols>.iz{width:108px;flex:none;border-right:1px solid #EDE3D2;padding-right:10px}
+.wgcols>.de{flex:1;min-width:0}
+.wgchip{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;border-radius:6px;padding:3px 7px;margin-top:4px}
+.wgtg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.wgtg div{border-radius:9px;padding:5px 7px;height:44px;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;font-weight:600}
+.wgtg div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgtg b{font-size:18px;line-height:1}
+.wgdos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wgdos>div{min-width:0}
+.wgfoto{border-radius:16px;padding:16px 24px;background:linear-gradient(160deg,#7B8FBF 0%,#5C1638 55%,#383A29 100%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff}
+.wgreloj{font-size:40px;font-weight:600;line-height:1}
+.wgring{border-radius:50%;display:flex;align-items:center;justify-content:center}
+.wgring>div{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+@media (min-width:1024px){ .wgGrid{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -292,6 +346,10 @@ textarea.in{min-height:70px;resize:vertical;line-height:1.4}
 <div class="velo" id="velo" hidden></div>
 <div class="hoja" id="hoja" hidden></div>
 <div class="toast" id="toast" hidden></div>
+<div class="menu" id="menu" hidden>
+  <button data-m="widgets">Widgets del iPhone</button>
+  <button data-m="salir" class="sal">Cerrar ValenCal en este aparato</button>
+</div>
 
 <script>
 /* ================= CONFIGURACIÓN ================= */
@@ -747,6 +805,145 @@ function vistaTablero(){
   return s;
 }
 
+/* ================= WIDGETS DEL IPHONE (vistas previas) ================= */
+// Misma lógica que el script de Scriptable (ValenCal-widgets.js): si cambias uno, cambia el otro.
+const WG = [
+  {l:'E', n:'Cuántas y qué sigue', donde:'Inicio · mediano', des:'Cuántas te faltan hoy, por estado, y lo que sigue.'},
+  {l:'F', n:'Hoy por estado', donde:'Inicio · grande', des:'Todo lo de hoy con sus franjas de color.'},
+  {l:'K', n:'Lo siguiente, en grande', donde:'Inicio · chico', des:'Lo que estás haciendo o lo próximo con hora.'},
+  {l:'L', n:'Avance del día', donde:'Inicio · chico', des:'Cuántas llevas tachadas de las de hoy.'},
+  {l:'M', n:'Cuánto hay por tema', donde:'Inicio · mediano', des:'Tus tareas abiertas por tema, con sus colores.'},
+  {l:'N', n:'Atrasadas y esperando', donde:'Inicio · mediano', des:'Lo que se quedó atrás y lo que espera a alguien.'},
+  {l:'I', n:'Anillo de avance', donde:'Bloqueo · círculo', des:'Tachadas de hoy. En el bloqueo sale de un solo color.'},
+];
+const WGT = {escuela:'Escuela',terminus:'Terminus',ciudad:'Ciudad',apps:'Mis apps',casa:'Casa',mio:'Lo mío',dia:'Día a día'};
+const WGB = {
+  te_toca:{n:'Te toca',c:'Te toca',bg:'#F3E3E8',fg:'#5C1638'}, bloque:{n:'Bloques de trabajo',c:'Bloques',bg:'#F6DED7',fg:'#7A2C1C'},
+  lo_hago_yo:{n:'Lo hago yo',c:'Lo hago yo',bg:'#E3E8F3',fg:'#34446F'}, esperando:{n:'Esperando',c:'Esperando',bg:'#F4ECD1',fg:'#6B5A1E'},
+  evento:{n:'Citas y salidas',bg:'#E9E8D7',fg:'#45421C'},
+};
+const WGCL = {bloque:'Bloque de trabajo',cita:'Cita o junta',salida:'Salida o plan',aviso:'Aviso'};
+const wgMin = h => h ? Number(h.slice(0,2))*60 + Number(h.slice(3,5)) : null;
+const wgH = h => { const m = wgMin(h); if (m==null) return ''; return ((Math.floor(m/60)%12)||12)+':'+String(m%60).padStart(2,'0'); };
+const wgF = f => { const p = f.split('-'); return Number(p[2])+' '+MESESC[Number(p[1])-1]; };
+const wgFalta = n => n<60 ? 'en '+n+' min' : 'en '+Math.floor(n/60)+' h'+(n%60 ? ' '+(n%60)+' min' : '');
+function wgDatos(){
+  const ahora = new Date(), hoy = iso(ahora), nowM = ahora.getHours()*60 + ahora.getMinutes();
+  let it = items.map(x=>({k:x.tipo==='evento'?'e':'t', t:x.titulo, m:x.tema, e:x.estado, c:x.clase, f:x.fecha,
+    h:x.hora?x.hora.slice(0,5):null, z:x.fin?x.fin.slice(0,5):null, x:x.hecha_en}));
+  const llave = new Set(it.filter(x=>x.k==='t'&&x.h).map(x=>x.f+'|'+x.h+'|'+x.m));
+  it = it.filter(x=>!(x.k==='e' && x.c!=='bloque' && llave.has(x.f+'|'+x.h+'|'+x.m)));
+  const esT = x=>x.k==='t', esB = x=>x.k==='e'&&x.c==='bloque', esE = x=>x.k==='e'&&x.c!=='bloque';
+  const fin = x=>{ const a=wgMin(x.h), b=wgMin(x.z); if(a==null) return null; return b!=null&&b>a ? b : a+30; };
+  const ord = (a,b)=> (a.f||'9')<(b.f||'9') ? -1 : (a.f||'9')>(b.f||'9') ? 1 : (wgMin(a.h)??9999)-(wgMin(b.h)??9999);
+  const teToca = it.filter(x=>esT(x)&&x.e==='te_toca'&&x.f&&x.f<=hoy).sort(ord);
+  const loHagoYo = it.filter(x=>esT(x)&&x.e==='lo_hago_yo'&&x.f&&x.f<=hoy).sort(ord);
+  const espHoy = it.filter(x=>esT(x)&&x.e==='esperando'&&x.f&&x.f<=hoy).sort(ord);
+  const bloques = it.filter(x=>esB(x)&&x.f===hoy&&x.e!=='hecha').sort(ord);
+  const eventos = it.filter(x=>esE(x)&&x.f===hoy&&(x.h==null||fin(x)>nowM)).sort(ord);
+  const hechas = it.filter(x=>(esT(x)||esB(x))&&x.e==='hecha'&&x.x&&iso(new Date(x.x))===hoy).length;
+  const deHoy = [...teToca,...bloques,...loHagoYo].filter(x=>x.f===hoy);
+  const conHora = [...deHoy.filter(x=>x.h),...eventos.filter(x=>x.h)].sort(ord);
+  const sigue = [...conHora, ...deHoy.filter(x=>!x.h), ...eventos.filter(x=>!x.h), ...teToca.filter(x=>x.f<hoy)];
+  const enCurso = conHora.find(x=>wgMin(x.h)<=nowM && fin(x)>nowM && (esB(x)||esE(x)||x.z));
+  const proximo = conHora.find(x=>wgMin(x.h)>nowM);
+  const abiertas = it.filter(x=>esT(x)&&['te_toca','lo_hago_yo','esperando'].includes(x.e));
+  const porTema = {}; Object.keys(WGT).forEach(k=>porTema[k]=0); abiertas.forEach(x=>porTema[WGT[x.m]?x.m:'dia']++);
+  const porHacer = teToca.length + bloques.length;
+  return {ahora, hoy, nowM, teToca, loHagoYo, espHoy, bloques, eventos, sigue, enCurso, proximo, porHacer, hechas,
+    total: porHacer+hechas, abiertas: abiertas.length, porTema,
+    atrasadas: it.filter(x=>esT(x)&&(x.e==='te_toca'||x.e==='lo_hago_yo')&&x.f&&x.f<hoy).sort(ord),
+    esperando: it.filter(x=>esT(x)&&x.e==='esperando').sort(ord)};
+}
+const wgCol = m => (TM[m]||TM.dia).sol;
+function wgRen(x, d, tiempo){
+  const at = x.f && x.f<d.hoy;
+  const et = tiempo===false ? '' : '<em'+(at?' class="at"':'')+'>'+(at ? wgF(x.f) : wgH(x.h))+'</em>';
+  return '<div class="wgit"><i style="background:'+wgCol(x.m)+'"></i>'+et+'<span>'+esc(x.t)+'</span></div>';
+}
+const wgBd = (b, txt) => '<div class="wgbd" style="background:'+b.bg+';color:'+b.fg+'">'+esc(txt)+'</div>';
+function wgAnillo(frac, lado, grosor, pista, avance, centro){
+  const p = Math.round(Math.min(frac,1)*100);
+  return '<div class="wgring" style="width:'+lado+'px;height:'+lado+'px;background:conic-gradient('+avance+' 0 '+p+'%,'+pista+' '+p+'% 100%)">'+
+    '<div style="width:'+(lado-grosor*2)+'px;height:'+(lado-grosor*2)+'px;'+centro.estilo+'">'+centro.html+'</div></div>';
+}
+const wgDia = d => DIAS[d.ahora.getDay()]+' '+d.ahora.getDate();
+const WGDIB = {
+  E(d){
+    const chips = [[WGB.te_toca,d.teToca.length],[WGB.bloque,d.bloques.length],[WGB.esperando,d.espHoy.length],[WGB.lo_hago_yo,d.loHagoYo.length]].filter(c=>c[1]>0).slice(0,3);
+    const lista = d.sigue.slice(0,5);
+    return '<div class="wgw m"><div class="wgcols"><div class="iz"><div class="wgh">'+wgDia(d)+'</div><div class="wgbig">'+d.porHacer+'</div><div class="wgsub">por hacer</div>'+
+      chips.map(c=>'<div class="wgchip" style="background:'+c[0].bg+';color:'+c[0].fg+'"><span>'+c[0].c+'</span><span>'+c[1]+'</span></div>').join('')+
+      '</div><div class="de"><div class="wgh" style="color:#6C6D5B">Lo que sigue</div>'+
+      (lista.length ? lista.map(x=>wgRen(x,d)).join('') : '<div class="wgsub" style="margin-top:8px">Nada pendiente hoy.</div>')+'</div></div></div>';
+  },
+  F(d){
+    const g = [[WGB.te_toca,d.teToca],[WGB.bloque,d.bloques],[WGB.lo_hago_yo,d.loHagoYo],[WGB.esperando,d.espHoy],[WGB.evento,d.eventos]].filter(x=>x[1].length);
+    let s = '<div class="wgw l"><div class="wgh">Hoy · '+wgDia(d)+'</div>';
+    if (!g.length) return s+'<div style="margin-top:10px;font-weight:600">Nada pendiente hoy.</div></div>';
+    let cupo = Math.max(g.length, 12-g.length); const toca = g.map(()=>0); let sigue = true;
+    while (cupo>0 && sigue){ sigue=false; g.forEach((x,i)=>{ if(cupo>0 && toca[i]<x[1].length){ toca[i]++; cupo--; sigue=true; } }); }
+    let ocultas = 0;
+    g.forEach((x,i)=>{ s += wgBd(x[0], x[0].n+' · '+x[1].length) + x[1].slice(0,toca[i]).map(y=>wgRen(y,d)).join(''); ocultas += x[1].length-toca[i]; });
+    return s + (ocultas ? '<div class="wgsub" style="margin-top:8px">y '+ocultas+' más en ValenCal</div>' : '') + '</div>';
+  },
+  K(d){
+    const x = d.enCurso || d.proximo;
+    let s = '<div class="wgw s"><div class="wgh">'+(x && x===d.enCurso ? 'Ahora' : 'Lo que sigue')+'</div>';
+    if (!x) return s+'<div style="font-size:15px;font-weight:600;margin-top:10px">Sin más horas hoy</div><div class="wgsub" style="margin-top:4px">'+(d.porHacer ? 'Te quedan '+d.porHacer+' por hacer.' : 'Ya no te queda nada hoy.')+'</div></div>';
+    const b = x.k==='e' ? (x.c==='bloque' ? WGB.bloque : WGB.evento) : (WGB[x.e]||WGB.te_toca);
+    const et = x.k==='e' ? (WGCL[x.c]||'Cita o junta') : b.n;
+    s += x===d.enCurso ? '<div style="font-size:22px;font-weight:600;margin-top:6px">hasta '+wgH(x.z||x.h)+'</div><div class="wgsub">empezó a las '+wgH(x.h)+'</div>'
+      : '<div style="margin-top:6px"><span style="font-size:30px;font-weight:600">'+wgH(x.h)+'</span> <span class="wgsub" style="font-weight:600">'+(wgMin(x.h)<720?'am':'pm')+'</span></div><div class="wgsub">'+wgFalta(wgMin(x.h)-d.nowM)+'</div>';
+    return s + '<div style="display:inline-block;max-width:100%">'+wgBd(b, et)+'</div><div style="font-size:13px;font-weight:600;margin-top:5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+esc(x.t)+'</div></div>';
+  },
+  L(d){
+    const x = d.enCurso || d.proximo || d.sigue[0], falt = d.total-d.hechas;
+    const que = !x ? '' : x===d.enCurso ? ' Ahora: '+x.t+'.' : ' La próxima: '+x.t+(x.h?', '+wgH(x.h):'')+'.';
+    const pie = falt ? 'Te faltan '+falt+'.'+que : d.total ? 'Tachaste todo lo de hoy.' : 'Hoy no tienes nada que tachar.';
+    return '<div class="wgw s" style="display:flex;flex-direction:column"><div class="wgh">'+DIASC[d.ahora.getDay()]+' '+d.ahora.getDate()+'</div>'+
+      '<div style="display:flex;align-items:center;gap:10px;margin-top:8px">'+wgAnillo(d.total?d.hechas/d.total:0, 58, 6, 'rgba(162,160,142,.35)', '#9C2F5E',
+        {estilo:'background:#FBF6EF', html:'<b style="font-size:16px">'+d.hechas+'</b><span style="font-size:9px;font-weight:600;color:#6C6D5B">de '+d.total+'</span>'})+
+      '<div class="wgsub">tachadas<br>hoy</div></div><div class="wgsub" style="margin-top:auto;font-size:11.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">'+esc(pie)+'</div></div>';
+  },
+  M(d){
+    const l = Object.keys(WGT).map(k=>[k,d.porTema[k]]).sort((a,b)=>b[1]-a[1]);
+    return '<div class="wgw m"><div class="wgh">Por tema · '+d.abiertas+' abiertas</div><div class="wgtg">'+
+      l.map(([k,n])=>{ const t=TM[k]; return '<div style="background:'+t.sol+';color:'+t.sobre+'"><span>'+WGT[k]+'</span><b>'+n+'</b></div>'; }).join('')+
+      '<div style="background:#EDDBB4;color:#383A29"><span>Total</span><b>'+d.abiertas+'</b></div></div></div>';
+  },
+  N(d){
+    const col = (lista, b, tit, vacio) => { const max = lista.length>4 ? 3 : 4;
+      return '<div>'+wgBd(Object.assign({},b), tit+' · '+lista.length).replace('margin-top:7px','')+
+        (lista.length ? lista.slice(0,max).map(x=>wgRen(x,d, !!(x.f&&x.f<d.hoy))).join('') : '<div class="wgsub" style="margin-top:6px">'+vacio+'</div>')+
+        (lista.length>max ? '<div class="wgsub" style="margin-top:4px">y '+(lista.length-max)+' más</div>' : '')+'</div>'; };
+    return '<div class="wgw m"><div class="wgdos">'+col(d.atrasadas, WGB.te_toca, 'Se quedó atrás', 'Nada atrasado.')+col(d.esperando, WGB.esperando, 'Esperando', 'No esperas a nadie.')+'</div>'+
+      (d.atrasadas.length<=2 && d.esperando.length<=2 ? '<div class="wgsub" style="margin-top:12px;font-size:11px;color:#A2A08E">Lo que puede escaparse, aparte de lo de hoy.</div>' : '')+'</div>';
+  },
+  I(d){
+    const h = d.ahora.getHours()%12||12, m = String(d.ahora.getMinutes()).padStart(2,'0');
+    return '<div class="wgfoto"><div class="wgreloj">'+h+':'+m+'</div>'+wgAnillo(d.total?d.hechas/d.total:0, 64, 6, 'rgba(255,255,255,.25)', 'rgba(255,255,255,.95)',
+      {estilo:'background:rgba(60,30,45,.55)', html:'<b style="font-size:16px">'+d.hechas+'/'+d.total+'</b><span style="font-size:10px">hoy</span>'})+'</div>';
+  },
+};
+function vistaWidgets(){
+  const d = wgDatos();
+  const tarjeta = w => '<div class="wgOp"><div class="wgPrev">'+WGDIB[w.l](d)+'</div><div class="wgInfo"><div class="tx"><h3>'+w.n+'</h3><p>'+w.donde+'. '+w.des+'</p></div>'+
+    '<button class="wgPar" data-cp="'+w.l+'"><small>Parameter</small><b>'+w.l+'</b><em>toca para copiar</em></button></div></div>';
+  return '<div class="wgTop"><button class="wgVolver" data-wv="1">‹ Volver</button><h2>Widgets del iPhone</h2></div>'+
+    '<p class="wgIntro">Así se ven con tus cosas de ahorita. Para elegir cuál ves: mantén presionado el widget, toca <b>Editar widget</b> y en <b>Parameter</b> escribe su letra.</p>'+
+    '<div class="wgSec">Pantalla de inicio</div><div class="wgGrid">'+WG.filter(w=>w.l!=='I').map(tarjeta).join('')+'</div>'+
+    '<div class="wgSec">Pantalla de bloqueo</div><div class="wgGrid">'+WG.filter(w=>w.l==='I').map(tarjeta).join('')+'</div>'+
+    '<details class="wgPasos"><summary>Cómo agregar uno</summary><ol>'+
+    '<li>Mantén presionada la pantalla de inicio y toca <b>Editar</b>, luego <b>Agregar widget</b>.</li>'+
+    '<li>Busca <b>Scriptable</b> y elige el tamaño que dice la tarjeta: chico, mediano o grande.</li>'+
+    '<li>Mantén presionado el widget nuevo y toca <b>Editar widget</b>.</li>'+
+    '<li>En <b>Script</b> elige <b>ValenCal</b>, en <b>When Interacting</b> elige <b>Run Script</b> y en <b>Parameter</b> escribe la letra.</li>'+
+    '<li>Para el círculo: mantén presionada la pantalla de bloqueo, toca <b>Personalizar</b>, luego los widgets debajo de la hora, y elige Scriptable con la letra <b>I</b>.</li>'+
+    '<li>Si un widget dice "Falta tu código", abre Scriptable, toca ValenCal y escribe tu código.</li>'+
+    '</ol></details>';
+}
+
 function vistaActual(){
   if (compu() && vista==='hoy') return 'tablero';
   if (!compu() && vista==='tablero') return 'hoy';
@@ -761,7 +958,8 @@ function render(){
   const tabs = [[compu()?'tablero':'hoy', compu()?'Tablero':'Hoy'],['semana','Semana'],['mes','Mes'],['temas','Temas'],['hechas','Hechas']];
   document.getElementById('tabs').innerHTML = tabs.map(([k,n])=>'<button class="tab'+(k===va?' on':'')+'" data-v="'+k+'">'+n+'</button>').join('');
   const v = document.getElementById('vista');
-  v.innerHTML = va==='tablero' ? vistaTablero() : va==='semana' ? vistaSemana() : va==='mes' ? vistaMes() : va==='temas' ? vistaTemas() : va==='hechas' ? vistaHechas() : vistaHoy();
+  document.getElementById('fab').style.display = va==='widgets' ? 'none' : '';
+  v.innerHTML = va==='widgets' ? vistaWidgets() : va==='tablero' ? vistaTablero() : va==='semana' ? vistaSemana() : va==='mes' ? vistaMes() : va==='temas' ? vistaTemas() : va==='hechas' ? vistaHechas() : vistaHoy();
 }
 
 /* ================= HOJA DE DETALLE ================= */
@@ -897,6 +1095,14 @@ document.getElementById('vista').onclick = e=>{
     return render();
   }
   const ab = e.target.closest('[data-ab]'); if (ab) return abrir(ab.dataset.ab);
+  const cp = e.target.closest('[data-cp]'); if (cp){
+    const l = cp.dataset.cp;
+    const ok = () => toast('Copiado: '+l+'. Pégalo en Parameter.');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(l).then(ok, ()=>toast('En Parameter escribe: '+l));
+    else toast('En Parameter escribe: '+l);
+    return;
+  }
+  const wv = e.target.closest('[data-wv]'); if (wv){ vista = vistaAntes || 'hoy'; localStorage.setItem(KVISTA, vista); render(); return window.scrollTo(0,0); }
 };
 MQ.addEventListener('change', ()=>{ if (!document.getElementById('app').hidden) render(); });
 document.getElementById('fab').onclick = ()=>abrir(null);
@@ -911,8 +1117,26 @@ document.getElementById('hoja').onclick = e=>{
   else if (a.dataset.h==='borrar') borrar();
   else cerrar();
 };
-document.getElementById('masBtn').onclick = ()=>{
-  if (confirm('¿Cerrar ValenCal en este aparato? Te va a pedir el código otra vez.')) salir('');
+let vistaAntes = 'hoy';
+const menuEl = document.getElementById('menu');
+document.getElementById('masBtn').onclick = e=>{
+  e.stopPropagation();
+  if (!menuEl.hidden){ menuEl.hidden = true; return; }
+  const r = e.currentTarget.getBoundingClientRect();
+  menuEl.style.top = (r.bottom + 6) + 'px';
+  menuEl.style.left = Math.max(10, Math.min(r.left, window.innerWidth - 230)) + 'px';
+  menuEl.hidden = false;
+};
+document.addEventListener('click', e=>{ if (!menuEl.hidden && !e.target.closest('#menu')) menuEl.hidden = true; });
+window.addEventListener('scroll', ()=>{ menuEl.hidden = true; }, {passive:true});
+menuEl.onclick = e=>{
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  menuEl.hidden = true;
+  if (b.dataset.m==='widgets'){
+    if (vista!=='widgets') vistaAntes = vista;
+    vista = 'widgets'; render(); return window.scrollTo(0,0);
+  }
+  if (b.dataset.m==='salir' && confirm('¿Cerrar ValenCal en este aparato? Te va a pedir el código otra vez.')) salir('');
 };
 document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible') cargar(); });
 setInterval(()=>{ if (document.visibilityState==='visible') cargar(); }, 60000);
