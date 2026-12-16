@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#DCD6CC;font-family:'DM Mono';display:flex;gap:46px;justify-content:center;padding:40px}
+.o{text-align:center;font-size:12px;letter-spacing:.08em;color:#6d655c}
+.o svg{display:block;width:220px;height:220px;border-radius:50px;box-shadow:0 18px 30px -14px rgba(60,40,20,.45);margin-bottom:14px}
+.home{display:flex;gap:14px;justify-content:center;margin-top:16px}
+.home svg{width:60px;height:60px;border-radius:14px;box-shadow:none;margin:0}
+</style></head><body>
+
+<!-- A: tres carpetas apiladas -->
+<div class="o"><svg viewBox="0 0 1024 1024" id="A">
+<rect width="1024" height="1024" fill="#F2EEE7"/>
+<g transform="translate(0,-10)">
+<path d="M190 300h210l40 40h394a24 24 0 0 1 24 24v360a24 24 0 0 1-24 24H190a24 24 0 0 1-24-24V324a24 24 0 0 1 24-24z" fill="#7FBEBB"/>
+<path d="M170 400h220l40 40h424a24 24 0 0 1 24 24v330a24 24 0 0 1-24 24H170a24 24 0 0 1-24-24V424a24 24 0 0 1 24-24z" fill="#EDB685"/>
+<path d="M150 500h230l40 40h454a24 24 0 0 1 24 24v300a24 24 0 0 1-24 24H150a24 24 0 0 1-24-24V524a24 24 0 0 1 24-24z" fill="#E6A0AB"/>
+<path d="M126 600h772v264a24 24 0 0 1-24 24H150a24 24 0 0 1-24-24z" fill="#F2B9C1"/>
+</g></svg>A · Carpetas apiladas
+<div class="home"><svg viewBox="0 0 1024 1024"><use href="#A"/></svg></div></div>
+
+<!-- B: carpeta rosa con claqueta -->
+<div class="o"><svg viewBox="0 0 1024 1024" id="B">
+<rect width="1024" height="1024" fill="#F2EEE7"/>
+<path d="M160 290a36 36 0 0 1 36-36h220a36 36 0 0 1 30 16l30 44h352a36 36 0 0 1 36 36v470a36 36 0 0 1-36 36H196a36 36 0 0 1-36-36z" fill="#D9828F"/>
+<g transform="rotate(6 512 400)"><rect x="300" y="250" width="420" height="300" rx="14" fill="#2B2723"/>
+<g transform="rotate(-9 300 250)"><rect x="296" y="200" width="430" height="64" rx="8" fill="#2B2723"/>
+<g fill="#FFFDF9"><path d="M330 200h44l-36 64h-42z"/><path d="M420 200h44l-36 64h-44z"/><path d="M510 200h44l-36 64h-44z"/><path d="M600 200h44l-36 64h-44z"/><path d="M690 200h36v14l-28 50h-44z"/></g></g></g>
+<path d="M160 470h704v290a36 36 0 0 1-36 36H196a36 36 0 0 1-36-36z" fill="url(#gb)"/>
+<path d="M160 470h704" stroke="#fff" stroke-opacity=".5" stroke-width="6"/>
+<defs><linearGradient id="gb" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#F2B9C1"/><stop offset="1" stop-color="#E6A0AB"/></linearGradient></defs>
+</svg>B · Carpeta con claqueta
+<div class="home"><svg viewBox="0 0 1024 1024"><use href="#B"/></svg></div></div>
+
+<!-- C: oscuro con G -->
+<div class="o"><svg viewBox="0 0 1024 1024" id="C">
+<rect width="1024" height="1024" fill="#2B2723"/>
+<path d="M190 330a30 30 0 0 1 30-30h200l44 50h340a30 30 0 0 1 30 30v400a30 30 0 0 1-30 30H220a30 30 0 0 1-30-30z" fill="#E6A0AB"/>
+<path d="M190 430h644v350a30 30 0 0 1-30 30H220a30 30 0 0 1-30-30z" fill="#F2B9C1"/>
+<text x="512" y="745" text-anchor="middle" font-family="Instrument Serif" font-size="330" fill="#2B2723">G</text>
+</svg>C · Oscuro con “G”
+<div class="home"><svg viewBox="0 0 1024 1024"><use href="#C"/></svg></div></div>
+</body></html>
