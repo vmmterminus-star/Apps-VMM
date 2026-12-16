@@ -215,13 +215,14 @@ textarea.in{min-height:70px;resize:vertical;line-height:1.4}
 .tlLn>.banda{margin:6px 10px 6px 0;font-size:11px}
 .tlP{position:relative;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px)}
 .tlP .ya{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);z-index:2}
-.kc{position:absolute;display:flex;align-items:center;gap:5px;height:26px;padding:0 7px 0 5px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--hint);border-radius:7px;font-size:12.5px;min-width:0;overflow:hidden;white-space:nowrap}
+.kc{position:absolute;display:flex;align-items:flex-start;gap:6px;height:56px;padding:6px 8px 6px 6px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--hint);border-radius:8px;font-size:13px;line-height:1.25;min-width:0;overflow:hidden}
 .kc.ev{background:var(--soft)}
 .kc.hecha span{text-decoration:line-through;opacity:.45}
 .kc .ck{width:16px;height:16px;border-radius:5px}
-.kc span{overflow:hidden;text-overflow:ellipsis;cursor:pointer;min-width:0}
+.kc span[data-ab]{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.kc .ck,.kc .cdot,.kc em{margin-top:1px}
 .kc em{font-style:normal;color:var(--mut);font-size:11px;flex:none}
-.tlSin .kc{position:static;max-width:280px}
+.tlSin .kc{position:static;max-width:300px;height:auto;min-height:32px}
 .tbT .tcs{columns:4 290px;column-gap:14px}
 
 /* ---------- compu ---------- */
@@ -775,14 +776,14 @@ function lineaTiempo(cols, h, horaDe, ini, fin, ahora, sw, pend){
   cols.forEach(([k,n,l])=>{
     const con = l.filter(x=>horaDe(x)!==null).map(x=>{
       const a = aHoras(x.hora), b = x.fin ? Math.max(aHoras(x.fin), a+0.5) : a+1;
-      return {x, a, b, vis: Math.max(b, a+1.6)};   // ancho mínimo para que se lea el título
+      return {x, a, b, vis: Math.max(b, a+2.4)};   // ancho mínimo para que se lea el título
     }).sort((p,q)=>p.a-q.a);
     const fil = [];
     con.forEach(o=>{ let i = fil.findIndex(e=>e<=o.a); if (i<0){ i = fil.length; fil.push(0); } fil[i] = o.vis; o.f = i; });
-    const alto = Math.max(1, fil.length) * 30 + 8;
+    const alto = Math.max(1, fil.length) * 62 + 8;
     const cab = k==='agenda' ? '<div class="banda" style="background:var(--soft);color:var(--txt)">'+n+' <span>'+l.length+'</span></div>' : banda(k, n, l.length, '');
     s += '<div class="tlLn">'+cab+'<div class="tlP" style="height:'+alto+'px;background-size:calc(100% / '+span+') 100%">'+ya;
-    con.forEach(o=>{ s += chip(o.x, 'top:'+(4+o.f*30)+'px;left:calc('+pct(o.a)+'% + 2px);width:calc('+(Math.min(o.b,fin+1)-o.a)/span*100+'% - 4px);min-width:120px;'); });
+    con.forEach(o=>{ s += chip(o.x, 'top:'+(5+o.f*62)+'px;left:calc('+pct(o.a)+'% + 2px);width:calc('+(Math.min(o.vis,fin+1)-o.a)/span*100+'% - 4px);min-width:140px;'); });
     s += '</div></div>';
   });
   s += '</div></div>';
