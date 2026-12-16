@@ -165,7 +165,7 @@ const TIEMPOS=[["15","15 min"],["60","1 hora"],["mas","Más tiempo"]];
 const ENERGIAS=[["baja","Baja"],["media","Media"],["alta","Alta"]];
 
 const ROT={hacer:-5,ver:4,leer:-3,comprar:6,ir:-4,aprender:3};
-const OBJ=new Proxy({},{get:(_,t)=>`<img class="sticker" src="img/${t}.webp" alt="" style="transform:rotate(${ROT[t]||0}deg)" draggable="false">`});
+const OBJ=new Proxy({},{get:(_,t)=>`<img class="sticker" src="img/${t}.webp?v=2" alt="" style="transform:rotate(${ROT[t]||0}deg)" draggable="false">`});
 const IC={
  folder:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
  inbox:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4M4 13l2.5-7h11L20 13v6H4z"/></svg>',
