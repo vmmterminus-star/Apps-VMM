@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Gabinete · maqueta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2EEE7; --ink:#2B2723; --muted:#8A8178; --line:#E2DCD2; --paper:#FFFDF9;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
+  /* carpetas: [atrás, frente claro, frente oscuro] */
+  --hacer-a:#7FA58A; --hacer-b:#B5D1BC; --hacer-c:#93B89E;
+  --ver-a:#D9828F;   --ver-b:#F2B9C1;   --ver-c:#E6A0AB;
+  --leer-a:#9C8CC4;  --leer-b:#CFC4EA;  --leer-c:#B3A5D9;
+  --comprar-a:#E0A26B; --comprar-b:#F6CDA6; --comprar-c:#EDB685;
+  --ir-a:#5FA8A6;    --ir-b:#A6D6D3;    --ir-c:#7FBEBB;
+  --apr-a:#D6B54E;   --apr-b:#F3DE95;   --apr-c:#E6C86C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#DCD6CC;font-family:var(--sans);color:var(--ink);padding:32px 16px;display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.cap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6d655c;text-align:center;margin-bottom:10px}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:48px;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px rgba(60,45,30,.35),0 0 0 10px #1d1b19}
+.status{height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-weight:600;font-size:15px}
+.scroll{position:absolute;top:50px;bottom:0;left:0;right:0;overflow:hidden;padding:8px 20px 110px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;letter-spacing:-.01em}
+h1 i{font-style:italic;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin:6px 0 18px}
+.round{width:42px;height:42px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 1px 0 var(--line),0 4px 12px -6px rgba(0,0,0,.15)}
+/* captura */
+.capture{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:18px;padding:6px 6px 6px 16px;box-shadow:0 1px 0 var(--line),0 8px 20px -12px rgba(60,40,20,.25)}
+.capture input{flex:1;border:0;background:none;font:400 16px var(--sans);color:var(--ink);outline:none}
+.capture input::placeholder{color:#B1A89E}
+.capture button{width:40px;height:40px;border-radius:13px;border:0;background:var(--ink);color:#fff;font-size:22px}
+.inbox{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 20px}
+.inbox b{font-weight:500}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#D9828F;margin-right:6px;vertical-align:middle}
+/* carpetas */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.folder{position:relative;height:150px}
+.f-back{position:absolute;left:0;right:0;top:14px;bottom:0;border-radius:18px;background:var(--a)}
+.f-back::before{content:"";position:absolute;left:0;top:-12px;width:46%;height:24px;border-radius:12px 12px 0 0;background:var(--a)}
+.f-obj{position:absolute;left:10px;right:10px;top:0;height:110px;display:flex;justify-content:center;align-items:flex-start}
+.f-front{position:absolute;left:0;right:0;bottom:0;height:96px;border-radius:16px 16px 18px 18px;
+  background:linear-gradient(170deg,var(--b) 0%,var(--c) 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 10px 18px -10px rgba(60,40,20,.45);padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:flex-end}
+.f-front .n{font-family:var(--serif);font-size:27px;line-height:1}
+.f-front .c{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.7;margin-top:4px}
+.hacer{--a:var(--hacer-a);--b:var(--hacer-b);--c:var(--hacer-c)}
+.ver{--a:var(--ver-a);--b:var(--ver-b);--c:var(--ver-c)}
+.leer{--a:var(--leer-a);--b:var(--leer-b);--c:var(--leer-c)}
+.comprar{--a:var(--comprar-a);--b:var(--comprar-b);--c:var(--comprar-c)}
+.ir{--a:var(--ir-a);--b:var(--ir-b);--c:var(--ir-c)}
+.apr{--a:var(--apr-a);--b:var(--apr-b);--c:var(--apr-c)}
+/* hoy */
+.today{margin:-6px 0 22px;background:var(--ink);color:#F2EEE7;border-radius:22px;padding:12px 14px 12px 18px;display:flex;justify-content:space-between;align-items:center}
+.today .t{font-family:var(--serif);font-size:25px}
+.today .mono{color:#B9AFA3}
+.today .go{width:44px;height:44px;border-radius:50%;background:#F2EEE7;color:var(--ink);display:grid;place-items:center;font-size:20px}
+/* tab bar */
+.tabs{position:absolute;left:18px;right:18px;bottom:26px;height:64px;border-radius:24px;background:rgba(255,253,249,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line),0 14px 30px -14px rgba(60,40,20,.35);display:flex;justify-content:space-around;align-items:center}
+.tabs .plus{width:50px;height:50px;border-radius:17px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:26px;margin-top:-4px}
+.tabs svg{opacity:.45}.tabs .on svg{opacity:1}
+/* pantalla carpeta */
+.hdr-folder{margin:0 -20px 18px;padding:8px 20px 22px;background:linear-gradient(170deg,var(--ver-b),var(--ver-c));border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.hdr-folder .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.hdr-folder .round{background:rgba(255,253,249,.7)}
+.hdr-folder svg.clap{position:absolute;right:-6px;top:58px;transform:rotate(8deg);opacity:.95}
+.pills{display:flex;gap:8px;margin:0 0 16px}
+.pill{padding:8px 14px;border-radius:999px;background:var(--paper);font-size:13.5px;font-weight:500;box-shadow:0 1px 0 var(--line)}
+.pill.on{background:var(--ink);color:#fff}
+.item{display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:20px;padding:10px;margin-bottom:10px;box-shadow:0 1px 0 var(--line)}
+.poster{width:58px;height:84px;border-radius:10px;flex:none;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:6px;
+  font-family:var(--serif);color:#fff;font-size:13px;line-height:1.05;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.item .ti{font-family:var(--serif);font-size:22px;line-height:1.05}
+.item .meta{margin-top:5px}
+.tag{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid currentColor}
+.check{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;color:var(--muted)}
+.item.done{opacity:.55}.item.done .check{background:var(--hacer-a);border-color:var(--hacer-a);color:#fff}
+/* hoja captura */
+.dim{position:absolute;inset:0;background:rgba(43,39,35,.35)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:30px 30px 0 0;padding:12px 20px 34px}
+.grab{width:40px;height:5px;border-radius:3px;background:#CFC7BC;margin:0 auto 16px}
+.sheet h2{font-family:var(--serif);font-weight:400;font-size:32px;margin-bottom:14px}
+.field{background:var(--paper);border-radius:16px;padding:14px 16px;font-size:16px;margin-bottom:10px;box-shadow:0 1px 0 var(--line)}
+.field.big{min-height:76px;font-size:18px}
+.field .ph{color:#B1A89E}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:12px;background:var(--paper);font-size:14px;font-weight:500;box-shadow:0 1px 0 var(--line)}
+.chip i{width:12px;height:9px;border-radius:2px 2px 3px 3px;background:var(--k);position:relative}
+.chip i::before{content:"";position:absolute;left:0;top:-3px;width:6px;height:4px;border-radius:2px 2px 0 0;background:var(--k)}
+.chip.on{background:var(--ver-b);box-shadow:inset 0 0 0 1.5px var(--ver-a)}
+.found{display:flex;gap:12px;align-items:center;background:var(--paper);border-radius:16px;padding:10px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+.save{height:54px;border-radius:18px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:16px}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. INICIO ============ -->
+<div>
+<div class="cap">1 · Inicio</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="scroll">
+    <div class="top">
+      <div>
+        <div class="mono">Miércoles 16 dic · 47 ideas</div>
+        <h1 style="margin-top:6px">Gabinete</h1>
+      </div>
+      <div class="round"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+    </div>
+
+    <div class="capture"><input placeholder="Se me ocurrió que…"><button>+</button></div>
+    <div class="inbox"><span><span class="dot"></span><b>Bandeja</b> · 5 sin acomodar</span><span class="mono">Ordenar →</span></div>
+
+    <div class="today">
+      <div><div class="mono">Tengo 1 hora · energía media</div><div class="t">¿Qué hago hoy?</div></div>
+      <div class="go">→</div>
+    </div>
+        <div class="grid">
+      <!-- HACER : nota con checklist -->
+      <div class="folder hacer"><div class="f-back"></div>
+        <div class="f-obj"><svg width="96" height="80" viewBox="0 0 96 80" style="transform:rotate(-6deg);margin-top:4px">
+          <rect x="6" y="4" width="84" height="76" rx="4" fill="#FFF7C9"/><rect x="6" y="4" width="84" height="10" fill="#F4E59A"/>
+          <g stroke="#7FA58A" stroke-width="2.2" fill="none" stroke-linecap="round"><rect x="16" y="22" width="9" height="9" rx="2"/><path d="M18 26.5l2 2 4-5"/><rect x="16" y="38" width="9" height="9" rx="2"/></g>
+          <g stroke="#C9BC8A" stroke-width="2.4" stroke-linecap="round"><path d="M32 27h44M32 43h34M32 59h40"/></g></svg></div>
+        <div class="f-front"><div class="n">Hacer</div><div class="c">12 ideas</div></div></div>
+
+      <!-- VER : claqueta -->
+      <div class="folder ver"><div class="f-back"></div>
+        <div class="f-obj"><svg width="104" height="84" viewBox="0 0 104 84" style="transform:rotate(5deg);margin-top:2px">
+          <g transform="rotate(-10 8 22)"><rect x="6" y="8" width="92" height="16" rx="2" fill="#2B2723"/>
+          <g fill="#FFFDF9"><path d="M14 8h10l-8 16H6z"/><path d="M34 8h10l-8 16H26z"/><path d="M54 8h10l-8 16H46z"/><path d="M74 8h10l-8 16H66z"/><path d="M94 8h4v6l-5 10h-7z"/></g></g>
+          <rect x="6" y="26" width="92" height="58" rx="3" fill="#2B2723"/>
+          <g fill="none" stroke="#FFFDF9" stroke-width="1.2" opacity=".6"><path d="M6 46h92M6 64h92M40 46v38M70 46v18"/></g>
+          <text x="12" y="41" fill="#FFFDF9" font-family="DM Mono" font-size="8">ESCENA 24</text></svg></div>
+        <div class="f-front"><div class="n">Ver</div><div class="c">9 ideas</div></div></div>
+
+      <!-- LEER : lomos de libros -->
+      <div class="folder leer"><div class="f-back"></div>
+        <div class="f-obj"><svg width="100" height="84" viewBox="0 0 100 84" style="margin-top:6px">
+          <rect x="10" y="14" width="16" height="70" rx="2" fill="#FFFDF9"/><rect x="27" y="4" width="14" height="80" rx="2" fill="#E9C46A"/>
+          <rect x="42" y="18" width="18" height="66" rx="2" fill="#2B2723"/><rect x="61" y="8" width="13" height="76" rx="2" fill="#E6A0AB"/>
+          <rect x="72" y="14" width="16" height="70" rx="2" fill="#FFFDF9" transform="rotate(9 80 84)"/>
+          <g stroke="#9C8CC4" stroke-width="1.6"><path d="M13 26h10M13 30h10M64 20h7"/></g><path d="M46 30h10" stroke="#FFFDF9" stroke-width="1.6"/></svg></div>
+        <div class="f-front"><div class="n">Leer</div><div class="c">6 ideas</div></div></div>
+
+      <!-- COMPRAR : etiqueta de precio -->
+      <div class="folder comprar"><div class="f-back"></div>
+        <div class="f-obj"><svg width="100" height="86" viewBox="0 0 100 86" style="transform:rotate(-10deg);margin-top:4px">
+          <path d="M30 6 Q18 -2 14 10" stroke="#2B2723" stroke-width="1.4" fill="none"/>
+          <path d="M22 14h62a4 4 0 0 1 4 4v58a4 4 0 0 1-4 4H22L8 47z" fill="#FFFDF9"/>
+          <circle cx="22" cy="47" r="4" fill="var(--comprar-a)"/>
+          <text x="34" y="44" font-family="Instrument Serif" font-size="24" fill="#2B2723">$450</text>
+          <text x="34" y="60" font-family="DM Mono" font-size="7.5" fill="#8A8178">PENDIENTE</text></svg></div>
+        <div class="f-front"><div class="n">Comprar</div><div class="c">8 ideas · $3,240</div></div></div>
+
+      <!-- IR / COMER : boleto -->
+      <div class="folder ir"><div class="f-back"></div>
+        <div class="f-obj"><svg width="108" height="80" viewBox="0 0 108 80" style="transform:rotate(4deg);margin-top:6px">
+          <path d="M4 6h100v26a7 7 0 0 0 0 14v30H4V46a7 7 0 0 0 0-14z" fill="#FFFDF9"/>
+          <path d="M74 8v66" stroke="#CFC7BC" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <text x="12" y="26" font-family="DM Mono" font-size="7.5" fill="#8A8178">GDL → OAX</text>
+          <text x="12" y="46" font-family="Instrument Serif" font-size="20" fill="#2B2723">Oaxaca</text>
+          <g fill="#2B2723"><rect x="80" y="18" width="2" height="34"/><rect x="84" y="18" width="1" height="34"/><rect x="87" y="18" width="3" height="34"/><rect x="92" y="18" width="1" height="34"/><rect x="95" y="18" width="2" height="34"/></g></svg></div>
+        <div class="f-front"><div class="n">Ir / Comer</div><div class="c">7 ideas</div></div></div>
+
+      <!-- APRENDER : lápices -->
+      <div class="folder apr"><div class="f-back"></div>
+        <div class="f-obj"><svg width="100" height="86" viewBox="0 0 100 86" style="margin-top:2px">
+          <g transform="rotate(-8 30 86)"><rect x="20" y="14" width="11" height="72" fill="#E6A0AB"/><path d="M20 14l5.5-12 5.5 12z" fill="#F3DCC0"/><path d="M23.5 6l2-4 2 4z" fill="#2B2723"/></g>
+          <g><rect x="38" y="6" width="11" height="80" fill="#7FBEBB"/><path d="M38 6l5.5-12 5.5 12z" fill="#F3DCC0"/></g>
+          <g transform="rotate(6 62 86)"><rect x="55" y="12" width="11" height="74" fill="#2B2723"/><path d="M55 12l5.5-12 5.5 12z" fill="#F3DCC0"/><path d="M58.5 4l2-4 2 4z" fill="#2B2723"/></g>
+          <g transform="rotate(14 80 86)"><rect x="71" y="18" width="11" height="68" fill="#B3A5D9"/><path d="M71 18l5.5-12 5.5 12z" fill="#F3DCC0"/></g></svg></div>
+        <div class="f-front"><div class="n">Aprender</div><div class="c">5 ideas</div></div></div>
+    </div>
+
+  </div>
+  <div class="tabs">
+    <span class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+    <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linecap="round"><path d="M4 13h4l2 3h4l2-3h4M4 13l2.5-7h11L20 13v6H4z"/></svg></span>
+    <span class="plus">+</span>
+    <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linecap="round"><path d="M5 4h14v16l-7-4-7 4z"/></svg></span>
+    <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg></span>
+  </div>
+</div>
+</div>
+
+<!-- ============ 2. DENTRO DE UNA CARPETA ============ -->
+<div>
+<div class="cap">2 · Carpeta “Ver”</div>
+<div class="phone">
+  <div class="status" style="background:var(--ver-b)"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="scroll" style="padding-top:0">
+    <div class="hdr-folder">
+      <div class="row"><div class="round">←</div><div class="round">⋯</div></div>
+      <div class="mono" style="color:#8f4a55">Carpeta · 9 ideas</div>
+      <h1 style="font-size:58px;margin-top:4px">Ver</h1>
+      <svg class="clap" width="120" height="96" viewBox="0 0 104 84"><g transform="rotate(-10 8 22)"><rect x="6" y="8" width="92" height="16" rx="2" fill="#2B2723"/><g fill="#FFFDF9"><path d="M14 8h10l-8 16H6z"/><path d="M34 8h10l-8 16H26z"/><path d="M54 8h10l-8 16H46z"/><path d="M74 8h10l-8 16H66z"/></g></g><rect x="6" y="26" width="92" height="58" rx="3" fill="#2B2723"/></svg>
+    </div>
+    <div class="pills"><span class="pill on">Todo 9</span><span class="pill">Pendiente 7</span><span class="pill">Visto 2</span></div>
+
+    <div class="item">
+      <div class="poster" style="background:linear-gradient(160deg,#6E8FA8,#2F4558)">Past Lives</div>
+      <div><div class="ti">Past Lives</div><div class="mono meta">Película · 2023 · 1h 46</div><span class="tag" style="color:#D9828F">Con Pável</span></div>
+      <div class="check">✓</div>
+    </div>
+    <div class="item">
+      <div class="poster" style="background:linear-gradient(160deg,#C98B5E,#5A3A27)">The Bear</div>
+      <div><div class="ti">The Bear</div><div class="mono meta">Serie · T4 · 10 cap.</div><span class="tag" style="color:#5FA8A6">Recomendó Maca</span></div>
+      <div class="check">✓</div>
+    </div>
+    <div class="item">
+      <div class="poster" style="background:repeating-linear-gradient(135deg,#EFE9DF 0 8px,#E7E0D4 8px 16px);color:#8A8178;font-family:var(--mono);font-size:8.5px;align-items:center;justify-content:center;text-align:center">SIN<br>PORTADA</div>
+      <div><div class="ti">Documental de Barragán</div><div class="mono meta">Agregada a mano</div><span class="tag" style="color:#9C8CC4">Tesis</span></div>
+      <div class="check">✓</div>
+    </div>
+    <div class="item done">
+      <div class="poster" style="background:linear-gradient(160deg,#B7A36A,#4E4426)">Perfect Days</div>
+      <div><div class="ti">Perfect Days</div><div class="mono meta">Visto · 2 dic</div></div>
+      <div class="check">✓</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <span class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+    <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linecap="round"><path d="M4 13h4l2 3h4l2-3h4M4 13l2.5-7h11L20 13v6H4z"/></svg></span>
+    <span class="plus">+</span>
+    <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linecap="round"><path d="M5 4h14v16l-7-4-7 4z"/></svg></span>
+    <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2723" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg></span>
+  </div>
+</div>
+</div>
+
+<!-- ============ 3. NUEVA IDEA ============ -->
+<div>
+<div class="cap">3 · Nueva idea (botón +)</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="scroll" style="filter:blur(1px)"><div class="top"><div><div class="mono">Miércoles 16 dic</div><h1 style="margin-top:6px">Gabinete</h1></div></div></div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2>Nueva idea</h2>
+    <div class="field big">Ver Aftersun</div>
+    <div class="mono" style="margin:12px 2px 4px">¿En qué carpeta?</div>
+    <div class="chips">
+      <span class="chip" style="--k:var(--hacer-a)"><i></i>Hacer</span>
+      <span class="chip on" style="--k:var(--ver-a)"><i></i>Ver</span>
+      <span class="chip" style="--k:var(--leer-a)"><i></i>Leer</span>
+      <span class="chip" style="--k:var(--comprar-a)"><i></i>Comprar</span>
+      <span class="chip" style="--k:var(--ir-a)"><i></i>Ir / Comer</span>
+      <span class="chip" style="--k:var(--apr-a)"><i></i>Aprender</span>
+    </div>
+    <div class="mono" style="margin:0 2px 8px">¿Es esta?</div>
+    <div class="found">
+      <div class="poster" style="width:44px;height:64px;background:linear-gradient(160deg,#7DB3C9,#2E5E72);font-size:10px">Aftersun</div>
+      <div><div style="font-family:var(--serif);font-size:20px">Aftersun</div><div class="mono">Película · 2022 · 1h 42</div></div>
+      <div class="check" style="background:var(--ver-a);border-color:var(--ver-a);color:#fff">✓</div>
+    </div>
+    <div class="field"><span class="ph">Link, nota o con quién (opcional)</span></div>
+    <div class="save">Guardar en Ver</div>
+  </div>
+</div>
+</div>
+
+</body>
+</html>
